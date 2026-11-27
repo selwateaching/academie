@@ -14,6 +14,9 @@ services:
         value: 3.12.7
       - key: SITE_NAME
         value: Académie SaaS
+      # Code d'accès libre (propriétaire / testeurs) : à saisir sur /#acces
+      - key: PREVIEW_CODE
+        sync: false
       # Supabase > Project Settings > API
       - key: SUPABASE_URL
         sync: false

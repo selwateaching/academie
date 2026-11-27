@@ -178,7 +178,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const S = { levels: [], pack: null, lessons: [], user: null, owned: [], completed: [], full: {}, pendingBuy: null, flash: '' };
+const S = { levels: [], pack: null, lessons: [], user: null, owned: [], completed: [], full: {}, pendingBuy: null, flash: '', preview: null, previewOk: false };
 let sbc = null, P = null;
 const SITE = (CFG && CFG.siteName) || 'Académie SaaS';
 
@@ -189,7 +189,7 @@ const ICON = {
 };
 
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 4200); };
-const has = lv => S.owned.includes(lv) || S.owned.includes('pack');
+const has = lv => S.previewOk || S.owned.includes(lv) || S.owned.includes('pack');
 const levelOf = id => S.levels.find(l => l.id === id);
 const lessonsOf = lv => S.lessons.filter(l => l.level_id === lv).sort((a, b) => a.position - b.position);
 const done = id => S.completed.includes(id);
@@ -211,6 +211,9 @@ const api = {
     if (!r.ok) throw new Error('catalogue indisponible');
     const d = await r.json();
     Object.assign(S, { levels: d.levels, pack: d.pack, lessons: d.lessons });
+    const pc = store.get('preview_code', null);
+    if (pc && await api.checkPreview(pc)) { S.preview = pc; S.previewOk = true; S.completed = store.get('preview_done', []); }
+    else if (pc) store.set('preview_code', null);
     if (MODE === 'live') {
       await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
       sbc = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'pkce' } });
@@ -221,10 +224,13 @@ const api = {
       });
     }
   },
+  async checkPreview(code) {
+    try { const r = await fetch('/api/preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) }); return r.ok; } catch (e) { return false; }
+  },
   async token() { if (!sbc) return null; const { data } = await sbc.auth.getSession(); return data.session ? data.session.access_token : null; },
   async fetchAuth(url, opt = {}) {
     const t = await api.token();
-    opt.headers = Object.assign({}, opt.headers, t ? { Authorization: 'Bearer ' + t } : {});
+    opt.headers = Object.assign({}, opt.headers, t ? { Authorization: 'Bearer ' + t } : {}, S.preview ? { 'X-Preview-Code': S.preview } : {});
     return fetch(url, opt);
   },
   async refreshMe() {
@@ -243,9 +249,9 @@ const api = {
     return { status: r.status };
   },
   async progress(id, isDone) {
-    if (MODE === 'demo') {
+    if (MODE === 'demo' || (!S.user && S.previewOk)) {
       S.completed = isDone ? [...new Set([...S.completed, id])] : S.completed.filter(x => x !== id);
-      store.set('demo_done', S.completed); return true;
+      store.set(MODE === 'demo' ? 'demo_done' : 'preview_done', S.completed); return true;
     }
     const r = await api.fetchAuth('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson_id: id, done: isDone }) });
     if (r.ok) S.completed = isDone ? [...new Set([...S.completed, id])] : S.completed.filter(x => x !== id);
@@ -439,7 +445,7 @@ async function renderLesson(id) {
   mountPlayer($('#stage'), L);
   $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(L.code.src); toast('Code copié.'); } catch (e) { toast('Copie impossible : sélectionnez le code manuellement.'); } };
   $('#mark').onclick = async () => {
-    if (!S.user) { S.flash = 'Connectez-vous pour enregistrer votre progression.'; location.hash = 'compte'; return; }
+    if (!S.user && !S.previewOk) { S.flash = 'Connectez-vous pour enregistrer votre progression.'; location.hash = 'compte'; return; }
     const ok = await api.progress(id, !done(id));
     if (!ok) { toast('Enregistrement impossible, réessayez.'); return; }
     if (done(id)) toast('Bravo, leçon terminée !');
@@ -590,6 +596,36 @@ async function renderMerci() {
     : 'Le paiement est en cours de confirmation. Rechargez la page dans une minute ; un reçu vous a été envoyé par e-mail.';
 }
 
+/* ───────────── Accès libre (propriétaire / testeurs) ───────────── */
+function updateBanner() {
+  const b = $('#demo-banner');
+  if (MODE === 'demo') { b.hidden = false; return; }
+  b.hidden = !S.previewOk;
+  if (S.previewOk) b.innerHTML = 'Accès libre activé : tous les cours sont débloqués. <a href="#acces" style="color:#062033;font-weight:600">Gérer</a>';
+}
+function renderAccess() {
+  app().innerHTML = `<section class="band"><div class="wrap auth">
+    <h1 style="font-size:36px">Accès libre</h1>
+    <p style="color:var(--muted)">Réservé au propriétaire et aux testeurs : le code débloque toutes les leçons sur cet appareil.</p>
+    <div class="card">${S.previewOk
+      ? `<p class="msg" style="margin-top:0">✓ Accès libre activé sur cet appareil.</p><div class="row-btns"><a class="btn btn-turq" href="#parcours">Voir tous les cours</a><button class="btn btn-ghost" id="pv-off">Désactiver</button></div>`
+      : `<form id="pv-form" novalidate><label for="pv-code">Code d'accès</label><input id="pv-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+         <div class="row-btns"><button class="btn btn-marine" type="submit">Débloquer tous les cours</button></div><div class="msg" id="pv-msg"></div></form>`}
+    </div></div></section>`;
+  if (S.previewOk) { $('#pv-off').onclick = () => { S.preview = null; S.previewOk = false; store.set('preview_code', null); for (const k in S.full) if (!S.full[k].is_free) delete S.full[k]; updateBanner(); toast('Accès libre désactivé.'); route(); }; return; }
+  $('#pv-form').onsubmit = async e => {
+    e.preventDefault();
+    const code = $('#pv-code').value.trim().toUpperCase(), m = $('#pv-msg');
+    if (!code) return;
+    if (MODE === 'demo') { m.textContent = 'Dans la démo, utilisez les boutons d\'achat (simulés).'; return; }
+    m.className = 'msg'; m.textContent = 'Vérification…';
+    if (await api.checkPreview(code)) {
+      S.preview = code; S.previewOk = true; store.set('preview_code', code); S.completed = S.user ? S.completed : store.get('preview_done', []);
+      updateBanner(); toast('Accès libre activé : les 18 leçons sont débloquées.'); location.hash = 'parcours';
+    } else { m.className = 'msg err'; m.textContent = 'Code invalide.'; }
+  };
+}
+
 /* ───────────── Assistant (chatbot intégré) ───────────── */
 const LESSON_CATS = {
   'c-est-quoi-un-saas': ['cours'], 'html-structure': ['html'], 'css-style': ['html'], 'python-bases': ['python'],
@@ -705,6 +741,7 @@ function route() {
   BOT.ctx = S.lessons.some(l => l.id === h) ? h : null;
   if (h === 'compte') renderAccount();
   else if (h === 'merci') renderMerci();
+  else if (h === 'acces') renderAccess();
   else if (S.lessons.some(l => l.id === h)) renderLesson(h);
   else { renderHome(); if (SECTIONS.includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0); }
 }
@@ -713,8 +750,7 @@ window.addEventListener('hashchange', route);
 
 document.title = SITE; $('#site-name').textContent = SITE; document.querySelector('.fname').textContent = SITE;
 $('#year').textContent = new Date().getFullYear();
-if (MODE === 'demo') $('#demo-banner').hidden = false;
-api.init().then(route).catch(err => {
+api.init().then(() => { updateBanner(); route(); }).catch(err => {
   app().innerHTML = `<div class="loading">Impossible de charger la plateforme (${esc(err.message)}). Vérifiez que le serveur tourne.</div>`;
 });
 }

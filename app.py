@@ -11,6 +11,7 @@ Routes
   POST /webhook/stripe   Stripe -> enregistre l'achat dans Supabase
   GET  /healthz          sonde Render
 """
+import hmac
 import json
 import os
 import pathlib
@@ -32,6 +33,8 @@ SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")  # SECRÈ
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")            # SECRÈTE
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")    # SECRÈTE
 SITE_NAME = os.getenv("SITE_NAME", "Académie SaaS")
+# Code d'accès libre (propriétaire / testeurs) : débloque toutes les leçons. Vide = désactivé.
+PREVIEW_CODE = os.getenv("PREVIEW_CODE", "").strip()
 
 LEVEL_IDS = ("debutant", "intermediaire", "expert", "pack")
 # URL publique de chaque lien de paiement (https://buy.stripe.com/...)
@@ -107,6 +110,11 @@ def login_required(f):
     return wrapper
 
 
+def preview_ok(code=None):
+    code = (code if code is not None else request.headers.get("X-Preview-Code", "")).strip().upper()
+    return bool(PREVIEW_CODE) and hmac.compare_digest(code.encode(), PREVIEW_CODE.upper().encode())
+
+
 def owned_levels(user_id):
     rows = sb("GET", f"purchases?select=level_id&user_id=eq.{user_id}")
     owned = {r["level_id"] for r in rows}
@@ -166,13 +174,22 @@ def get_lesson(lesson_id):
     lesson = next((l for l in content()["lessons"] if l["id"] == lesson_id), None)
     if not lesson:
         return jsonify(error="Leçon introuvable"), 404
-    if not lesson["is_free"]:
+    if not lesson["is_free"] and not preview_ok():
         user = current_user()
         if not user:
             return jsonify(error="Connexion requise", level=lesson["level_id"]), 401
         if lesson["level_id"] not in owned_levels(user["id"]):
             return jsonify(error="Palier non acheté", level=lesson["level_id"]), 403
     return jsonify(lesson)
+
+
+@app.post("/api/preview")
+def preview():
+    body = request.get_json(silent=True) or {}
+    time.sleep(0.5)   # freine les essais à répétition
+    if preview_ok(str(body.get("code", ""))[:64]):
+        return jsonify(ok=True)
+    return jsonify(ok=False, error="Code invalide"), 403
 
 
 @app.get("/api/me")
