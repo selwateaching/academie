@@ -6,7 +6,7 @@
 
 -- 1. PALIERS (Débutant / Intermédiaire / Expert) ----------------------
 create table if not exists public.levels (
-  id          text primary key,                 -- 'debutant' | 'intermediaire' | 'expert'
+  id          text primary key,                 -- 'debutant' | 'intermediaire' | 'expert' | 'avance'
   position    int  not null,
   title       text not null,
   subtitle    text,
@@ -57,13 +57,18 @@ create trigger on_auth_user_created
 create table if not exists public.purchases (
   id                 bigint generated always as identity primary key,
   user_id            uuid not null references auth.users(id) on delete cascade,
-  level_id           text not null check (level_id in ('debutant','intermediaire','expert','pack')),
+  level_id           text not null check (level_id in ('debutant','intermediaire','expert','avance','pack')),
   stripe_session_id  text unique,
   amount_total       int,                       -- en centimes
   currency           text,
   created_at         timestamptz not null default now(),
   unique (user_id, level_id)
 );
+
+-- Mise à jour d'une base déjà créée (ajout du palier « avance ») :
+alter table public.purchases drop constraint if exists purchases_level_id_check;
+alter table public.purchases add constraint purchases_level_id_check
+  check (level_id in ('debutant','intermediaire','expert','avance','pack'));
 
 -- 5. PROGRESSION ------------------------------------------------------
 create table if not exists public.progress (

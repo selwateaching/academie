@@ -1,6 +1,6 @@
 # Académie SaaS : plateforme de formation vidéo
 
-Plateforme de vente de formations : 3 paliers (Débutant, Intermédiaire, Expert), 18 leçons vidéo sur Python, HTML et l'écosystème SaaS. Elle comprend les comptes élèves, la progression, le paiement par liens Stripe, le déblocage automatique par webhook, la base Supabase et le déploiement sur Render.
+Plateforme de vente de formations : 4 paliers (Débutant, Intermédiaire, Expert, Aller plus loin), 26 leçons vidéo sur Python, HTML et l'écosystème SaaS (Supabase, Stripe, Render, Netlify, AWS, Docker, e-mails, IA). Elle comprend les comptes élèves, la progression, le paiement par liens Stripe, le déblocage automatique par webhook, la base Supabase et le déploiement sur Render.
 
 ```
 academie-saas/
@@ -52,13 +52,14 @@ Sans clés, le site fonctionne en lecture seule : catalogue et leçons gratuites
 ## Étape 3 · Stripe : produits et liens de paiement
 
 1. Créez un compte sur **https://dashboard.stripe.com**. Restez en **mode test** au début.
-2. **Catalogue de produits → + Ajouter** : créez 4 produits en paiement unique, avec les prix proposés ci-dessous (modifiables) :
+2. **Catalogue de produits → + Ajouter** : créez 5 produits en paiement unique, avec les prix proposés ci-dessous (modifiables) :
    | Produit | Prix | Variable de lien |
    |---|---|---|
    | Palier Débutant | 49 € | `..._DEBUTANT` |
    | Palier Intermédiaire | 99 € | `..._INTERMEDIAIRE` |
    | Palier Expert | 199 € | `..._EXPERT` |
-   | Pack complet | 279 € | `..._PACK` |
+   | Palier Aller plus loin | 149 € | `..._AVANCE` |
+   | Pack complet | 349 € | `..._PACK` |
    Si vous changez un prix, modifiez aussi `price_eur` dans `content/courses.py`, puis relancez le seed.
 3. Pour chaque produit, allez dans **Liens de paiement → + Nouveau** :
    - Onglet **Après le paiement** : *Ne pas afficher de page de confirmation* → *Rediriger vers votre site* : `https://VOTRE-APP.onrender.com/#merci`
@@ -107,9 +108,13 @@ Pour mettre **vos propres vidéos** :
    - ou un fichier MP4 (Supabase Storage, Bunny Stream).
 3. Dans Supabase, ouvrez **Table Editor → lessons**, puis collez le lien dans la colonne `video_url`. Le changement apparaît en moins d'une minute, sans redéploiement.
 
+## Accès libre (propriétaire et testeurs)
+
+La variable `PREVIEW_CODE` sur Render définit un code qui débloque toutes les leçons, à saisir sur `https://VOTRE-APP.onrender.com/#acces`. Videz la variable pour désactiver cet accès avant la mise en vente.
+
 ## L'assistant intégré (chatbot)
 
-La bulle turquoise en bas à droite ouvre l'assistant. Il connaît **88 erreurs et questions fréquentes**, réparties en 12 thèmes : suivre les cours, compte et accès, HTML/CSS, JavaScript, Python, pip, Git, Flask, Supabase, clés API, Stripe et Render.
+La bulle turquoise en bas à droite ouvre l'assistant. Il connaît **107 erreurs et questions fréquentes**, réparties en 17 thèmes : suivre les cours, compte et accès, HTML/CSS, JavaScript, Python, pip, Git, Flask, Supabase, clés API, Stripe, Render, Netlify, AWS, Docker, e-mails, IA et suivi.
 - L'élève colle son message d'erreur ou pose sa question en langage courant : l'assistant trouve la fiche la plus proche, avec la solution, le code et des suggestions « Voir aussi ».
 - Sur une leçon, il propose automatiquement les erreurs fréquentes de cette leçon (bouton « Demander à l'assistant » sous l'exercice).
 - Il fonctionne sans clé API, sans coût et sans envoyer de données à un service extérieur.
@@ -117,7 +122,7 @@ La bulle turquoise en bas à droite ouvre l'assistant. Il connaît **88 erreurs 
 
 ## Étape 6 · Avant de passer en vente réelle
 
-- [ ] Stripe en mode **live** : recréez les 4 produits et liens, le webhook live, puis mettez à jour les 10 variables Stripe sur Render.
+- [ ] Stripe en mode **live** : recréez les 5 produits et liens, le webhook live, puis mettez à jour les 12 variables Stripe sur Render.
 - [ ] Faites un vrai paiement, vérifiez la ligne dans `purchases`, puis remboursez-vous.
 - [ ] Ajoutez mentions légales, CGV (droit de rétractation pour le contenu numérique) et politique de confidentialité, liées dans le pied de page.
 - [ ] Activez les sauvegardes Supabase et une alerte d'erreurs (Sentry).

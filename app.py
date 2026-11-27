@@ -36,7 +36,7 @@ SITE_NAME = os.getenv("SITE_NAME", "Académie SaaS")
 # Code d'accès libre (propriétaire / testeurs) : débloque toutes les leçons. Vide = désactivé.
 PREVIEW_CODE = os.getenv("PREVIEW_CODE", "").strip()
 
-LEVEL_IDS = ("debutant", "intermediaire", "expert", "pack")
+LEVEL_IDS = ("debutant", "intermediaire", "expert", "avance", "pack")
 # URL publique de chaque lien de paiement (https://buy.stripe.com/...)
 PAYMENT_LINK_URLS = {k: os.getenv(f"STRIPE_LINK_URL_{k.upper()}", "") for k in LEVEL_IDS}
 # ID de chaque lien (plink_...) -> palier, pour le webhook
@@ -119,7 +119,7 @@ def owned_levels(user_id):
     rows = sb("GET", f"purchases?select=level_id&user_id=eq.{user_id}")
     owned = {r["level_id"] for r in rows}
     if "pack" in owned:
-        owned |= {"debutant", "intermediaire", "expert"}
+        owned |= {"debutant", "intermediaire", "expert", "avance"}
     return owned
 
 

@@ -15,7 +15,8 @@ CATEGORIES = [
     ("html", "HTML et CSS"), ("js", "JavaScript"), ("python", "Python"),
     ("pip", "Installation et pip"), ("git", "Git et GitHub"), ("flask", "Flask et API"),
     ("supabase", "Supabase"), ("cles", "Clés API et .env"), ("stripe", "Stripe et paiements"),
-    ("render", "Render et mise en ligne"),
+    ("render", "Render et mise en ligne"), ("netlify", "Netlify et Vercel"), ("aws", "AWS"),
+    ("docker", "Docker"), ("emails", "E-mails automatiques"), ("ia", "IA et suivi"),
 ]
 
 KB = []
@@ -106,7 +107,7 @@ E("plateforme", "Puis-je regarder sur plusieurs appareils ?", "plusieurs apparei
 '''Oui : connectez-vous avec le même e-mail sur votre téléphone, votre tablette et votre ordinateur. Votre progression est synchronisée. Le compte est personnel et ne doit pas être partagé.''')
 
 E("plateforme", "Quelle différence entre un palier et le Pack complet ?", "pack, différence, palier, lequel acheter, choisir offre",
-'''Chaque palier débloque ses 6 leçons. Le Pack complet débloque les 3 paliers pour moins cher que de les acheter séparément. Si vous partez de zéro et visez le lancement d'un SaaS, le Pack est le plus avantageux.''')
+'''Chaque palier débloque toutes ses leçons. Le Pack complet débloque les 4 paliers pour moins cher que de les acheter séparément. Si vous partez de zéro et visez le lancement d'un SaaS, le Pack est le plus avantageux.''')
 
 E("plateforme", "Le paiement est-il sécurisé ?", "paiement sécurisé, carte bancaire, stripe sûr, confiance, apple pay",
 '''Oui. Le paiement se fait sur une page Stripe, l'un des leaders mondiaux du paiement en ligne. Vos numéros de carte ne passent jamais par notre site. Carte, Apple Pay et Google Pay sont acceptés, et vous recevez un reçu par e-mail.''')
@@ -546,6 +547,118 @@ E("render", "Où voir les erreurs de mon site en ligne ?", "logs render, voir er
 
 E("render", "Que vérifie la page /healthz ?", "healthz, santé, vérifier configuration, supabase true",
 '''`https://votre-app.onrender.com/healthz` renvoie `{"status":"ok","supabase":true,"stripe":true}` quand tout est configuré. Un `false` indique une variable manquante sur Render : clés Supabase pour `supabase`, et `STRIPE_SECRET_KEY` pour `stripe`.''')
+
+
+# ─────────────────────────────── NETLIFY ────────────────────────────────
+E("netlify", "Erreur « Page not found » quand je rafraîchis une page sur Netlify", "page not found netlify, 404 netlify, rafraîchir 404, spa netlify, redirects",
+'''Votre site est une application d'une seule page : Netlify cherche un fichier qui n'existe pas. Ajoutez dans `netlify.toml` :
+```
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+```
+Vous pouvez aussi mettre une ligne `/*  /index.html  200` dans un fichier `_redirects` du dossier publié.''')
+
+E("netlify", "Mon API Flask ne fonctionne pas sur Netlify", "flask netlify, python netlify, api netlify marche pas, serveur netlify",
+'''Netlify n'exécute pas de serveur Python en continu : ses fonctions s'écrivent en JavaScript, TypeScript ou Go. Gardez l'API Flask sur Render, et faites passer les appels par un proxy Netlify :
+```
+[[redirects]]
+  from = "/api/*"
+  to = "https://votre-app.onrender.com/api/:splat"
+  status = 200
+  force = true
+```''')
+
+E("netlify", "Le déploiement Netlify échoue (« Build failed » ou « Deploy directory does not exist »)", "build failed netlify, deploy directory does not exist, publish directory, netlify erreur deploy",
+'''• Vérifiez le dossier publié : `publish = "static"` doit pointer vers le dossier qui contient `index.html`.
+• Pour du HTML pur, il n'y a rien à construire : `command = ""`.
+• Lisez le journal : Netlify > Deploys > le déploiement en échec > Deploy log.''')
+
+E("netlify", "Où mettre les variables d'environnement sur Netlify ?", "variables netlify, env netlify, clé netlify, environment variables netlify",
+'''Netlify > Site configuration > Environment variables. Après un ajout, relancez un déploiement (Deploys > Trigger deploy). Rappel : tout ce qui part dans un site statique est visible par les visiteurs. N'y mettez que des clés publiques ; les clés secrètes restent sur Render.''')
+
+E("netlify", "Netlify ou Vercel ?", "netlify ou vercel, vercel, différence netlify vercel",
+'''Les deux sont excellents pour un site statique ou un front JavaScript, avec des plans gratuits proches. Vercel est très lié à Next.js ; Netlify est souvent plus simple pour du HTML pur, avec ses formulaires intégrés. Pour l'API Python de la formation, gardez Render dans les deux cas.''')
+
+# ───────────────────────────────── AWS ──────────────────────────────────
+E("aws", "J'ai peur d'une facture AWS surprise", "facture aws, coût aws, budget aws, payer aws, free tier, surprise",
+'''1. Billing > Budgets : créez un budget mensuel (par exemple 10 €) avec une alerte e-mail à 80 %.
+2. Supprimez ce que vous n'utilisez plus : instances EC2, bases RDS, adresses IP élastiques.
+3. Vérifiez la région en haut à droite : des ressources oubliées dans une autre région continuent de coûter.
+4. En cas de facture anormale, contactez rapidement le support AWS.''')
+
+E("aws", "« AccessDenied » sur S3", "accessdenied, access denied s3, 403 s3, bucket refuse, s3 permission",
+'''• L'utilisateur IAM n'a pas le droit : ajoutez une politique qui autorise `s3:GetObject` et `s3:PutObject` sur ce bucket.
+• Le bucket est privé (c'est bien) : pour donner accès à une vidéo, générez un lien temporaire avec `generate_presigned_url` depuis le serveur.
+• Vérifiez la région du bucket dans `AWS_DEFAULT_REGION`.''')
+
+E("aws", "Quel service AWS pour héberger mon application Flask ?", "héberger flask aws, ec2, app runner, elastic beanstalk, lightsail, aws flask",
+'''Du plus simple au plus technique :
+• App Runner : envoie votre image Docker, AWS s'occupe du reste (le plus proche de Render).
+• Elastic Beanstalk : déploie du code Python avec peu de configuration.
+• Lightsail : petit serveur à prix fixe.
+• EC2 : serveur complet, que vous gérez entièrement.
+Pour débuter, Render reste plus simple et moins risqué.''')
+
+E("aws", "Ma clé AWS a fuité ou a été publiée", "clé aws publiée, access key leak, aws compromis, minage, clé aws github",
+'''Urgence absolue :
+1. IAM > Utilisateurs > Identifiants de sécurité : désactivez puis supprimez la clé.
+2. Créez-en une nouvelle et mettez-la à jour sur votre serveur.
+3. Vérifiez toutes les régions : des pirates lancent souvent des serveurs de minage.
+4. Contactez le support AWS si des frais apparaissent, et activez la double authentification sur le compte racine.''')
+
+# ──────────────────────────────── DOCKER ────────────────────────────────
+E("docker", "« Cannot connect to the Docker daemon »", "cannot connect to the docker daemon, docker daemon, docker not running, docker desktop",
+'''Docker n'est pas démarré. Lancez Docker Desktop (Mac ou Windows) et attendez qu'il indique « running ». Sous Linux : `sudo systemctl start docker`, puis ajoutez votre utilisateur au groupe docker pour éviter `sudo`.''')
+
+E("docker", "Mon conteneur tourne mais le site est inaccessible", "conteneur inaccessible, docker port, localhost docker, 0.0.0.0, connection refused docker",
+'''Deux causes fréquentes :
+• Le serveur écoute sur `127.0.0.1` dans le conteneur : il doit écouter sur `0.0.0.0` (`gunicorn app:app -b 0.0.0.0:8000`).
+• Le port n'est pas publié : lancez avec `docker run -p 8000:8000 …`.''')
+
+E("docker", "Mon image Docker est énorme ou se reconstruit lentement", "image lourde, docker lent, build lent, dockerignore, taille image",
+'''• Partez de `python:3.12-slim` plutôt que `python:3.12`.
+• Copiez `requirements.txt` et installez les dépendances AVANT de copier le reste du code : Docker réutilise ce cache.
+• Ajoutez un `.dockerignore` avec `venv/`, `.git/`, `.env`, `__pycache__/`.''')
+
+# ──────────────────────────────── E-MAILS ───────────────────────────────
+E("emails", "Mes e-mails arrivent dans les spams", "spam, courrier indésirable, email spam, spf, dkim, dmarc, délivrabilité",
+'''1. Vérifiez votre domaine chez votre service d'envoi (Resend, Brevo…) et ajoutez les enregistrements DNS SPF, DKIM et DMARC.
+2. Envoyez depuis une adresse de votre domaine, jamais depuis @gmail.com.
+3. Évitez les sujets « PROMO !!! » et les e-mails qui ne contiennent qu'une image.
+4. Testez votre note sur mail-tester.com.''')
+
+E("emails", "Resend renvoie une erreur 403 ou « domain is not verified »", "resend 403, domain is not verified, resend erreur, validation_error resend",
+'''Le domaine de l'adresse `from` n'est pas encore vérifié. Dans Resend > Domains, ajoutez les enregistrements DNS indiqués, puis attendez la validation (de quelques minutes à quelques heures). En attendant, testez avec l'adresse fournie par Resend, vers votre propre e-mail.''')
+
+# ───────────────────────────── IA ET SUIVI ──────────────────────────────
+E("ia", "L'API d'IA renvoie une erreur 401 (authentication_error)", "authentication_error, 401 anthropic, invalid x-api-key, clé ia invalide, anthropic_api_key",
+'''La clé est absente ou incorrecte.
+• Vérifiez la variable `ANTHROPIC_API_KEY` sur Render : clé complète, sans espace ni guillemets.
+• Vérifiez que la clé n'a pas été désactivée dans la console du fournisseur.
+• Redéployez après la modification.''')
+
+E("ia", "L'IA répond « 429 rate limit » ou « overloaded »", "429, rate limit, rate_limit_error, overloaded, trop de requêtes ia",
+'''Trop de requêtes en peu de temps, ou un service momentanément saturé.
+• Réessayez après quelques secondes (le SDK officiel réessaie déjà automatiquement quelques fois).
+• Limitez le nombre de questions par élève et par minute.
+• Si cela arrive souvent, consultez vos limites d'usage dans la console du fournisseur.''')
+
+E("ia", "Combien coûte l'IA dans mon SaaS et comment limiter la facture ?", "coût ia, prix ia, tokens, facture ia, limiter coût",
+'''Vous payez au nombre de tokens (des morceaux de mots) envoyés et reçus. Une question courte avec sa réponse coûte en général une fraction de centime. Pour garder le contrôle :
+• plafonnez `max_tokens` ;
+• limitez les questions par élève et par jour ;
+• réservez l'IA aux élèves connectés ou payants ;
+• fixez une limite de dépense mensuelle dans la console du fournisseur.''')
+
+E("ia", "Comment être prévenu quand mon site plante ?", "alerte erreur, sentry, être prévenu, surveiller site, monitoring, uptime",
+'''• Sentry (gratuit pour démarrer) : chaque erreur Python vous est envoyée par e-mail, avec la ligne de code. Ajoutez `sentry-sdk[flask]` et la variable `SENTRY_DSN`.
+• UptimeRobot : vérifie `/healthz` toutes les 5 minutes et vous alerte si le site ne répond plus.''')
+
+E("stripe", "Comment retirer l'accès quand un abonnement est annulé ?", "abonnement annulé, résiliation, subscription deleted, impayé, past_due, retirer accès",
+'''Écoutez les événements `customer.subscription.updated` et `customer.subscription.deleted` dans le webhook. Enregistrez le statut dans une table `subscriptions`, puis n'ouvrez l'accès que si le statut est `active` ou `trialing`. Activez aussi les relances automatiques des cartes refusées dans Stripe (Paramètres > Facturation).''')
+
 
 
 def export():

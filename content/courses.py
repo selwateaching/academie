@@ -22,10 +22,13 @@ LEVELS = [
     {"id": "expert", "position": 3, "title": "Expert", "subtitle": "Lancer et vendre",
      "price_eur": 199,
      "pitch": "Architecture multi-clients, paiements Stripe et liens de paiement, webhooks, déploiement sur Render, sécurité et lancement."},
+    {"id": "avance", "position": 4, "title": "Aller plus loin", "subtitle": "AWS, Netlify, Docker, IA",
+     "price_eur": 149,
+     "pitch": "Les autres hébergeurs (AWS, Netlify, Vercel), Docker, les e-mails automatiques, les abonnements mensuels, le suivi des erreurs et l'IA dans votre SaaS."},
 ]
 
-PACK = {"id": "pack", "title": "Pack complet", "price_eur": 279,
-        "pitch": "Les 3 paliers, accès à vie et mises à jour."}
+PACK = {"id": "pack", "title": "Pack complet", "price_eur": 349,
+        "pitch": "Les 4 paliers, accès à vie et mises à jour."}
 
 L = []  # leçons
 
@@ -48,7 +51,7 @@ lesson("debutant", 1, "c-est-quoi-un-saas", "C'est quoi une application SaaS ?",
         ("Les 3 pièces du puzzle", "Une application SaaS a toujours trois pièces. Le front, ce que l'utilisateur voit, écrit en HTML, CSS et JavaScript. Le back, le serveur qui réfléchit, ici en Python. Et la base de données, qui garde les informations : chez nous, Supabase."),
         ("Le trajet d'un clic", "Quand l'utilisateur clique, le navigateur envoie une requête au serveur. Le serveur vérifie qui il est, lit ou écrit dans la base de données, puis renvoie une réponse. Tout le web fonctionne avec ce aller-retour."),
         ("Où gagne-t-on de l'argent ?", "L'argent arrive grâce à un service de paiement comme Stripe. Le client paie via un lien de paiement, Stripe prévient votre serveur, et votre serveur débloque l'accès. C'est exactement ce que fait cette plateforme."),
-        ("Votre feuille de route", "Palier débutant : les bases HTML, CSS et Python. Palier intermédiaire : serveur, base de données, connexion. Palier expert : paiements, mise en ligne sur Render et sécurité. À la fin, vous saurez construire et vendre votre propre SaaS."),
+        ("Votre feuille de route", "Palier débutant : les bases HTML, CSS et Python. Palier intermédiaire : serveur, base de données, connexion. Palier expert : paiements, mise en ligne sur Render et sécurité. Puis le palier Aller plus loin : AWS, Netlify, Docker, e-mails, abonnements et intelligence artificielle. À la fin, vous saurez construire et vendre votre propre SaaS."),
     ],
     ("text", """
 Navigateur (HTML/CSS/JS)
@@ -607,7 +610,7 @@ lesson("expert", 6, "lancer-vendre", "Lancer, vendre et faire grandir son SaaS",
     "Domaine, e-mails, prix, premiers clients et indicateurs à suivre.",
     [
         ("Votre domaine et vos e-mails", "Achetez un nom de domaine, branchez-le sur Render, et configurez un service d'envoi d'e-mails comme Resend ou Brevo dans Supabase, Authentication puis SMTP. Vos e-mails de connexion partiront de votre propre adresse."),
-        ("Fixer son prix", "Le prix vient de la valeur pour le client, pas du temps passé. Proposez trois offres : la moyenne sera la plus choisie. Ici : trois paliers et un pack qui revient moins cher que les trois séparément."),
+        ("Fixer son prix", "Le prix vient de la valeur pour le client, pas du temps passé. Proposez trois offres : la moyenne sera la plus choisie. Ici : quatre paliers et un pack qui revient moins cher que les paliers achetés séparément."),
         ("Les premiers clients", "Vos dix premiers clients viennent de conversations, pas de publicité. Offrez la première leçon de chaque palier, partagez du contenu utile sur LinkedIn ou YouTube, et demandez un retour à chaque acheteur."),
         ("Les chiffres à suivre", "Suivez le nombre de visiteurs, le taux de conversion vers un achat, le revenu mensuel, et le taux de complétion des leçons. Un élève qui termine est un élève qui recommande."),
         ("Et maintenant ?", "Vous avez toutes les briques : HTML, CSS, JavaScript, Python, Flask, Supabase, Stripe et Render. Cette plateforme elle-même est votre projet de fin de parcours : étudiez son code, modifiez-la, et lancez la vôtre."),
@@ -625,6 +628,246 @@ CHECK-LIST DE LANCEMENT
 [ ] Sauvegardes Supabase activées, alerte d'erreurs branchée
 """),
     "Rédigez votre propre check-list de lancement et fixez une date. Partagez votre page d'accueil à 5 personnes de votre cible et notez leurs réactions.")
+
+
+# ─────────────────────────── PALIER 4 · ALLER PLUS LOIN ────────────────────────
+lesson("avance", 1, "choisir-hebergeur", "Render, Netlify, Vercel, AWS : lequel choisir ?", 12,
+    "Comprendre les grandes familles d'hébergement et choisir sans se tromper.",
+    [
+        ("Trois familles d'hébergeurs", "Il existe trois grandes familles. Les hébergeurs de sites statiques et de fonctions, comme Netlify et Vercel. Les plateformes d'applications, comme Render, qui font tourner un vrai serveur Python en continu. Et les géants du cloud, comme AWS, qui proposent des centaines de briques à assembler."),
+        ("Site statique ou serveur ?", "Un site statique, ce sont des fichiers HTML, CSS et JavaScript envoyés tels quels. Netlify et Vercel excellent là-dessus, gratuitement et très vite. Mais un serveur Flask qui tourne en permanence, avec une base de données et des webhooks, c'est le terrain de Render ou d'AWS."),
+        ("La bonne règle pour débuter", "Pour un premier SaaS en Python : tout sur Render, c'est le plus simple. Pour un site vitrine ou un front en JavaScript : Netlify ou Vercel. AWS, quand vous avez beaucoup de clients, des besoins précis, ou une équipe."),
+        ("Le duo gagnant", "Une architecture très courante : le site vitrine et le front sur Netlify, l'API Python sur Render, la base sur Supabase. Netlify redirige les appels slash api vers Render. Chaque outil fait ce qu'il fait de mieux."),
+        ("Penser au coût", "Netlify, Vercel et Render ont des plans gratuits généreux. AWS facture à l'usage : c'est très économique à grande échelle, mais une erreur de configuration peut coûter cher. Sur AWS, activez toujours une alerte de budget dès le premier jour."),
+    ],
+    ("text", """
+                 Site statique   Serveur Python   Base de données   Difficulté
+Netlify          ★★★ excellent   ✖ (fonctions JS)  ✖ (externe)       facile
+Vercel           ★★★ excellent   ~ (fonctions)     ✖ (externe)       facile
+Render           ★★  bon         ★★★ excellent     ★★ Postgres       facile
+AWS              ★★★ (S3)        ★★★ (tout)        ★★★ (RDS)         avancée
+Supabase         —               —                 ★★★ + Auth        facile
+
+Premier SaaS Python  →  Render + Supabase (+ Netlify pour la vitrine)
+"""),
+    "Pour votre projet, notez ce qui est statique et ce qui demande un serveur, puis choisissez l'hébergeur de chaque partie en justifiant en une phrase.",
+    free=True)
+
+lesson("avance", 2, "netlify", "Netlify : site statique, fonctions et proxy vers votre API", 15,
+    "Mettre un front en ligne sur Netlify et le relier à votre API Python sur Render.",
+    [
+        ("Netlify en deux minutes", "Netlify met en ligne un site statique depuis GitHub. Vous connectez le dépôt, vous indiquez le dossier à publier, et chaque git push redéploie le site. HTTPS, nom de domaine et réseau mondial sont inclus."),
+        ("Le fichier netlify.toml", "netlify point toml, à la racine du dépôt, décrit la commande de construction, le dossier à publier et les redirections. C'est l'équivalent du render point yaml pour Netlify."),
+        ("Netlify ne fait pas tourner Flask", "Attention : Netlify n'exécute pas de serveur Python en continu. Ses fonctions, appelées Netlify Functions, s'écrivent en JavaScript, TypeScript ou Go. Votre API Flask reste donc sur Render."),
+        ("Le proxy : la redirection magique", "Avec une règle de redirection, tout appel à slash api sur votre site Netlify est transmis à votre serveur Render. Le navigateur croit parler au même site : pas de problème de CORS, et votre front utilise simplement fetch slash api."),
+        ("Les pièges classiques", "Une application d'une seule page affiche une erreur 404 quand on rafraîchit ? Ajoutez une règle qui renvoie index point html. Une variable d'environnement manque ? Elle se règle dans Site configuration puis Environment variables, et il faut redéployer."),
+    ],
+    ("toml", """
+# netlify.toml — à la racine du dépôt du front
+[build]
+  publish = "static"          # dossier contenant index.html
+  command = ""                # rien à construire pour du HTML pur
+
+# 1) Proxy : /api/* et le webhook partent vers l'API Python sur Render
+[[redirects]]
+  from = "/api/*"
+  to = "https://academie-saas.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# 2) Application d'une seule page : toujours renvoyer index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+"""),
+    "Déployez le dossier static de la plateforme sur Netlify avec ce netlify.toml, puis vérifiez que le catalogue se charge via le proxy /api.")
+
+lesson("avance", 3, "aws-bases", "AWS : les services essentiels et la sécurité du compte", 16,
+    "S'y retrouver dans AWS : les 6 services à connaître et les réglages indispensables.",
+    [
+        ("AWS, le géant du cloud", "Amazon Web Services loue des serveurs, du stockage, des bases de données et des centaines d'autres services. Netflix ou Airbnb y tournent. C'est puissant, mais c'est une boîte à outils, pas une solution clés en main."),
+        ("Les 6 services à connaître", "S3 stocke des fichiers, comme vos vidéos de cours. CloudFront les diffuse vite partout dans le monde. EC2 loue un serveur complet. App Runner fait tourner une application web depuis une image Docker, comme Render. RDS héberge une base Postgres. Lambda exécute une fonction à la demande."),
+        ("Sécuriser le compte dès le premier jour", "Activez la double authentification sur le compte racine, puis ne l'utilisez plus. Créez un utilisateur avec IAM pour travailler au quotidien, avec seulement les droits nécessaires. C'est la règle du moindre privilège."),
+        ("Les clés AWS", "Les clés d'accès AWS, une Access Key ID et une Secret Access Key, donnent le contrôle de votre compte. Une clé publiée sur GitHub est exploitée en quelques minutes pour miner de la cryptomonnaie à vos frais. Elles vont uniquement dans les variables d'environnement du serveur."),
+        ("L'alerte de budget", "Dans Billing puis Budgets, créez un budget mensuel, par exemple dix euros, avec une alerte par e-mail. C'est votre ceinture de sécurité contre les mauvaises surprises sur la facture."),
+    ],
+    ("python", """
+# Envoyer une vidéo de cours sur S3 et générer un lien temporaire
+# pip install boto3     — clés dans les variables d'environnement :
+# AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION=eu-west-3 (Paris)
+import boto3
+
+s3 = boto3.client("s3")
+BUCKET = "academie-videos"          # bucket PRIVÉ (accès public bloqué)
+
+s3.upload_file("lecon-01.mp4", BUCKET, "debutant/lecon-01.mp4",
+               ExtraArgs={"ContentType": "video/mp4"})
+
+# Lien valable 1 heure, à générer côté serveur APRÈS avoir vérifié l'achat
+url = s3.generate_presigned_url(
+    "get_object",
+    Params={"Bucket": BUCKET, "Key": "debutant/lecon-01.mp4"},
+    ExpiresIn=3600,
+)
+print(url)
+"""),
+    "Créez un compte AWS, activez la double authentification, créez un utilisateur IAM et un budget de 10 € avec alerte e-mail.")
+
+lesson("avance", 4, "docker", "Docker : emballer son application pour la déployer partout", 15,
+    "Créer une image Docker de votre application Flask et la lancer n'importe où.",
+    [
+        ("Le problème que Docker résout", "Ça marche sur mon ordinateur, mais pas sur le serveur : c'est le problème classique. Docker emballe votre code, Python, les bibliothèques et les réglages dans une boîte appelée image. Cette boîte fonctionne de la même façon partout."),
+        ("Image et conteneur", "L'image est la recette figée, construite à partir d'un fichier Dockerfile. Le conteneur est l'image en train de tourner. Une même image peut lancer plusieurs conteneurs, sur votre ordinateur, sur Render, sur AWS App Runner ou ailleurs."),
+        ("Le Dockerfile ligne par ligne", "FROM choisit l'image de départ, ici Python. WORKDIR définit le dossier de travail. COPY copie les fichiers. RUN installe les dépendances. CMD indique la commande de démarrage, gunicorn. On copie requirements point txt en premier pour profiter du cache et accélérer les reconstructions."),
+        ("Construire et lancer", "docker build construit l'image, docker run la lance. Le paramètre tiret p relie un port de votre ordinateur à celui du conteneur. Les secrets se passent avec tiret tiret env-file, jamais écrits dans le Dockerfile."),
+        ("Le piège du 0.0.0.0", "Dans un conteneur, le serveur doit écouter sur 0.0.0.0 et non sur localhost, sinon il est injoignable depuis l'extérieur. Gunicorn avec tiret b 0.0.0.0 règle le problème. Ajoutez aussi un fichier .dockerignore pour ne pas embarquer venv ni .env."),
+    ],
+    ("dockerfile", """
+# Dockerfile — à la racine du projet
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+ENV PORT=8000
+CMD gunicorn app:app -b 0.0.0.0:${PORT} --workers 2 --timeout 60
+
+# .dockerignore :  venv/  .env  __pycache__/  .git/  dist/
+#
+# Terminal :
+#   docker build -t academie-saas .
+#   docker run -p 8000:8000 --env-file .env academie-saas
+#   → http://localhost:8000
+"""),
+    "Ajoutez ce Dockerfile à la plateforme, construisez l'image et lancez-la en local avec votre fichier .env.")
+
+lesson("avance", 5, "emails-auto", "E-mails automatiques : bienvenue, reçus, relances", 13,
+    "Envoyer des e-mails depuis Python avec Resend et éviter le dossier spam.",
+    [
+        ("Pourquoi des e-mails automatiques", "Un e-mail de bienvenue après l'achat, un rappel quand l'élève n'a pas avancé depuis une semaine, un message de félicitations à la fin d'un palier : ces e-mails augmentent fortement le taux de complétion et les ventes."),
+        ("Utiliser un service d'envoi", "N'envoyez jamais d'e-mails depuis votre propre serveur : ils finiraient en spam. Utilisez un service spécialisé comme Resend, Brevo ou Postmark. Vous obtenez une clé API à mettre dans les variables d'environnement."),
+        ("Vérifier son domaine", "Le service vous donne des enregistrements DNS à ajouter chez votre registrar : SPF, DKIM et DMARC. Ils prouvent que les e-mails viennent bien de vous. Sans eux, Gmail et Outlook les classent en spam."),
+        ("Envoyer depuis le webhook", "Le meilleur moment pour l'e-mail de bienvenue, c'est dans le webhook Stripe, juste après avoir enregistré l'achat. Une seule requête HTTP suffit, comme le montre le code de la leçon."),
+        ("Les règles à respecter", "Les e-mails liés à un achat sont autorisés. Pour les newsletters et les relances commerciales, il faut le consentement de l'élève et un lien de désinscription dans chaque message : c'est le RGPD."),
+    ],
+    ("python", """
+import os, requests
+
+def envoyer_email(destinataire, sujet, html):
+    rep = requests.post(
+        "https://api.resend.com/emails",
+        headers={"Authorization": f"Bearer {os.environ['RESEND_API_KEY']}"},
+        json={
+            "from": "Académie SaaS <bonjour@mon-domaine.fr>",  # domaine vérifié
+            "to": [destinataire],
+            "subject": sujet,
+            "html": html,
+        },
+        timeout=10,
+    )
+    rep.raise_for_status()
+
+# Dans le webhook Stripe, après enregistrer_achat(...) :
+# envoyer_email(email, "Bienvenue dans le palier Expert 🎉",
+#     "<h1>Merci !</h1><p>Votre accès est ouvert : "
+#     "<a href='https://mon-domaine.fr/#parcours'>commencer</a>.</p>")
+"""),
+    "Créez un compte Resend, vérifiez un domaine (ou utilisez l'adresse de test), puis envoyez-vous un e-mail de bienvenue depuis Python.")
+
+lesson("avance", 6, "abonnements-stripe", "Abonnements mensuels et portail client Stripe", 16,
+    "Passer du paiement unique à l'abonnement, sans perdre le contrôle des accès.",
+    [
+        ("Paiement unique ou abonnement ?", "Le paiement unique est simple et rassurant pour une formation. L'abonnement crée un revenu récurrent, idéal pour un logiciel qu'on utilise chaque mois. Beaucoup de SaaS proposent les deux : mensuel, et annuel avec deux mois offerts."),
+        ("Créer un prix récurrent", "Dans Stripe, sur le produit, ajoutez un prix Récurrent, mensuel ou annuel, puis créez un lien de paiement avec ce prix. Le client est prélevé automatiquement chaque mois."),
+        ("Les événements à écouter", "Avec un abonnement, il ne suffit plus d'écouter le paiement initial. customer point subscription point updated signale un changement d'offre ou un impayé. customer point subscription point deleted signale la fin de l'abonnement : il faut alors retirer l'accès."),
+        ("Une table subscriptions", "On enregistre dans Supabase l'identifiant client Stripe, l'identifiant d'abonnement, le statut et la date de fin de période. L'accès est ouvert tant que le statut est active ou trialing."),
+        ("Le portail client", "Le portail client Stripe permet à l'abonné de changer de carte, de télécharger ses factures ou de résilier, sans vous écrire. Une seule ligne de code crée le lien vers ce portail."),
+    ],
+    ("python", """
+# Webhook : suivre l'état des abonnements
+if event["type"] in ("customer.subscription.created",
+                     "customer.subscription.updated",
+                     "customer.subscription.deleted"):
+    sub = event["data"]["object"]
+    sb("POST", "subscriptions?on_conflict=stripe_subscription_id",
+       json={"stripe_subscription_id": sub["id"],
+             "stripe_customer_id": sub["customer"],
+             "status": sub["status"],            # active, past_due, canceled...
+             "current_period_end": sub["current_period_end"]},
+       headers={"Prefer": "resolution=merge-duplicates"})
+
+# Bouton « Gérer mon abonnement » : lien vers le portail client Stripe
+@app.post("/api/portail")
+@login_required
+def portail():
+    customer_id = trouver_customer_id(g.user["id"])
+    session = stripe.billing_portal.Session.create(
+        customer=customer_id, return_url="https://mon-domaine.fr/#compte")
+    return jsonify(url=session.url)
+"""),
+    "Créez un prix mensuel en mode test, abonnez-vous avec la carte 4242, puis résiliez depuis le portail client et observez les événements reçus.")
+
+lesson("avance", 7, "suivi-erreurs", "Suivre son SaaS : erreurs, statistiques, sauvegardes", 12,
+    "Savoir ce qui se passe dans votre application avant que vos clients ne vous le disent.",
+    [
+        ("Voir les erreurs en direct", "Sentry capture chaque erreur Python en production, avec la ligne de code, l'utilisateur concerné et le contexte. Vous recevez une alerte par e-mail. Il suffit de trois lignes dans app point py."),
+        ("Mesurer les visites sans espionner", "Plausible ou Umami mesurent les visites, les pages vues et les sources de trafic, sans cookies ni bandeau de consentement. Vous voyez quelles pages convertissent en achats."),
+        ("Surveiller la disponibilité", "Un service comme UptimeRobot visite votre page slash healthz toutes les cinq minutes et vous prévient si le site tombe. Sur le plan gratuit de Render, cela évite aussi une partie des mises en veille."),
+        ("Les sauvegardes", "Supabase sauvegarde la base chaque jour sur les plans payants. Faites aussi un export manuel avant chaque grosse modification. Une sauvegarde qu'on n'a jamais testée n'est pas une sauvegarde : essayez une restauration une fois."),
+        ("Les chiffres de la semaine", "Chaque lundi, regardez cinq chiffres : visiteurs, inscriptions, ventes, chiffre d'affaires et nombre d'erreurs. Notez-les dans un tableau : la tendance compte plus que le chiffre du jour."),
+    ],
+    ("python", """
+# pip install "sentry-sdk[flask]"   — DSN fourni par sentry.io
+import os, sentry_sdk
+
+if os.getenv("SENTRY_DSN"):
+    sentry_sdk.init(
+        dsn=os.environ["SENTRY_DSN"],
+        traces_sample_rate=0.1,      # 10 % des requêtes mesurées
+        send_default_pii=False,      # pas de données personnelles
+    )
+
+# Statistiques sans cookies (Plausible) : une ligne dans <head> de index.html
+# <script defer data-domain="mon-domaine.fr" src="https://plausible.io/js/script.js"></script>
+"""),
+    "Créez un compte Sentry gratuit, ajoutez le DSN sur Render, puis provoquez une erreur volontaire et vérifiez que l'alerte arrive.")
+
+lesson("avance", 8, "ia-dans-saas", "Ajouter l'intelligence artificielle à son SaaS", 16,
+    "Appeler une API d'IA depuis Flask, maîtriser les coûts et protéger sa clé.",
+    [
+        ("Ce que l'IA apporte à un SaaS", "Un assistant qui répond aux questions des élèves, la correction automatique d'exercices, la génération de résumés ou de quiz : une API d'intelligence artificielle ajoute ces fonctions en quelques lignes de code."),
+        ("Le principe d'une API d'IA", "Votre serveur envoie un message au modèle, par exemple Claude d'Anthropic, et reçoit une réponse en texte. Vous payez au volume de texte traité, compté en tokens. Une question courte coûte une fraction de centime."),
+        ("La clé reste sur le serveur", "L'appel à l'IA se fait toujours depuis Flask, jamais depuis le navigateur. Sinon, n'importe qui pourrait copier votre clé et utiliser l'IA à vos frais. La clé va dans la variable ANTHROPIC_API_KEY sur Render."),
+        ("Maîtriser les coûts", "Limitez la longueur des réponses avec max_tokens, limitez le nombre de questions par élève et par jour, et réservez l'IA aux élèves connectés. Fixez aussi une limite de dépense dans la console du fournisseur."),
+        ("Donner du contexte", "Le message système décrit le rôle de l'IA : tu es le tuteur de l'Académie, tu réponds en français, simplement, à propos de la leçon en cours. Plus le contexte est précis, meilleures sont les réponses."),
+    ],
+    ("python", """
+# pip install anthropic      — variable ANTHROPIC_API_KEY sur Render
+import anthropic
+from flask import request, jsonify, g
+
+client = anthropic.Anthropic()          # lit ANTHROPIC_API_KEY
+
+@app.post("/api/tuteur")
+@login_required                          # réservé aux élèves connectés
+def tuteur():
+    question = str((request.get_json(silent=True) or {}).get("question", ""))[:1000]
+    if not question.strip():
+        return jsonify(error="question vide"), 400
+    msg = client.messages.create(
+        model="claude-sonnet-5-5",
+        max_tokens=600,                  # plafonne le coût de chaque réponse
+        system="Tu es le tuteur de l'Académie SaaS. Réponds en français, "
+               "simplement, avec des exemples de code courts.",
+        messages=[{"role": "user", "content": question}],
+    )
+    return jsonify(reponse=msg.content[0].text)
+"""),
+    "Créez une clé API, fixez une limite de dépense, puis ajoutez la route /api/tuteur et posez-lui une question sur la leçon Flask.")
 
 
 def export():

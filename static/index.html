@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Académie SaaS</title>
-<meta name="description" content="Formation vidéo pour créer et vendre une application SaaS : HTML, Python, Flask, Supabase, Stripe, Render. Trois paliers : Débutant, Intermédiaire, Expert.">
+<meta name="description" content="Formation vidéo pour créer et vendre une application SaaS : HTML, Python, Flask, Supabase, Stripe, Render, Netlify, AWS, Docker, IA. Quatre paliers : Débutant, Intermédiaire, Expert, Aller plus loin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="/config.js"></script>
@@ -51,7 +51,7 @@ nav a.cta{background:var(--turq);color:#062033}
 .hero-fig{aspect-ratio:13/10;width:100%}.hero-fig svg{width:100%;height:100%;display:block}
 .flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.sec-head p{color:var(--muted);margin:0;max-width:36em}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
 .lv-tag{font-size:14px;color:var(--accent-ink);font-weight:600}
 .lv-pitch{color:var(--muted);font-size:15px;margin:0 0 14px}
@@ -63,8 +63,8 @@ nav a.cta{background:var(--turq);color:#062033}
 .free{font-size:12px;font-weight:600;color:#2a1200;background:var(--orange);border-radius:6px;padding:2px 6px;margin-left:6px;white-space:nowrap}
 .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .stack div{padding:16px;border-radius:14px;background:var(--soft)}.stack b{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;display:block}.stack span{color:var(--muted);font-size:14px}
-.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.price{font:700 40px "Space Grotesk",sans-serif;margin:6px 0}.price small{font-size:15px;color:var(--muted);font-weight:500}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.price{font:700 40px "Space Grotesk",sans-serif;margin:6px 0}.price small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:2px}
 .card.best{background:var(--marine);color:#fff;border-color:var(--marine);box-shadow:inset 0 4px 0 var(--orange)}.card.best .lv-pitch,.card.best .price small{color:#b9d3de}
 .owned{color:var(--accent-ink);font-weight:600}
 .faq details{border-top:1px solid var(--line);padding:6px 0}.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}.faq p{color:var(--muted);margin:0 0 12px}
@@ -140,9 +140,9 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .help-link{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .help-link p{margin:0;color:var(--muted)}
 @media(max-width:600px){#bot{inset:0;width:100%;height:100%;border-radius:0;border:0}#bot-fab{right:14px;bottom:14px}#bot:not([hidden])~#bot-fab{display:none}}
-@media(max-width:1000px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:minmax(0,1fr)}aside .card{position:static}}
+@media(max-width:1000px){.lesson-grid{grid-template-columns:minmax(0,1fr)}aside .card{position:static}}
 @media(max-width:860px){.levels{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-fig{max-width:520px}}
-@media(max-width:600px){.prices{grid-template-columns:minmax(0,1fr)}.stage.anim{aspect-ratio:auto}.stage.anim .scene{position:relative;min-height:330px;padding-top:46px}.scene .num{right:18px}nav a{padding:8px 9px;font-size:15px}.ctrl .lbl{display:none}.scene{padding-bottom:62px}}
+@media(max-width:600px){.levels,.prices{grid-template-columns:minmax(0,1fr)}.stage.anim{aspect-ratio:auto}.stage.anim .scene{position:relative;min-height:330px;padding-top:46px}.scene .num{right:18px}nav a{padding:8px 9px;font-size:15px}.ctrl .lbl{display:none}.scene{padding-bottom:62px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -310,6 +310,7 @@ function updateNav() {
 
 function heroFig() {
   const blocks = [[30, 270, 90, 'Débutant', 'Palier 1', '<html>'], [190, 190, 170, 'Intermédiaire', 'Palier 2', 'def api():'], [350, 110, 250, 'Expert', 'Palier 3', '$ deploy']];
+  const extra = `<g transform="translate(432,40)"><rect x="-62" y="-16" width="124" height="30" rx="15" fill="#ff8a3d"/><text y="4" text-anchor="middle" fill="#2a1200" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">+ Aller plus loin</text></g>`;
   const b = blocks.map(([x, y, h, t, p, chip]) => `
     <polygon points="${x},${y} ${x + 30},${y - 20} ${x + 160},${y - 20} ${x + 130},${y}" fill="#5eead4"/>
     <polygon points="${x + 130},${y} ${x + 160},${y - 20} ${x + 160},${y + h - 20} ${x + 130},${y + h}" fill="#0a3a63"/>
@@ -319,10 +320,11 @@ function heroFig() {
     <text x="${x + 65}" y="${y + 52}" text-anchor="middle" fill="#fff" font-size="${t.length > 9 ? 15 : 17}" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">${t}</text>
     <g transform="translate(${x + 80},${y - 46})"><rect x="-50" y="-15" width="100" height="28" rx="8" fill="#071428" stroke="#14c8c0" stroke-width="1.2"/>
     <text y="4" text-anchor="middle" fill="#5eead4" font-size="12" font-family="JetBrains Mono, monospace">${esc(chip)}</text></g>`).join('');
-  return `<svg viewBox="0 0 520 400" role="img" aria-label="Trois marches : Débutant, Intermédiaire, Expert">
+  return `<svg viewBox="0 0 520 400" role="img" aria-label="Trois marches Débutant, Intermédiaire, Expert, puis Aller plus loin">
     <ellipse cx="270" cy="368" rx="250" ry="18" fill="#000" opacity=".25"/>
     ${b}
     <path class="flow" d="M110 262 C 170 240, 210 200, 270 182 S 380 120, 430 102" fill="none" stroke="#14c8c0" stroke-width="3" stroke-linecap="round"/>
+    ${extra}
     <circle cx="430" cy="100" r="7" fill="#ff8a3d"/><circle cx="430" cy="100" r="15" fill="none" stroke="#ff8a3d" opacity=".5"/>
   </svg>`;
 }
@@ -353,16 +355,16 @@ function renderHome() {
     ['Python', 'Variables, boucles, fonctions, dictionnaires'], ['Flask', 'Serveur web, routes, API REST, gunicorn'],
     ['Git & GitHub', 'Versionner, pousser, déployer automatiquement'], ['Supabase', 'Tables Postgres, Auth, Row Level Security'],
     ['Clés API & .env', 'Clés publiques vs secrètes, variables d\'environnement'], ['Stripe', 'Produits, liens de paiement, webhooks signés'],
-    ['Render', 'render.yaml, variables, logs, domaine'], ['Lancement', 'Sécurité, RGPD, prix, premiers clients']
+    ['Render', 'render.yaml, variables, logs, domaine'], ['Netlify & Vercel', 'Sites statiques, proxy vers l\'API'], ['AWS', 'S3, App Runner, IAM, budget'], ['Docker', 'Dockerfile, images, conteneurs'], ['E-mails & abonnements', 'Resend, SPF/DKIM, Stripe récurrent'], ['IA & suivi', 'API d\'IA, Sentry, statistiques'], ['Lancement', 'Sécurité, RGPD, prix, premiers clients']
   ].map(([t, s]) => `<div><b>${t}</b><span>${s}</span></div>`).join('');
   const offers = [...S.levels.map(l => ({ id: l.id, title: l.title, sub: l.subtitle, price: l.price_eur, pitch: l.pitch })),
-    S.pack ? { id: 'pack', title: S.pack.title, sub: 'Les 3 paliers', price: S.pack.price_eur, pitch: S.pack.pitch, best: true } : null].filter(Boolean);
+    S.pack ? { id: 'pack', title: S.pack.title, sub: `Les ${S.levels.length} paliers`, price: S.pack.price_eur, pitch: S.pack.pitch, best: true } : null].filter(Boolean);
   const priceCards = offers.map(o => {
     const own = o.id === 'pack' ? S.owned.includes('pack') : has(o.id);
     return `<article class="card ${o.best ? 'best' : ''}">
       <span class="lv-tag" ${o.best ? 'style="color:var(--orange)"' : ''}>${o.best ? 'Le plus avantageux' : esc(o.sub)}</span>
       <h3 style="margin:6px 0 0">${esc(o.title)}</h3>
-      <div class="price">${o.price} €<small> · paiement unique</small></div>
+      <div class="price">${o.price} €<small>paiement unique</small></div>
       ${o.best && sum > o.price ? `<div style="color:var(--orange);font-weight:600;margin-bottom:6px">Économisez ${sum - o.price} €</div>` : ''}
       <p class="lv-pitch" style="flex:1">${esc(o.pitch)}</p>
       ${own ? '<span class="owned">✓ Déjà débloqué</span>' : `<button class="btn ${o.best ? 'btn-orange' : 'btn-marine'}" data-buy="${esc(o.id)}">Acheter</button>`}
@@ -372,17 +374,17 @@ function renderHome() {
   <section class="hero band"><div class="wrap">
     <div>
       <h1>Créez et vendez votre application SaaS, de zéro à en ligne.</h1>
-      <p class="lead">Python, HTML, Supabase, Stripe et Render expliqués pas à pas en vidéos courtes. Trois paliers pour passer de débutant complet à créateur de SaaS.</p>
+      <p class="lead">Python, HTML, Supabase, Stripe, Render, Netlify, AWS et IA expliqués pas à pas en vidéos courtes. Quatre paliers pour passer de débutant complet à créateur de SaaS.</p>
       <div class="acts">
         ${firstFree ? `<a class="btn btn-turq" href="#${esc(firstFree.id)}">Regarder la 1re leçon gratuite</a>` : ''}
         <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
       </div>
-      <div class="stats"><span><b>${S.lessons.length}</b>leçons vidéo</span><span><b>${fmtMin(total)}</b>de formation</span><span><b>3</b>paliers</span><span><b>1</b>leçon offerte par palier</span></div>
+      <div class="stats"><span><b>${S.lessons.length}</b>leçons vidéo</span><span><b>${fmtMin(total)}</b>de formation</span><span><b>${S.levels.length}</b>paliers</span><span><b>1</b>leçon offerte par palier</span></div>
     </div>
     <div class="hero-fig">${heroFig()}</div>
   </div></section>
   <section class="band" id="parcours"><div class="wrap">
-    <div class="sec-head"><h2>Le parcours en trois paliers</h2><p>Chaque leçon : une vidéo courte, le code complet à copier, un exercice concret et sa transcription.</p></div>
+    <div class="sec-head"><h2>Le parcours en ${S.levels.length === 4 ? 'quatre' : S.levels.length} paliers</h2><p>Chaque leçon : une vidéo courte, le code complet à copier, un exercice concret et sa transcription.</p></div>
     <div class="levels">${S.levels.map(levelCard).join('')}</div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
@@ -632,7 +634,9 @@ const LESSON_CATS = {
   'python-fonctions': ['python'], 'outils-dev': ['pip', 'git'], 'javascript-fetch': ['js'], 'flask-serveur': ['flask', 'pip'],
   'api-rest': ['flask', 'js'], 'supabase-tables': ['supabase'], 'auth-supabase': ['supabase', 'plateforme'],
   'cles-api-env': ['cles', 'git'], 'architecture-saas': ['supabase'], 'stripe-liens-paiement': ['stripe'],
-  'webhooks-stripe': ['stripe'], 'deployer-render': ['render', 'pip'], 'securite-production': ['render', 'cles'], 'lancer-vendre': ['render', 'stripe']
+  'webhooks-stripe': ['stripe'], 'deployer-render': ['render', 'pip'], 'securite-production': ['render', 'cles'], 'lancer-vendre': ['render', 'stripe'],
+  'choisir-hebergeur': ['netlify', 'aws', 'render'], 'netlify': ['netlify'], 'aws-bases': ['aws'], 'docker': ['docker'],
+  'emails-auto': ['emails'], 'abonnements-stripe': ['stripe'], 'suivi-erreurs': ['ia', 'render'], 'ia-dans-saas': ['ia']
 };
 const POPULAR = ['Par où commencer', 'ModuleNotFoundError', 'payé mais mes leçons', 'CSS ne s\'applique pas', 'IndentationError', 'Signature invalide', 'marche en local mais pas sur Render'];
 const STOP = new Set('le la les un une des de du d l et ou a au aux en dans pour par sur avec est sont je j me m mon ma mes tu te vous votre vos ce c cet cette ces que qu qui quoi comment pourquoi quand faire fait il elle on pas ne n plus ai as avez ca cela y se s si mais donc car comme tout tous tres bien peut peux dois faut quel quelle quels ma moi lui leur leurs the to of is in it and for on'.split(' '));
@@ -708,7 +712,7 @@ function botLesson() {
 }
 function botWelcome() {
   $('#bot-msgs').innerHTML = '';
-  botAdd(`<p>Bonjour ! Je suis l'assistant de l'Académie. Je connais <b>${BOT.kb.length} erreurs et questions fréquentes</b> : HTML, Python, Flask, Supabase, Stripe, Render…</p><p>Collez votre message d'erreur ou posez votre question.</p>`, 'bot');
+  botAdd(`<p>Bonjour ! Je suis l'assistant de l'Académie. Je connais <b>${BOT.kb.length} erreurs et questions fréquentes</b> : HTML, Python, Flask, Supabase, Stripe, Render, Netlify, AWS, Docker…</p><p>Collez votre message d'erreur ou posez votre question.</p>`, 'bot');
   if (LESSON_CATS[BOT.ctx]) botLesson();
   else botSugg(POPULAR.map(p => (botSearch(p)[0] || {}).e).filter(Boolean), 'Questions fréquentes');
   $('#bot-msgs').scrollTop = 0;

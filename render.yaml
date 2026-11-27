@@ -36,6 +36,8 @@ services:
         sync: false
       - key: STRIPE_LINK_URL_EXPERT
         sync: false
+      - key: STRIPE_LINK_URL_AVANCE
+        sync: false
       - key: STRIPE_LINK_URL_PACK
         sync: false
       # Stripe > Liens de paiement : ID du lien (plink_...)
@@ -44,6 +46,8 @@ services:
       - key: STRIPE_LINK_ID_INTERMEDIAIRE
         sync: false
       - key: STRIPE_LINK_ID_EXPERT
+        sync: false
+      - key: STRIPE_LINK_ID_AVANCE
         sync: false
       - key: STRIPE_LINK_ID_PACK
         sync: false
