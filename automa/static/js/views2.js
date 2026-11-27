@@ -1,4 +1,4 @@
-/* Pages : modèles, glossaire, révision, examen, certificats, classement, profil, offres, contact. */
+/* Pages : modèles, glossaire, révision, examen, attestations, classement, profil, offres, contact. */
 "use strict";
 (function () {
   const { esc, h, $, $$ } = A;
@@ -9,7 +9,7 @@
   V.recipes = async function (app) {
     const rec = await A.get("/api/recipes");
     const depts = [...new Set(rec.map(r => r.dept))];
-    app.innerHTML = `<div class="wrap"><h1>Modèles d'automatisation administrative</h1><p class="lead muted">12 cas réels, avec le scénario cible sur n8n et sur Make, le gain estimé et les pièges à éviter.</p>
+    app.innerHTML = `<div class="wrap"><h1>Modèles d'automatisation administrative</h1><p class="lead muted">${A.S.config.missions.total} cas réels, avec le scénario cible sur n8n et sur Make, le gain estimé et les pièges à éviter.</p>
       <div class="filters" role="group" aria-label="Filtrer par service"><button class="btn small" data-d="">Tous</button>${depts.map(d => `<button class="btn small ghost" data-d="${esc(d)}">${esc(d)}</button>`).join("")}</div>
       <div class="grid3" id="rg"></div></div>`;
     const paint = d => {
@@ -87,7 +87,7 @@
   function examResult(app, t, res, auto) {
     app.innerHTML = `<div class="wrap narrow"><div class="card center result ${res.passed ? "pass" : "fail"}"><div class="big-score">${res.score} %</div><h1>${res.passed ? "Examen réussi 🎉" : "Pas encore…"}</h1>
       ${auto ? `<p class="tiny">Temps écoulé : la copie a été remise automatiquement.</p>` : ""}<p>Seuil de réussite : ${res.pass} %.</p>
-      ${res.certificate ? `<p><a class="btn big" href="#/certificat/${res.certificate}">🎓 Voir mon certificat</a></p>` : ""}${res.reason ? `<div class="fb note">${esc(res.reason)}</div>` : ""}
+      ${res.certificate ? `<p><a class="btn big" href="#/certificat/${res.certificate}">🎓 Voir mon attestation</a></p>` : ""}${res.reason ? `<div class="fb note">${esc(res.reason)}</div>` : ""}
       <p><a class="btn ghost" href="#/examen/${t.id}">Repasser l'examen</a> <a class="btn ghost" href="#/parcours/${t.id}">Retour au parcours</a></p></div>
       <h2>Détail</h2>${res.detail.map((d, i) => `<div class="card ${d.correct ? "dok" : "dko"}"><strong>${d.correct ? "✔" : "✘"} Question ${i + 1}</strong><div class="prompt">${A.md(d.prompt || "(scénario)")}</div>${d.correct ? "" : `<p><strong>Bonne réponse :</strong> ${esc(d.solution)}</p>`}<p class="tiny">📘 ${esc(d.explain)}</p></div>`).join("")}</div>`;
     window.scrollTo(0, 0);
@@ -96,17 +96,17 @@
   /* ---------- certificats ---------- */
   V.certificate = async function (app, code) {
     const c = await A.get(`/api/verify/${encodeURIComponent(code)}`);
-    if (!c.valid) { app.innerHTML = `<div class="wrap narrow"><div class="card center"><h1>❌ Certificat introuvable</h1><p>Aucun certificat ne correspond au code <code>${esc(code)}</code>.</p><p><a class="btn" href="#/verifier">Réessayer</a></p></div></div>`; return; }
+    if (!c.valid) { app.innerHTML = `<div class="wrap narrow"><div class="card center"><h1>❌ Attestation introuvable</h1><p>Aucune attestation ne correspond au code <code>${esc(code)}</code>.</p><p><a class="btn" href="#/verifier">Réessayer</a></p></div></div>`; return; }
     const url = location.origin + "/#/certificat/" + c.code;
-    app.innerHTML = `<div class="wrap"><div class="cert" id="cert"><div class="cert-in"><div class="cert-brand">⚡ ${esc(A.S.config.brand.name)}</div><p class="cert-k">CERTIFICAT DE RÉUSSITE</p><p>Décerné à</p><h1 class="cert-name">${esc(c.holder)}</h1>
+    app.innerHTML = `<div class="wrap"><div class="cert" id="cert"><div class="cert-in"><div class="cert-brand">⚡ ${esc(A.S.config.brand.name)}</div><p class="cert-k">ATTESTATION DE RÉUSSITE</p><p>Décerné à</p><h1 class="cert-name">${esc(c.holder)}</h1>
       <p>pour avoir validé le parcours</p><h2 class="cert-title">${esc(c.title)}</h2><p>avec un résultat de <strong>${c.score} %</strong></p>
-      <div class="cert-foot"><span>Délivré le ${esc(c.issued_at)}<br>par ${esc(c.issuer)}</span><span>Code de vérification<br><strong class="mono">${esc(c.code)}</strong></span></div><p class="tiny cert-url">Vérifier : ${esc(url)}</p></div></div>
-      <p class="center noprint"><span class="chip ok">✔ Certificat authentique</span> <button class="btn" id="pr">🖨 Imprimer / enregistrer en PDF</button> <button class="btn ghost" id="cp">Copier le lien de vérification</button></p></div>`;
+      <div class="cert-foot"><span>Délivré le ${esc(c.issued_at)}<br>par ${esc(c.issuer)}</span><span>Code de vérification<br><strong class="mono">${esc(c.code)}</strong></span></div><p class="tiny cert-kind">${esc(c.kind)}</p><p class="tiny cert-url">Vérifier : ${esc(url)}</p></div></div>
+      <p class="center noprint"><span class="chip ok">✔ Attestation authentique</span> <button class="btn" id="pr">🖨 Imprimer / enregistrer en PDF</button> <button class="btn ghost" id="cp">Copier le lien de vérification</button></p></div>`;
     $("#pr").onclick = () => window.print();
     $("#cp").onclick = () => navigator.clipboard.writeText(url).then(() => A.toast("Lien copié ✔", "info"), () => A.toast(esc(url), "info", 9000));
   };
   V.verify = async function (app) {
-    app.innerHTML = `<div class="wrap narrow"><div class="card"><h1>Vérifier un certificat</h1><form id="vf"><label>Code du certificat<input name="c" placeholder="AL-XXXXXXXXXX" required maxlength="20" autocomplete="off"></label><button class="btn">Vérifier</button></form></div></div>`;
+    app.innerHTML = `<div class="wrap narrow"><div class="card"><h1>Vérifier une attestation</h1><form id="vf"><label>Code de l'attestation<input name="c" placeholder="AL-XXXXXXXXXX" required maxlength="20" autocomplete="off"></label><button class="btn">Vérifier</button></form></div></div>`;
     $("#vf").onsubmit = e => { e.preventDefault(); A.go(`/certificat/${encodeURIComponent(new FormData(e.target).get("c").trim())}`); };
   };
 
@@ -122,8 +122,9 @@
     await A.refreshMe(); const me = A.S.me; const u = A.S.user;
     const certs = await A.get("/api/certificates");
     app.innerHTML = `<div class="wrap narrow"><h1>Mon profil</h1>
-      <div class="card"><p><strong>${esc(u.name)}</strong> · ${esc(u.email)}</p><p class="tiny">Rôle : ${u.role === "admin" ? "administrateur" : u.role === "manager" ? "responsable d'équipe" : "apprenant"} · Offre : ${u.plan === "pro" ? "complète" : "gratuite"}${me.org ? ` · Organisation : ${esc(me.org)}` : ""}</p>${A.levelBar(me.xp)}</div>
-      <div class="card"><h2>Certificats</h2>${certs.length ? `<ul>${certs.map(c => `<li><a href="#/certificat/${c.code}">${esc(A.trackTitle(c.track))}</a> — ${A.fmtDate(c.issued_at)} (${c.score} %)</li>`).join("")}</ul>` : `<p class="muted">Aucun pour l'instant.</p>`}</div>
+      <div class="card"><p><strong>${esc(u.name)}</strong> · ${esc(u.email)}</p><p class="tiny">Rôle : ${u.role === "admin" ? "administrateur" : u.role === "manager" ? "responsable d'équipe" : "apprenant"} · Offre : ${({ free: "gratuite", make: "Make", n8n: "n8n avancé", expert: "Expert", pro: "Expert" })[u.plan] || u.plan}${me.org ? ` · Organisation : ${esc(me.org)}` : ""}</p>${A.levelBar(me.xp)}</div>
+      <div class="card"><p class="actions"><a class="btn ghost small" href="#/portfolio">🗂️ Mon portfolio</a><a class="btn ghost small" href="#/competences">🎯 Mes compétences</a><a class="btn ghost small" href="#/projets">📤 Mes projets</a></p></div>
+      <div class="card"><h2>Attestations</h2>${certs.length ? `<ul>${certs.map(c => `<li><a href="#/certificat/${c.code}">${esc(A.trackTitle(c.track))}</a> — ${A.fmtDate(c.issued_at)} (${c.score} %)</li>`).join("")}</ul>` : `<p class="muted">Aucun pour l'instant.</p>`}</div>
       <div class="card"><h2>Nom affiché</h2><form id="nf" class="inline"><input name="name" value="${esc(u.name)}" maxlength="60" required aria-label="Nom"><button class="btn">Enregistrer</button></form><p class="tiny">Ce nom apparaît sur vos certificats et dans le classement.</p></div>
       <div class="card"><h2>Mot de passe</h2><form id="pf"><label>Actuel<input type="password" name="current" autocomplete="current-password" required></label><label>Nouveau (8 caractères minimum)<input type="password" name="new" autocomplete="new-password" minlength="8" required></label><button class="btn">Changer</button></form></div>
       <div class="card"><h2>Mes données (RGPD)</h2><p><a class="btn ghost" href="/api/me/export" download>⬇ Télécharger mes données</a></p><p><button class="btn danger" id="del">Supprimer mon compte</button></p><p class="tiny">La suppression efface définitivement votre progression, vos notes et vos certificats.</p></div>
@@ -142,7 +143,7 @@
     const paid = A.S.config.paid, u = A.S.user;
     app.innerHTML = `<div class="wrap"><h1>Offres</h1><p class="lead muted">${paid ? "Le premier module de chaque parcours est gratuit." : "Sur cette plateforme, l'ensemble des contenus est ouvert."}</p>
       <div class="grid3"><div class="card plan"><h3>Découverte</h3><p class="muted">Pour essayer</p><ul><li>1er module de chaque parcours</li><li>Quiz et simulateur</li><li>Glossaire et comparatif</li></ul></div>
-      <div class="card plan hl"><h3>Apprenant·e</h3><p class="muted">Pour se former</p><ul><li>Tous les parcours et les 12 missions</li><li>Examens et certificats</li><li>Modèles n8n à télécharger</li><li>Coach IA${A.S.config.coach ? "" : " (si activé)"}</li></ul>${paid && u && u.plan !== "pro" ? `<p><button class="btn" id="up">Passer à l'offre complète (démo)</button></p>` : ""}${paid && u && u.plan === "pro" ? `<p class="chip ok">✓ Votre offre</p>` : ""}</div>
+      <div class="card plan hl"><h3>Apprenant·e</h3><p class="muted">Pour se former</p><ul><li>Tous les parcours et les 12 missions</li><li>Examens et attestations</li><li>Modèles n8n à télécharger</li><li>Coach IA${A.S.config.coach ? "" : " (si activé)"}</li></ul>${paid && u && u.plan !== "pro" ? `<p><button class="btn" id="up">Passer à l'offre complète (démo)</button></p>` : ""}${paid && u && u.plan === "pro" ? `<p class="chip ok">✓ Votre offre</p>` : ""}</div>
       <div class="card plan"><h3>Équipe / entreprise</h3><p class="muted">Pour former un service</p><ul><li>Code d'organisation et places</li><li>Tableau de bord du responsable</li><li>Export CSV de la progression</li><li>Marque blanche (nom, couleur, certificats)</li></ul><p><a class="btn ghost" href="#/contact">Nous contacter</a></p></div></div>
       ${paid ? `<p class="tiny">Mode démonstration : le bouton ci-dessus active l'offre sans paiement. Branchez un prestataire de paiement avant la mise en vente.</p>` : ""}</div>`;
     const up = $("#up"); if (up) up.onclick = async () => { await A.post("/api/upgrade"); await A.refreshMe(); A.toast("Offre complète activée ✔"); A.go("/parcours"); };
@@ -152,8 +153,8 @@
     const b = A.S.config.brand;
     app.innerHTML = `<div class="wrap narrow"><article class="card prose"><h1>Confidentialité et mentions</h1>
       <aside class="callout warn">Texte type fourni avec la plateforme : à relire et compléter par l'éditeur (identité, hébergeur, DPO) avant mise en ligne.</aside>
-      <h2>Données collectées</h2><p>Nom, adresse e-mail, mot de passe (stocké haché, jamais en clair), progression pédagogique (exercices, leçons, points, certificats), notes personnelles.</p>
-      <h2>Finalités</h2><p>Dispenser la formation, suivre la progression, délivrer des certificats. Le responsable de formation de votre organisation voit votre progression si vous avez rejoint avec son code.</p>
+      <h2>Données collectées</h2><p>Nom, adresse e-mail, mot de passe (stocké haché, jamais en clair), progression pédagogique (exercices, leçons, points, attestations), notes personnelles.</p>
+      <h2>Finalités</h2><p>Dispenser la formation, suivre la progression, délivrer des attestations. Le responsable de formation de votre organisation voit votre progression si vous avez rejoint avec son code.</p>
       <h2>Vos droits</h2><p>Depuis votre profil : <strong>télécharger</strong> vos données et <strong>supprimer</strong> votre compte. Pour toute demande : ${esc(b.contact)}.</p>
       <h2>Coach IA</h2><p>Si le coach est activé, le texte de votre question et le contenu de la leçon en cours sont transmis au fournisseur d'IA pour générer la réponse. N'y saisissez aucune donnée personnelle ou confidentielle.</p>
       <h2>Cookies</h2><p>Un unique cookie de session technique est utilisé pour vous maintenir connecté·e. Aucun traceur publicitaire.</p></article></div>`;

@@ -183,6 +183,10 @@ RECIPES = [
 ]
 
 
+from .recipes2 import RECIPES2  # noqa: E402
+RECIPES.extend(RECIPES2)
+
+
 def roi(recipe):
     n = {"200 factures/mois": 200}
     import re

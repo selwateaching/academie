@@ -13,6 +13,10 @@
   A.route("/modeles", V.recipes);
   A.route("/modele/:id", V.recipe);
   A.route("/glossaire", V.glossary);
+  A.route("/projets", app => V.projects(app, ""), { auth: true });
+  A.route("/projets/:id", V.projects, { auth: true });
+  A.route("/competences", V.skills, { auth: true });
+  A.route("/portfolio", V.portfolio, { auth: true });
   A.route("/revision", V.review, { auth: true });
   A.route("/examen/:track", V.exam, { auth: true });
   A.route("/certificat/:code", V.certificate);

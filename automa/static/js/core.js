@@ -128,6 +128,6 @@ A.celebrate = res => {
   if (!res) return;
   if (res.xp_gained) A.toast(`+${res.xp_gained} XP ✨`, "xp");
   (res.new_badges || []).forEach(b => A.toast(`${b.icon} Badge débloqué : <strong>${A.esc(b.title)}</strong>`, "badge", 6000));
-  if (res.certificate && res.certificate.code) A.toast(`🎓 Certificat obtenu ! <a href="#/certificat/${res.certificate.code}">Voir</a>`, "badge", 9000);
+  if (res.certificate && res.certificate.code) A.toast(`🎓 Attestation obtenue ! <a href="#/certificat/${res.certificate.code}">Voir</a>`, "badge", 9000);
 };
 A.trackTitle = id => id === "all" ? "Expert·e en automatisation administrative" : (A.S.catalog.tracks.find(t => t.id === id) || {}).title || id;

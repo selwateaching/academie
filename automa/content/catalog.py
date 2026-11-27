@@ -11,7 +11,7 @@ CONDITIONS = [
     "Montant > 1000", "Montant ≤ 1000", "Pièce jointe présente", "Facture non déjà enregistrée",
     "Statut = Embauché", "Solde de congés suffisant", "Date d'échéance dépassée",
     "Échéance dans moins de 60 jours", "Profil correspond au poste", "Statut = Approuvé",
-    "E-mail contient « urgent »",
+    "E-mail contient « urgent »", "Stock suffisant", "Stock sous le seuil", "Créneau disponible", "Prospect sans réponse",
 ]
 RECIPIENTS = ["Le demandeur", "Le manager", "La comptabilité", "Le client", "Le nouvel employé",
               "Le candidat", "Les participants", "L'équipe IT"]
@@ -64,6 +64,9 @@ NODES = {
     "ai_classify": N("Text Classifier (IA)", "OpenAI › Classify", "🏷️", "action"),
     "ai_summarize": N("Summarization Chain (IA)", "OpenAI › Create a completion", "🧠", "action",
                       {"format": F("Format du résumé", ["Paragraphe", "Liste d'actions avec responsable et échéance"])}),
+    "ai_draft": N("Basic LLM Chain (IA)", "OpenAI / Anthropic › Create a completion", "✍️", "action",
+                  {"mode": F("Réponse préparée", ["Brouillon enregistré, jamais envoyé seul", "Envoi automatique sans relecture"])},
+                  tip="L'IA prépare un brouillon ; un humain relit avant l'envoi."),
     "ai_agent": N("AI Agent", "Make AI Agents", "🤖", "action",
                   {"tools": F("Outils donnés à l'agent", ["Aucun", "Outils limités et validés", "Tous les outils sans validation"]),
                    "human": F("Validation humaine", ["Non", "Oui avant action sensible"])}),

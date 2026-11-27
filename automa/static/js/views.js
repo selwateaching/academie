@@ -9,7 +9,7 @@
     path = path || A.currentPath();
     const u = A.S.user, cfg = A.S.config, me = A.S.me;
     const nav = [["/", "Accueil", u ? "/" : "/"], ["/parcours", "Parcours", "/parcours"], ["/modeles", "Modèles", "/modele"], ["/glossaire", "Glossaire", "/glossaire"]];
-    if (u) { nav.push(["/revision", "Révision", "/revision"], ["/classement", "Classement", "/classement"]); }
+    if (u) { nav.push(["/projets", "Projets", "/projets"], ["/competences", "Compétences", "/competences"], ["/revision", "Révision", "/revision"], ["/classement", "Classement", "/classement"]); }
     if (u && ["admin", "manager"].includes(u.role)) nav.push(["/admin", u.role === "admin" ? "Administration" : "Mon équipe", "/admin"]);
     const active = p => p === "/" ? path === "/" : path.startsWith(p);
     $("#top").innerHTML = `<div class="wrap top-in">
@@ -23,9 +23,9 @@
       </div></div>`;
     $(".menu-btn", $("#top")).onclick = e => { const n = $("#nav"); const o = n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); };
     $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
-    $(".theme", $("#top")).onclick = () => { const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); const nx = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nx; try { localStorage.setItem("theme", nx); } catch (e) { /* ignore */ } };
+    $(".theme", $("#top")).onclick = () => { const cur = document.documentElement.dataset.theme || "dark"; const nx = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nx; try { localStorage.setItem("theme", nx); } catch (e) { /* ignore */ } };
     $("#foot").innerHTML = `<div class="wrap foot-in"><span>© ${new Date().getFullYear()} ${esc(cfg.brand.name)} · Formation n8n &amp; Make</span>
-      <span><a href="#/tarifs">Offres</a> · <a href="#/verifier">Vérifier un certificat</a> · <a href="#/confidentialite">Confidentialité</a> · <a href="#/contact">Contact</a></span></div>`;
+      <span class="warn-foot">Les attestations sont des attestations internes, non des certifications reconnues par l'État.</span><span><a href="#/tarifs">Offres</a> · <a href="#/verifier">Vérifier une attestation</a> · <a href="#/confidentialite">Confidentialité</a> · <a href="#/contact">Contact</a></span></div>`;
   };
 
   const counts = () => {
@@ -41,18 +41,18 @@
     <section class="hero"><div class="wrap hero-in">
       <div><span class="chip alt">Formation pratique · n8n + Make</span>
         <h1>${esc(cfg.brand.tagline)}</h1>
-        <p class="lead">Des cours courts, des quiz, un <strong>simulateur de scénarios</strong> où l'on pose les briques pour de vrai, et 12 missions administratives (factures, congés, onboarding, contrats…) à réussir sur les deux outils. Terminez par un examen et un <strong>certificat vérifiable</strong>.</p>
+        <p class="lead">Des cours courts, des quiz, un <strong>simulateur de scénarios</strong> où l'on pose les briques pour de vrai, ${A.S.config.missions.total} projets professionnels (facturation, CRM, rendez-vous, assistant IA, stock, agence, garage…) à réussir sur Make ET n8n, avec Airtable comme base de données. Terminez par un examen et une <strong>attestation vérifiable</strong>.</p>
         <p class="cta"><a class="btn big" href="#/inscription">Commencer gratuitement</a><a class="btn big ghost" href="#/parcours">Voir le programme</a></p>
-        <ul class="stats"><li><strong>${c.modules}</strong> modules</li><li><strong>${c.lessons}</strong> leçons</li><li><strong>${c.ex}</strong> exercices</li><li><strong>12</strong> missions réelles</li></ul></div>
+        <ul class="stats"><li><strong>${c.modules}</strong> modules</li><li><strong>${c.lessons}</strong> leçons</li><li><strong>${c.ex}</strong> exercices</li><li><strong>${A.S.catalog.tracks.length}</strong> parcours</li><li><strong>${A.S.config.missions.total}</strong> projets réels</li></ul></div>
       <div class="hero-art" aria-hidden="true">${heroArt()}</div></div></section>
 
     <section class="wrap sect"><h2>Apprendre en faisant, pas en regardant</h2><div class="grid3">
       ${feat("🧩", "Simulateur de scénarios", "Posez les nœuds (n8n) ou modules (Make) dans le bon ordre, réglez-les, puis lancez une exécution simulée pas à pas.")}
-      ${feat("🎯", "12 missions administratives", "Factures fournisseurs, congés avec validation, notes de frais, relances, contrats, candidatures… chaque cas se construit sur n8n ET sur Make.")}
+      ${feat("🎯", A.S.config.missions.total + " projets professionnels", "Facturation, CRM, rendez-vous, assistant IA, stock, agence immobilière, garage, organisme de formation, système complet… chaque cas se construit sur n8n ET sur Make.")}
       ${feat("✍️", "Expressions et formules", "Écrivez de vraies expressions {{ $json.champ }} et {{1.champ}} : la correction accepte les variantes d'écriture.")}
       ${feat("🐞", "Trouver le bug", "Doublons, route de secours oubliée, erreur 429 : diagnostiquez des scénarios cassés, comme au travail.")}
       ${feat("📊", "ROI et modèles prêts à l'emploi", "Calculez le gain mensuel de chaque automatisation, téléchargez un squelette de workflow n8n à importer.")}
-      ${feat("🎓", "Examens et certificats", "Examen chronométré par parcours, certificat avec code de vérification public, diplôme final.")}
+      ${feat("🎓", "Examens et attestations", "Examen chronométré par parcours, attestation avec code de vérification public, diplôme final.")}
     </div></section>
 
     <section class="wrap sect"><h2>Cinq parcours complémentaires</h2><div class="grid2">${A.S.catalog.tracks.map(t => `
@@ -67,7 +67,7 @@
       ${faq("Faut-il savoir programmer ?", "Non. Les modules n8n abordent les expressions JavaScript simples pas à pas, et Make se pilote surtout à la souris. Le nœud Code n'est présenté qu'en dernier recours.")}
       ${faq("Y a-t-il de vraies connexions à Gmail ou Sheets ?", "Non : le simulateur est un environnement d'entraînement sans risque. Les modèles téléchargeables vous servent ensuite à passer à vos vrais outils.")}
       ${faq("Combien de temps faut-il ?", "Environ 8 à 10 heures de lecture et de pratique pour un parcours d'outil, plus une heure par mission.")}
-      ${faq("Les certificats sont-ils vérifiables ?", "Oui : chaque certificat porte un code que n'importe qui peut contrôler sur la page « Vérifier un certificat ».")}
+      ${faq("Les attestations sont-elles vérifiables ?", "Oui : chaque certificat porte un code que n'importe qui peut contrôler sur la page « Vérifier une attestation ».")}
     </div></section>
     <section class="wrap sect"><div class="card cta-card"><h2>Prêt·e à automatiser votre premier process ?</h2><p><a class="btn big" href="#/inscription">Créer mon compte</a></p></div></section>`;
   };
@@ -77,7 +77,7 @@
     const n = (x, y, ic, c) => `<g transform="translate(${x} ${y})"><rect width="64" height="64" rx="16" fill="${c}"/><text x="32" y="43" text-anchor="middle" font-size="30">${ic}</text></g>`;
     return `<svg viewBox="0 0 420 300" role="img" aria-label="Schéma d'un scénario : e-mail, extraction, tableau, notification"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
       <g stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#ar)" opacity=".55"><path d="M84 62H138"/><path d="M202 62H228Q250 62 250 90V122"/><path d="M250 186V212Q250 240 278 240H312"/><path d="M170 94V150Q170 182 138 182H112"/></g>
-      ${n(20, 30, "📧", "#ea4b71")}${n(142, 30, "🧾", "#7c3aed")}${n(218, 122, "📊", "#059669")}${n(316, 208, "💬", "#d97706")}${n(48, 150, "🔀", "#2563eb")}
+      ${n(20, 30, "📧", "#0e8f9c")}${n(142, 30, "🧾", "#14b8a6")}${n(218, 122, "📊", "#1e4fa3")}${n(316, 208, "💬", "#ff9f43")}${n(48, 150, "🔀", "#0f2a5c")}
       <text x="210" y="285" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">Un scénario = un déclencheur + des actions</text></svg>`;
   }
 
@@ -88,7 +88,7 @@
     app.innerHTML = `<div class="wrap narrow"><div class="card auth">
       <h1>${reg ? "Créer mon compte" : "Connexion"}</h1>
       <form id="f" novalidate>
-        ${reg ? `<label>Prénom et nom <small>(affichés sur votre certificat)</small><input name="name" autocomplete="name" required maxlength="60"></label>` : ""}
+        ${reg ? `<label>Prénom et nom <small>(affichés sur votre attestation)</small><input name="name" autocomplete="name" required maxlength="60"></label>` : ""}
         <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required></label>
         <label>Mot de passe${reg ? " <small>(8 caractères minimum)</small>" : ""}<input name="password" type="password" autocomplete="${reg ? "new-password" : "current-password"}" required minlength="8"></label>
         ${reg ? `<label>Code d'organisation <small>${A.S.config.open_registration ? "(facultatif — donné par votre responsable de formation)" : "(obligatoire)"}</small><input name="org_code" autocomplete="off" maxlength="24"></label>` : ""}
@@ -130,9 +130,9 @@
         <div class="card"><h3>Activité (14 jours)</h3><div class="spark" role="img" aria-label="XP gagnés par jour">${p.activity.map(a => `<div class="sp" title="${a.day} : ${a.xp} XP"><i style="height:${Math.max(4, Math.round(a.xp * 100 / maxXp))}%" class="${a.xp ? "on" : ""}"></i></div>`).join("")}</div>
           ${p.review_count ? `<p><a class="btn ghost small" href="#/revision">🔁 ${A.plural(p.review_count, "question à réviser", "questions à réviser")}</a></p>` : `<p class="tiny">Aucune question à réviser : bravo.</p>`}</div></div>
       <h2>Mes parcours</h2><div class="grid2">${cat.tracks.map(t => { const tp = p.tracks[t.id]; const cert = p.certificates.find(c => c.track === t.id); return `
-        <a class="card track-card" href="#/parcours/${t.id}" style="--tc:${t.color}"><span class="ti">${t.icon}</span><div style="flex:1"><h3>${esc(t.title)} ${cert ? `<span class="chip ok">🎓 certifié·e</span>` : ""}</h3>
+        <a class="card track-card" href="#/parcours/${t.id}" style="--tc:${t.color}"><span class="ti">${t.icon}</span><div style="flex:1"><h3>${esc(t.title)} ${cert ? `<span class="chip ok">🎓 attestation obtenue</span>` : ""}</h3>
         ${A.pct(tp.pct, t.title)}<p class="tiny">${tp.lessons_done}/${tp.lessons} leçons · ${tp.solved}/${tp.exercises} exercices${t.id === "miss" ? ` · missions ${tp.missions_solved}/${tp.missions_total}` : ""}</p></div></a>`; }).join("")}</div>
-      ${p.certificates.length ? `<h2>Mes certificats</h2><div class="grid3">${p.certificates.map(c => `<a class="card cert-mini" href="#/certificat/${c.code}"><span>🎓</span><strong>${esc(A.trackTitle(c.track))}</strong><span class="tiny">${A.fmtDate(c.issued_at)} · ${c.score} %</span></a>`).join("")}</div>` : ""}
+      ${p.certificates.length ? `<h2>Mes attestations</h2><div class="grid3">${p.certificates.map(c => `<a class="card cert-mini" href="#/certificat/${c.code}"><span>🎓</span><strong>${esc(A.trackTitle(c.track))}</strong><span class="tiny">${A.fmtDate(c.issued_at)} · ${c.score} %</span></a>`).join("")}</div>` : ""}
       <h2>Badges</h2><div class="badges">${Object.entries(A.S.config.badges).map(([k, b]) => `<div class="badge ${earned.has(k) ? "on" : ""}" title="${esc(b.desc)}"><span>${b.icon}</span><strong>${esc(b.title)}</strong><small>${esc(b.desc)}</small></div>`).join("")}</div></div>`;
   };
 
@@ -155,9 +155,9 @@
         <p class="tiny"><span class="chip">${esc(m.level)}</span> ${m.minutes} min · ${m.lessons.length} leçons · ${m.lessons.reduce((a, l) => a + l.exercises.length, 0)} exercices</p></div>${mp ? `<div class="mpct">${mp.pct}%</div>` : ""}</div>
         ${mp ? A.pct(mp.pct, m.title) : ""}
         <ul class="lessons">${m.lessons.map(l => { const ok = done.has(l.id); const ex = l.exercises.filter(e => solved.has(e)).length; return `<li><a href="#/lecon/${l.id}"><span class="ck ${ok ? "on" : ""}">${ok ? "✓" : ""}</span><span class="lt">${esc(l.title)}</span><span class="tiny">${l.minutes} min${l.exercises.length ? ` · ${ex}/${l.exercises.length} ex.` : ""}</span></a></li>`; }).join("")}</ul></div>`; }).join("")}
-      ${t.exam ? `<div class="card exam-card"><h2>🎓 Examen et certificat</h2><p>${t.exam_questions} questions tirées au hasard · ${A.S.config.exam.minutes} minutes · réussite à ${A.S.config.exam.pass} %. Le certificat est délivré après réussite de l'examen <strong>et</strong> lecture d'au moins 80 % des leçons du parcours.</p>
+      ${t.exam ? `<div class="card exam-card"><h2>🎓 Examen et attestation</h2><p>${t.exam_questions} questions tirées au hasard · ${A.S.config.exam.minutes} minutes · réussite à ${A.S.config.exam.pass} %. L'attestation est délivrée après réussite de l'examen <strong>et</strong> lecture d'au moins 80 % des leçons du parcours.</p>
         <p>${A.S.user ? `<a class="btn" href="#/examen/${t.id}">Passer l'examen</a>` : `<a class="btn" href="#/inscription">Créer un compte</a>`}</p></div>` :
-        `<div class="card exam-card"><h2>🎓 Certificat « Praticien·ne »</h2><p>Réussissez <strong>10 missions sur 12</strong> (sur n8n ou Make, peu importe) : le certificat est délivré automatiquement. ${tp ? `Vous en êtes à <strong>${tp.missions_solved}/12</strong>.` : ""}</p></div>`}</div>`;
+        `<div class="card exam-card"><h2>🎓 Attestation « Praticien·ne »</h2><p>Réussissez <strong>${A.S.config.missions.required} projets sur ${A.S.config.missions.total}</strong> (sur n8n ou Make, peu importe) : l'attestation est délivrée automatiquement. ${tp ? `Vous en êtes à <strong>${tp.missions_solved}/${tp.missions_total}</strong>.` : ""}</p></div>`}</div>`;
   };
 
   /* ---------- leçon ---------- */
@@ -166,11 +166,13 @@
     const cat = A.S.catalog; const track = cat.tracks.find(t => t.id === L.module.track);
     const solvedHere = new Set(L.exercises.filter(e => e.state.solved).map(e => e.id));
     app.innerHTML = `<div class="wrap lesson" style="--tc:${track.color}"><p class="crumb"><a href="#/parcours">Parcours</a> › <a href="#/parcours/${track.id}">${esc(track.title)}</a> › ${esc(L.module.title)}</p>
-      <article class="card prose"><div class="lh"><h1>${esc(L.title)}</h1><span class="chip">⏱ ${L.minutes} min</span></div>${A.md(L.body)}</article>
+      <article class="card prose"><div class="lh"><h1>${esc(L.title)}</h1><span class="chip">⏱ ${L.minutes} min</span></div>
+        ${L.objectives && L.objectives.length ? `<aside class="obj"><strong>🎯 À la fin de cette leçon, vous saurez :</strong><ul>${L.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul><p class="tiny">Prérequis : ${esc(L.prereq)}${L.video ? ` · <a href="${esc(L.video)}" target="_blank" rel="noopener">▶ Voir la vidéo</a>` : ""}</p></aside>` : ""}
+        ${A.md(L.body)}</article>
       ${L.exercises.length ? `<section><h2>À vous de jouer <span class="tiny" id="exc">(${solvedHere.size}/${L.exercises.length})</span></h2><div id="exs"></div></section>` : ""}
       <div class="card notes"><label for="note"><strong>📝 Mes notes</strong> <small>(enregistrées automatiquement)</small></label><textarea id="note" rows="3" maxlength="4000" placeholder="Ce que je veux retenir…">${esc(L.note)}</textarea></div>
       <div class="lesson-nav"><div>${L.prev ? `<a class="btn ghost" href="#/lecon/${L.prev}">← Précédente</a>` : ""}</div>
-        <div class="mid"><button class="btn ${L.done ? "ghost" : ""}" id="done">${L.done ? "✓ Leçon lue" : "Marquer comme lue (+5 XP)"}</button>${A.S.config.coach ? ` <button class="btn ghost" id="coach">🤖 Coach</button>` : ""}</div>
+        <div class="mid"><button class="btn ${L.done ? "ghost" : ""}" id="done">${L.done ? "✓ Leçon lue" : "Marquer comme lue (+5 XP)"}</button>${A.S.config.coach ? ` <button class="btn ghost" id="coach">🤖 Coach</button>` : ""} <button class="btn ghost" id="prt">🖨 Fiche à imprimer</button>${id.startsWith("x-") ? ` <a class="btn accent" href="#/projets/${id.slice(2)}">📤 Remettre ce projet</a>` : ""}</div>
         <div>${L.next ? `<a class="btn ghost" href="#/lecon/${L.next}">Suivante →</a>` : ""}</div></div></div>`;
     const box = $("#exs");
     if (box) L.exercises.forEach(ex => box.appendChild(A.ex.mount(ex, { lessonId: id, onSolved: eid => { solvedHere.add(eid); $("#exc").textContent = `(${solvedHere.size}/${L.exercises.length})`; } })));
@@ -178,6 +180,7 @@
       const r = await A.post(`/api/lessons/${id}/done`); A.celebrate(r);
       e.target.textContent = "✓ Leçon lue"; e.target.classList.add("ghost"); await A.refreshMe(); A.chrome();
     };
+    $("#prt").onclick = () => { try { window.print(); } catch (e) { A.toast("Impression indisponible ici.", "warn"); } };
     const coach = $("#coach"); if (coach) coach.onclick = () => A.coachDialog({ lesson_id: id });
     let t; $("#note").oninput = e => { clearTimeout(t); t = setTimeout(() => A.put(`/api/lessons/${id}/note`, { text: e.target.value }).catch(() => { }), 700); };
   };

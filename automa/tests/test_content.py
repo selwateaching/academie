@@ -10,10 +10,12 @@ def test_content_is_valid():
 
 
 def test_sizes():
-    assert len(content.TRACKS) == 5
-    assert len(content.RECIPES) == 12
-    assert sum(1 for e in content.EXERCISE_BY_ID.values() if e["type"] == "build") == 24
-    assert len(content.EXERCISE_BY_ID) >= 150
+    assert [t["id"] for t in content.TRACKS] == ["fond", "make", "airtable", "n8n", "ia", "miss", "pro"]
+    assert len(content.RECIPES) == 21
+    assert sum(1 for e in content.EXERCISE_BY_ID.values() if e["type"] == "build") == 42
+    assert len(content.EXERCISE_BY_ID) >= 240
+    assert all(l["objectives"] and l["prereq"] for m in content.MODULES for l in m["lessons"])
+    assert 15 <= content.TRACK_BY_ID["miss"]["missions_required"] <= len(content.RECIPES)
 
 
 def test_every_build_solution_validates_and_wrong_order_fails():
@@ -122,3 +124,20 @@ def test_exam_pools():
             assert content.exam_size(t["id"]) >= 5
             assert len(content.exam_pool(t["id"])) >= content.exam_size(t["id"])
     assert content.exam_pool("miss") == []
+
+
+def test_airtable_formulas_and_skills_cover_all_modules():
+    ex = content.EXERCISE_BY_ID["q-at-14"]
+    assert grading.grade(ex, 'IF({Montant}>1000,"Validation","Auto")')["correct"]
+    assert grading.grade(ex, "IF({Montant} > 1000, 'Validation', 'Auto')")["correct"]
+    assert not grading.grade(ex, 'IF({Montant} > 1000, "Auto", "Validation")')["correct"]
+    from content.skills import SKILLS
+    covered = {m for _, _, _, mods in SKILLS for m in mods}
+    assert covered == {m["id"] for m in content.MODULES}
+
+
+def test_big_missions_are_buildable_on_both_platforms():
+    for rid in ("r-systeme-complet", "r-crm-relances", "r-formation"):
+        for p in ("n8n", "make"):
+            ex = content.EXERCISE_BY_ID[f"b-{rid}-{p}"]
+            assert 7 <= len(ex["solution"]) <= 14

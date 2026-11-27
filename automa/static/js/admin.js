@@ -5,13 +5,13 @@
 
   A.views.admin = async function (app) {
     const role = A.S.user.role;
-    const tabs = [["overview", "Vue d'ensemble"], ["users", "Apprenants"], ["orgs", role === "admin" ? "Organisations" : "Mon organisation"]];
+    const tabs = [["overview", "Vue d'ensemble"], ["users", "Apprenants"], ["projects", "Projets à corriger"], ["orgs", role === "admin" ? "Organisations" : "Mon organisation"]];
     if (role === "admin") tabs.push(["inbox", "Messages"]);
     app.innerHTML = `<div class="wrap"><h1>${role === "admin" ? "Administration" : "Mon équipe"}</h1><div class="tabs adm" role="tablist">${tabs.map(t => `<button class="btn small ghost" data-t="${t[0]}" role="tab">${t[1]}</button>`).join("")}</div><div id="adm"></div></div>`;
     const show = async t => {
       $$(".adm button").forEach(b => b.classList.toggle("ghost", b.dataset.t !== t));
       const box = $("#adm"); box.innerHTML = `<div class="skeleton"></div>`;
-      try { await ({ overview, users, orgs, inbox })[t](box); } catch (e) { box.innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; }
+      try { await ({ overview, users, projects, orgs, inbox })[t](box); } catch (e) { box.innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; }
     };
     $$(".adm button").forEach(b => b.onclick = () => show(b.dataset.t));
     show("overview");
@@ -21,7 +21,7 @@
     const s = await A.get("/api/admin/stats");
     const mx = Math.max(1, ...s.signups.map(x => x.n)), cert = Object.values(s.certificates).reduce((a, b) => a + b, 0);
     const examTotal = s.exam_pass + s.exam_fail;
-    box.innerHTML = `<div class="kpis">${kpi("Apprenants", s.users)}${kpi("Actifs (7 j)", s.active_7d)}${kpi("Progression moyenne", s.avg_completion + " %")}${kpi("Certificats", cert)}${kpi("Réussite aux examens", examTotal ? Math.round(s.exam_pass * 100 / examTotal) + " %" : "—")}${kpi("XP total", s.xp_total)}</div>
+    box.innerHTML = `<div class="kpis">${kpi("Apprenants", s.users)}${kpi("Actifs (7 j)", s.active_7d)}${kpi("Progression moyenne", s.avg_completion + " %")}${kpi("Attestations", cert)}${kpi("Réussite aux examens", examTotal ? Math.round(s.exam_pass * 100 / examTotal) + " %" : "—")}${kpi("Projets à corriger", s.projects_pending)}</div>
       <div class="grid2"><div class="card"><h3>Inscriptions (14 jours)</h3><div class="spark">${s.signups.map(x => `<div class="sp" title="${x.day} : ${x.n}"><i class="${x.n ? "on" : ""}" style="height:${Math.max(4, Math.round(x.n * 100 / mx))}%"></i></div>`).join("")}</div></div>
       <div class="card"><h3>Progression moyenne par parcours</h3>${A.S.catalog.tracks.map(t => `<p class="tiny">${t.icon} ${esc(t.title)} — ${s.tracks[t.id]} %</p>${A.pct(s.tracks[t.id], t.title)}`).join("")}</div></div>
       <div class="card"><h3>Exercices les plus difficiles</h3>${s.hardest.length ? `<div class="tbl"><table><thead><tr><th>Exercice</th><th>Réussite</th><th>Apprenants</th><th>Tentatives</th></tr></thead><tbody>${s.hardest.map(x => `<tr><td>${esc(x.title)}</td><td>${x.rate} %</td><td>${x.learners}</td><td>${x.attempts}</td></tr>`).join("")}</tbody></table></div><p class="tiny">À renforcer en séance de groupe : ce sont les questions où vos apprenants butent le plus (affichées dès 3 apprenants).</p>` : `<p class="muted">Pas encore assez de données (il faut au moins 3 apprenants par exercice).</p>`}</div>
@@ -59,6 +59,25 @@
       $("#us", m.el).onclick = async () => { try { await A.patch(`/api/admin/users/${id}`, { role: $("#ur", m.el).value, plan: $("#up", m.el).value, org_id: $("#uo", m.el).value ? +$("#uo", m.el).value : null }); A.toast("Enregistré ✔"); m.close(); reload(); } catch (e) { $("#uout", m.el).innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; } };
       $("#upw", m.el).onclick = async () => { if (!confirm("Remplacer le mot de passe de cet apprenant ?")) return; const r = await A.patch(`/api/admin/users/${id}`, { reset_password: true }); $("#uout", m.el).innerHTML = `<div class="fb good">Mot de passe temporaire : <code class="mono">${esc(r.temp_password)}</code><br><small>Communiquez-le de façon sûre ; il pourra le changer depuis son profil.</small></div>`; };
     }
+  }
+
+  async function projects(box) {
+    const rubric = A.S.config.rubric;
+    box.innerHTML = `<div class="toolbar"><select id="ps" aria-label="Statut"><option value="submitted">En attente</option><option value="revision">À reprendre</option><option value="validated">Validés</option></select></div><div id="pl"></div>`;
+    const load = async () => {
+      const list = await A.get("/api/admin/projects?status=" + $("#ps").value);
+      $("#pl").innerHTML = list.length ? list.map(p => `<div class="card"><div class="lh"><strong>${esc(p.title)}</strong><span class="chip">${esc(p.platform)}</span></div><p class="tiny">${esc(p.user)} · ${esc(p.email)} · ${esc(p.date)} · ${p.mission === "final" ? "🏁 PROJET FINAL" : esc(p.mission)}</p>
+        <p>${esc(p.description)}</p>${/^https?:\/\//.test(p.link) ? `<p><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">🔗 Livrable</a></p>` : ""}${p.status !== "submitted" ? `<div class="fb note">${esc(p.feedback)} ${p.score !== null ? `(note ${p.score}/100)` : ""}</div>` : `<button class="btn small" data-id="${p.id}" data-final="${p.mission === "final" ? 1 : ""}">Corriger</button>`}</div>`).join("") : `<p class="muted">Aucun projet.</p>`;
+      $$("#pl button").forEach(b => b.onclick = () => review(+b.dataset.id, !!b.dataset.final));
+    };
+    const review = (id, isFinal) => {
+      const m = A.modal(`<h2>Corriger le projet</h2>${isFinal ? `<p class="tiny">Grille d'évaluation :</p><ol class="rubric">${rubric.map(r => `<li>${esc(r)}</li>`).join("")}</ol>` : ""}
+        <label>Note sur 100 <input id="rs" type="number" min="0" max="100"></label><label>Retour à l'apprenant<textarea id="rf" rows="4" maxlength="2000"></textarea></label><div id="re"></div>
+        <p><button class="btn" id="rv">✔ Valider</button> <button class="btn ghost" id="rr">↩ Demander une reprise</button></p>`);
+      const send = async status => { try { await A.post(`/api/admin/projects/${id}/review`, { status, score: $("#rs", m.el).value, feedback: $("#rf", m.el).value }); m.close(); A.toast("Correction enregistrée ✔"); load(); } catch (e) { $("#re", m.el).innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; } };
+      $("#rv", m.el).onclick = () => send("validated"); $("#rr", m.el).onclick = () => send("revision");
+    };
+    $("#ps").onchange = load; await load();
   }
 
   async function orgs(box) {

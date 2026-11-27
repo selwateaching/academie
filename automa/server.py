@@ -43,6 +43,7 @@ import grading
 import n8n_export
 import store as db
 from content import catalog
+from content.skills import RUBRIC as SKILLS_RUBRIC, SKILLS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
@@ -59,7 +60,7 @@ XP_CERT = 200
 BADGES = {
     "first_step": ("🚀", "Premier pas", "Réussir un premier exercice"),
     "builder_5": ("🧩", "Bâtisseur", "Réussir 5 scénarios dans le constructeur"),
-    "builder_all": ("🏗️", "Chef de chantier", "Réussir les 24 missions du simulateur"),
+    "builder_all": ("🏗️", "Chef de chantier", f"Réussir les {len(content.RECIPES) * 2} missions du simulateur"),
     "streak_3": ("🔥", "Régulier", "3 jours d'activité d'affilée"),
     "streak_7": ("🌋", "Infatigable", "7 jours d'activité d'affilée"),
     "no_hint_10": ("🧠", "Sans filet", "10 exercices réussis sans indice"),
@@ -104,17 +105,26 @@ def create_app(db_url=None):
         raise RuntimeError("Contenu pédagogique invalide : " + "; ".join(problems[:5]))
 
     env = os.environ.get
-    brand = {"name": env("BRAND_NAME", "AutomaLab"), "color": env("BRAND_COLOR", "#4f46e5"),
+    brand = {"name": env("BRAND_NAME", "AutomaLab"), "color": env("BRAND_COLOR", "#2dd4bf"),
              "tagline": env("BRAND_TAGLINE", "Apprenez n8n et Make en construisant de vrais scénarios administratifs."),
              "issuer": env("CERT_ISSUER") or env("BRAND_NAME", "AutomaLab"), "contact": env("CONTACT_EMAIL", "contact@exemple.fr")}
     if not re.fullmatch(r"#[0-9a-fA-F]{6}", brand["color"]):
-        brand["color"] = "#4f46e5"
+        brand["color"] = "#2dd4bf"
     paid = env("PAID_ACCESS", "0") == "1"
     open_reg = env("OPEN_REGISTRATION", "1") != "0"
     admin_emails = {e.strip().lower() for e in env("ADMIN_EMAILS", "").split(",") if e.strip()}
     coach_on = bool(env("ANTHROPIC_API_KEY"))
     coach_limit = int(env("COACH_DAILY_LIMIT", "15"))
-    FREE_MODULES = {"m-f1", "m-n1", "m-k1", "m-a1", "m-x1"}
+    FREE_MODULES = {"m-f1", "m-k1", "m-at1", "m-n1", "m-a1", "m-x1", "m-p1"}
+    ALL_TRACKS = {t["id"] for t in content.TRACKS}
+    OFFERS = {
+        "make": {"title": "Automatisation avec Make", "audience": "Entrepreneurs et débutants qui veulent automatiser leur activité sans programmer.", "tracks": ["fond", "make", "airtable", "miss"]},
+        "n8n": {"title": "Automatisation avancée avec n8n", "audience": "Pour construire des systèmes complexes, utiliser les API et intégrer des agents IA.", "tracks": ["fond", "n8n", "airtable", "ia", "miss"]},
+        "expert": {"title": "Expert en automatisation et IA", "audience": "Make + n8n + Airtable + API + agents IA + projets clients + professionnalisation.", "tracks": sorted(ALL_TRACKS)},
+    }
+    for _k, _o in OFFERS.items():
+        _o["hours"] = round(sum(l["minutes"] for t in _o["tracks"] for m in content.track_modules(t) for l in m["lessons"]) / 60, 1)
+        _o["price"] = env("PRICE_" + _k.upper(), "")
 
     # ------------------------------------------------------------ outils
     def err(msg, code=400, **extra):
@@ -200,7 +210,9 @@ def create_app(db_url=None):
 
     # ------------------------------------------------------------ accès aux contenus
     def has_access(u, module_id):
-        if not paid or u["role"] in ("admin", "manager") or u["plan"] == "pro" or u["org_id"]:
+        if not paid or u["role"] in ("admin", "manager") or u["plan"] in ("pro", "expert") or u["org_id"]:
+            return True
+        if u["plan"] in OFFERS and content.MODULE_BY_ID[module_id]["track"] in OFFERS[u["plan"]]["tracks"]:
             return True
         return module_id in FREE_MODULES
 
@@ -272,7 +284,9 @@ def create_app(db_url=None):
 
     def maybe_master_certificate(c, u):
         have = {r[0] for r in c.execute(select(db.certificates.c.track).where(db.certificates.c.user_id == u["id"]))}
-        if {"fond", "n8n", "make", "miss", "ia"} <= have and "all" not in have:
+        final_ok = c.execute(select(db.projects.c.id).where(db.projects.c.user_id == u["id"], db.projects.c.mission == "final",
+                                                           db.projects.c.status == "validated")).first()
+        if ALL_TRACKS <= have and final_ok and "all" not in have:
             return issue_certificate(c, u, "all", 100)
         return None
 
@@ -294,7 +308,7 @@ def create_app(db_url=None):
         best_exam = c.execute(select(func.max(db.exam_attempts.c.score)).where(db.exam_attempts.c.user_id == uid)).scalar() or 0
         st = streak_of(c, uid)
         cond = {
-            "first_step": len(solved) >= 1, "builder_5": len(builds) >= 5, "builder_all": len(builds) >= 24,
+            "first_step": len(solved) >= 1, "builder_5": len(builds) >= 5, "builder_all": len(builds) >= len(content.RECIPES) * 2,
             "streak_3": st >= 3, "streak_7": st >= 7,
             "no_hint_10": sum(1 for e in solved if prog[e]["hints"] == 0) >= 10,
             "xp_500": xp >= 500, "xp_2000": xp >= 2000, "lessons_10": len(done) >= 10,
@@ -328,7 +342,9 @@ def create_app(db_url=None):
 
     @app.get("/api/config")
     def config():
-        return jsonify({"brand": brand, "coach": coach_on, "paid": paid, "open_registration": open_reg,
+        return jsonify({"brand": brand, "coach": coach_on, "paid": paid,
+                        "offers": [{"id": k, **v} for k, v in OFFERS.items()], "rubric": SKILLS_RUBRIC,
+                        "missions": {"total": len(content.RECIPES), "required": content.TRACK_BY_ID["miss"]["missions_required"]}, "open_registration": open_reg,
                         "exam": {"pass": content.EXAM_PASS, "minutes": content.EXAM_MINUTES},
                         "levels": [{"from": t, "title": n} for t, n in LEVELS],
                         "badges": {k: {"icon": v[0], "title": v[1], "desc": v[2]} for k, v in BADGES.items()},
@@ -489,9 +505,12 @@ def create_app(db_url=None):
     def upgrade():
         """Mode démonstration : passe le compte en « pro ». Remplacer par un vrai paiement (Stripe, Chargily…) avant la vente."""
         u = auth()
+        plan = str(body().get("plan") or "expert")
+        if plan not in OFFERS:
+            return err("Offre inconnue.")
         with engine.begin() as c:
-            c.execute(update(db.users).where(db.users.c.id == u["id"]).values(plan="pro"))
-        return jsonify({"ok": True, "demo": True})
+            c.execute(update(db.users).where(db.users.c.id == u["id"]).values(plan=plan))
+        return jsonify({"ok": True, "demo": True, "plan": plan})
 
     # ============================================================ apprentissage
     @app.get("/api/progress")
@@ -732,8 +751,9 @@ def create_app(db_url=None):
             r = c.execute(select(db.certificates).where(db.certificates.c.code == code.upper())).mappings().first()
         if not r:
             return jsonify({"valid": False})
-        title = "Expert·e en automatisation administrative" if r["track"] == "all" else content.TRACK_BY_ID[r["track"]]["title"]
+        title = "Expert·e en automatisation et IA" if r["track"] == "all" else content.TRACK_BY_ID[r["track"]]["title"]
         return jsonify({"valid": True, "code": r["code"], "holder": r["holder"], "track": r["track"], "title": title, "score": r["score"],
+                        "kind": "Attestation interne de réussite — ne constitue pas une certification professionnelle reconnue par l'État",
                         "issued_at": r["issued_at"].strftime("%d/%m/%Y"), "issuer": brand["issuer"]})
 
     @app.get("/api/leaderboard")
@@ -854,11 +874,12 @@ def create_app(db_url=None):
             xp_total = c.execute(select(func.coalesce(func.sum(db.activity.c.xp), 0)).where(db.activity.c.user_id.in_(ids))).scalar() if ids else 0
             msgs = c.execute(select(func.count()).select_from(db.messages)).scalar() if u["role"] == "admin" else 0
             pwr = c.execute(select(func.count()).select_from(db.pw_requests)).scalar() if u["role"] == "admin" else 0
+            pending_projects = c.execute(select(func.count()).select_from(db.projects).where(db.projects.c.user_id.in_(ids), db.projects.c.status == "submitted")).scalar() if ids else 0
         days = [(now() - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(13, -1, -1)]
         return jsonify({"users": len(users_rows), "active_7d": active, "avg_completion": round(sum(comp) / len(comp)) if comp else 0,
                         "certificates": {t: n for t, n in certs}, "exam_pass": next((n for p, n in exams if p), 0), "exam_fail": next((n for p, n in exams if not p), 0),
                         "signups": [{"day": d, "n": signups.get(d, 0)} for d in days], "hardest": hard, "tracks": tracks,
-                        "xp_total": int(xp_total), "messages": msgs, "pw_requests": pwr, "role": u["role"]})
+                        "xp_total": int(xp_total), "messages": msgs, "pw_requests": pwr, "role": u["role"], "projects_pending": pending_projects})
 
     @app.get("/api/admin/users")
     def admin_users():
@@ -911,7 +932,7 @@ def create_app(db_url=None):
             if uid == u["id"] and d["role"] != "admin":
                 return err("Vous ne pouvez pas retirer vos propres droits d'administrateur.")
             vals["role"] = d["role"]
-        if d.get("plan") in ("free", "pro"):
+        if d.get("plan") in ("free", "pro", "make", "n8n", "expert"):
             vals["plan"] = d["plan"]
         if "org_id" in d:
             vals["org_id"] = d["org_id"] or None
@@ -1013,6 +1034,129 @@ def create_app(db_url=None):
         auth("admin")
         with engine.begin() as c:
             c.execute(delete(db.messages).where(db.messages.c.id == mid))
+        return jsonify({"ok": True})
+
+    # ============================================================ corrigé, compétences, projets, portfolio
+    @app.get("/api/exercises/<eid>/solution")
+    def exercise_solution(eid):
+        u = auth()
+        ex, bad = get_exercise(u, eid)
+        if bad:
+            return bad
+        with engine.begin() as c:
+            row = c.execute(select(db.progress.c.solved).where(db.progress.c.user_id == u["id"], db.progress.c.ex_id == eid)).first()
+        if not (row and row[0]):
+            return err("Le corrigé détaillé s'ouvre une fois l'exercice réussi.", 403)
+        out = {"solution": grading.solution_text(ex), "explain": ex["explain"]}
+        if ex["type"] == "build":
+            out["steps"] = [{"node": s["node"][0], "cfg": {k: v[0] for k, v in s["cfg"].items()}, "label": s["label"]} for s in ex["solution"]]
+        return jsonify(out)
+
+    @app.get("/api/skills")
+    def skills():
+        u = auth()
+        with engine.begin() as c:
+            prog, done, _ = user_state(c, u["id"])
+        out = []
+        for sid, title, desc, mods in SKILLS:
+            mp = [module_progress(content.MODULE_BY_ID[m], prog, done) for m in mods]
+            tot = sum(p["lessons"] + p["exercises"] for p in mp)
+            got = sum(p["lessons_done"] + p["solved"] for p in mp)
+            pct = round(got * 100 / tot) if tot else 0
+            out.append({"id": sid, "title": title, "desc": desc, "pct": pct, "level": "Acquis" if pct >= 80 else "En cours" if pct >= 40 else "À travailler"})
+        return jsonify({"skills": out, "name": u["name"]})
+
+    PLATFORMS_OK = ("n8n", "make", "airtable", "autre")
+    MISSION_KEYS = set(content.RECIPES_IDS) | {"final", "libre"}
+
+    def project_row(r):
+        return {"id": r["id"], "mission": r["mission"], "title": r["title"], "platform": r["platform"], "description": r["description"], "link": r["link"] or "",
+                "status": r["status"], "score": r["score"], "feedback": r["feedback"] or "", "date": r["created_at"].strftime("%d/%m/%Y")}
+
+    @app.get("/api/projects")
+    def projects_list():
+        u = auth()
+        with engine.begin() as c:
+            rows = c.execute(select(db.projects).where(db.projects.c.user_id == u["id"]).order_by(db.projects.c.created_at.desc())).mappings().all()
+        return jsonify([project_row(r) for r in rows])
+
+    @app.post("/api/projects")
+    def project_submit():
+        u = auth()
+        d = body()
+        mission = str(d.get("mission", ""))
+        title = re.sub(r"\s+", " ", str(d.get("title", "")).strip())[:120]
+        platform = str(d.get("platform", ""))
+        desc = str(d.get("description", "")).strip()[:4000]
+        link = str(d.get("link", "")).strip()[:300]
+        if mission not in MISSION_KEYS:
+            return err("Projet inconnu.")
+        if len(title) < 3:
+            return err("Donnez un titre à votre projet.")
+        if platform not in PLATFORMS_OK:
+            return err("Choisissez l'outil utilisé.")
+        if len(desc) < 40:
+            return err("Décrivez votre réalisation en au moins 40 caractères : objectif, étapes, gestion des erreurs, résultat.")
+        if link and not re.match(r"^https?://[^\s]+$", link):
+            return err("Le lien doit commencer par http:// ou https://.")
+        with engine.begin() as c:
+            n = c.execute(select(func.count()).select_from(db.projects).where(db.projects.c.user_id == u["id"])).scalar()
+            if n >= 40:
+                return err("Nombre maximum de projets atteint.")
+            if c.execute(select(db.projects.c.id).where(db.projects.c.user_id == u["id"], db.projects.c.mission == mission,
+                                                       db.projects.c.status == "submitted")).first():
+                return err("Un projet de ce type est déjà en attente de correction.")
+            pid = c.execute(insert(db.projects).values(user_id=u["id"], mission=mission, title=title, platform=platform, description=desc,
+                                                       link=link or None, status="submitted", created_at=now())).inserted_primary_key[0]
+        return jsonify({"id": pid})
+
+    @app.get("/api/portfolio")
+    def portfolio():
+        u = auth()
+        with engine.begin() as c:
+            rows = c.execute(select(db.projects).where(db.projects.c.user_id == u["id"], db.projects.c.status == "validated")
+                             .order_by(db.projects.c.reviewed_at.desc())).mappings().all()
+        return jsonify({"name": u["name"], "projects": [project_row(r) for r in rows]})
+
+    @app.get("/api/admin/projects")
+    def admin_projects():
+        u = auth("staff")
+        status = request.args.get("status", "submitted")
+        with engine.begin() as c:
+            q = (select(db.projects, db.users.c.name.label("uname"), db.users.c.email.label("uemail"))
+                 .select_from(db.projects.join(db.users, db.users.c.id == db.projects.c.user_id)).order_by(db.projects.c.created_at.desc()).limit(100))
+            if status in ("submitted", "validated", "revision"):
+                q = q.where(db.projects.c.status == status)
+            if u["role"] == "manager":
+                q = q.where(db.users.c.org_id == u["org_id"])
+            rows = c.execute(q).mappings().all()
+        return jsonify([dict(project_row(r), user=r["uname"], email=r["uemail"]) for r in rows])
+
+    @app.post("/api/admin/projects/<int:pid>/review")
+    def admin_project_review(pid):
+        u = auth("staff")
+        d = body()
+        status = d.get("status")
+        if status not in ("validated", "revision"):
+            return err("Statut invalide.")
+        try:
+            score = None if d.get("score") in (None, "") else max(0, min(100, int(d.get("score"))))
+        except (TypeError, ValueError):
+            return err("Note invalide (0 à 100).")
+        feedback = str(d.get("feedback", "")).strip()[:2000]
+        if status == "revision" and len(feedback) < 5:
+            return err("Expliquez ce qu'il faut corriger.")
+        with engine.begin() as c:
+            row = c.execute(select(db.projects, db.users.c.org_id.label("org")).select_from(db.projects.join(db.users, db.users.c.id == db.projects.c.user_id))
+                            .where(db.projects.c.id == pid)).mappings().first()
+            if not row or (u["role"] == "manager" and row["org"] != u["org_id"]):
+                abort(404)
+            c.execute(update(db.projects).where(db.projects.c.id == pid).values(status=status, score=score, feedback=feedback, reviewed_at=now()))
+            owner = c.execute(select(db.users).where(db.users.c.id == row["user_id"])).mappings().first()
+            if status == "validated":
+                add_xp(c, row["user_id"], 100)
+                maybe_master_certificate(c, dict(owner))
+                award_badges(c, dict(owner))
         return jsonify({"ok": True})
 
     # mot de passe de secours de l'administrateur

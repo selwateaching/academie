@@ -50,12 +50,12 @@
       return { el, get: () => ex.blanks.map((_, k) => { const v = $(`select[data-n="${k}"]`, el).value; return v === "" ? null : +v; }), lock: b => $$("select", el).forEach(s => s.disabled = b), hidePrompt: true };
     },
     expr(ex) {
-      const mk = ex.platform === "make";
+      const mk = ex.platform === "make", at = ex.platform === "airtable";
       const el = h(`<div class="expr">
-        <div class="exprdata"><div class="label">Données d'exemple <span class="chip ${mk ? "make" : "n8n"}">${mk ? "Make · module 1" : "n8n · $json"}</span></div><pre class="code"><code>${esc(JSON.stringify(ex.data, null, 2))}</code></pre></div>
+        <div class="exprdata"><div class="label">Données d'exemple <span class="chip ${mk ? "make" : at ? "alt" : "n8n"}">${mk ? "Make · module 1" : at ? "Airtable · champs de la ligne" : "n8n · $json"}</span></div><pre class="code"><code>${esc(JSON.stringify(ex.data, null, 2))}</code></pre></div>
         <label class="label" for="expr${++uid}">Votre expression</label>
-        <input class="exprin" id="expr${uid}" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${mk ? "{{1.champ}}" : "{{ $json.champ }}"}">
-        <p class="tiny">${mk ? "Make : <code>{{1.champ}}</code> · fonctions avec <code>;</code> · textes entre guillemets doubles." : "n8n : <code>{{ $json.champ }}</code> · JavaScript autorisé · textes entre guillemets."}</p></div>`);
+        <input class="exprin" id="expr${uid}" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="${mk ? "{{1.champ}}" : at ? "IF({Champ} > 1, \"oui\", \"non\")" : "{{ $json.champ }}"}">
+        <p class="tiny">${mk ? "Make : <code>{{1.champ}}</code> · fonctions avec <code>;</code> · textes entre guillemets doubles." : at ? "Airtable : champs entre accolades <code>{Champ}</code> · fonctions en MAJUSCULES, arguments séparés par des virgules." : "n8n : <code>{{ $json.champ }}</code> · JavaScript autorisé · textes entre guillemets."}</p></div>`);
       const inp = $("input", el);
       return { el, get: () => inp.value, lock: b => inp.disabled = b };
     },
@@ -137,6 +137,11 @@
     if (ex.type === "build") {
       b.showFeedback(res);
       if (res.correct && res.run_log) fb.appendChild(A.builder.simButton(res.run_log, b));
+      if (res.correct) {
+        const sb = h(`<p><button type="button" class="btn ghost small">📘 Voir le corrigé détaillé</button></p>`);
+        $("button", sb).onclick = async () => { const r = await A.get(`/api/exercises/${ex.id}/solution`); sb.replaceWith(A.builder.solutionBlock(ex, r.steps)); };
+        fb.appendChild(sb);
+      }
       if (res.solution_steps) fb.appendChild(A.builder.solutionBlock(ex, res.solution_steps));
     }
     if (res.correct) { $(".ex-h", card).querySelector(".chip.ok") || $(".ex-h", card).insertAdjacentHTML("beforeend", `<span class="chip ok">✓ réussi</span>`); }

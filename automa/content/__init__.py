@@ -6,26 +6,32 @@ un exercice au navigateur (l'évaluation se fait dans grading.py).
 import hashlib
 import random
 
-from . import catalog, fond, glossary, ia, make, n8n
+from . import airtable, catalog, fond, glossary, ia, ia2, make, n8n, pro
 from .recipes import RECIPES, roi, steps_for
 from .helpers import lesson, module
 
 TRACKS = [
-    {"id": "fond", "title": "Fondamentaux de l'automatisation", "icon": "🧱", "color": "#2563eb",
+    {"id": "fond", "title": "Fondamentaux de l'automatisation", "icon": "🧱", "color": "#2dd4bf",
      "summary": "Le socle commun : déclencheurs, API, JSON, authentification, choix des process et calcul du ROI.",
      "audience": "Tout le monde — à faire en premier.", "exam": True},
-    {"id": "n8n", "title": "Maîtriser n8n", "icon": "🟠", "color": "#ea4b71",
-     "summary": "Workflows, items, expressions, connecteurs administratifs, erreurs, sécurité et auto-hébergement.",
-     "audience": "Équipes qui veulent de la puissance et la maîtrise des données.", "exam": True},
-    {"id": "make", "title": "Maîtriser Make", "icon": "🟣", "color": "#7c3aed",
+    {"id": "make", "title": "Maîtriser Make", "icon": "🟣", "color": "#a78bfa",
      "summary": "Scénarios, bundles, formules, routeurs, itérateurs, agrégateurs, data stores et gestion des erreurs.",
      "audience": "Équipes qui veulent démarrer vite avec une interface très visuelle.", "exam": True},
-    {"id": "miss", "title": "Missions administratives", "icon": "🎯", "color": "#059669",
-     "summary": "12 cas réels (factures, congés, onboarding, contrats…) à construire dans le simulateur, sur n8n ET sur Make.",
-     "audience": "Après les modules d'outils : on passe à la pratique.", "exam": False, "missions_required": 10},
-    {"id": "ia", "title": "IA et agents pour l'administratif", "icon": "🤖", "color": "#d97706",
-     "summary": "Extraire, classer, résumer avec l'IA ; agents, garde-fous, RGPD et maîtrise des coûts.",
-     "audience": "Pour aller plus loin, une fois n8n ou Make en main.", "exam": True},
+    {"id": "airtable", "title": "Maîtriser Airtable", "icon": "🗃️", "color": "#38bdf8",
+     "summary": "Bases, tables, champs, relations, formules, vues, formulaires, interfaces, API et connexion à Make et n8n.",
+     "audience": "Pour donner une mémoire fiable à vos automatisations.", "exam": True},
+    {"id": "n8n", "title": "Maîtriser n8n", "icon": "🟠", "color": "#ff6d8a",
+     "summary": "Workflows, items, expressions, connecteurs administratifs, erreurs, sécurité et auto-hébergement.",
+     "audience": "Équipes qui veulent de la puissance et la maîtrise des données.", "exam": True},
+    {"id": "ia", "title": "IA et agents", "icon": "🤖", "color": "#ff9f43",
+     "summary": "Extraire, classer, résumer ; appeler ChatGPT et Claude par API ; prompts structurés ; agents, garde-fous, RGPD et coûts.",
+     "audience": "Une fois Make ou n8n en main.", "exam": True},
+    {"id": "miss", "title": "Projets professionnels", "icon": "🎯", "color": "#34d399",
+     "summary": "21 projets réels (facturation, CRM, rendez-vous, assistant IA, stock, agence, garage, formation, système complet…) à construire sur n8n ET Make.",
+     "audience": "Après les modules d'outils : on passe à la pratique.", "exam": False, "missions_required": 16},
+    {"id": "pro", "title": "Professionnaliser son activité", "icon": "🤝", "color": "#fbbf24",
+     "summary": "Rendez-vous de découverte, cahier des charges, chiffrage, tests et recette, documentation, maintenance, contrat et RGPD.",
+     "audience": "Pour proposer ses automatisations à des clients.", "exam": True},
 ]
 
 RECIPES_IDS = [r["id"] for r in RECIPES]
@@ -42,10 +48,16 @@ SWAPPABLE = {
     "r-contrats": [("email_send", "calendar_create", "sheet_update")],
 }
 MISSION_GROUPS = [
-    ("m-x1", "Finance", "💶", "Factures, notes de frais et relances : les process les plus rentables à automatiser.", ["r-factures", "r-notes-frais", "r-relances"]),
+    ("m-x1", "Finance et facturation", "💶", "Factures, facturation, notes de frais et relances : les process les plus rentables à automatiser.", ["r-facturation", "r-factures", "r-notes-frais", "r-relances"]),
     ("m-x2", "Ressources humaines", "🧑‍🤝‍🧑", "Onboarding, congés et candidatures — avec validations humaines et RGPD.", ["r-onboarding", "r-conges", "r-candidatures"]),
     ("m-x3", "Administration, support et direction", "🏢", "Tri d'e-mails, archivage, comptes-rendus, rapports, contrats et portail interne.",
      ["r-tri-support", "r-archivage", "r-compte-rendu", "r-rapport", "r-contrats", "r-webhook-demande"]),
+    ("m-x4", "Commercial et relation client", "📇", "CRM intelligent, rendez-vous, assistant IA pour les e-mails et gestion des commandes et du stock.",
+     ["r-crm-relances", "r-rdv", "r-assistant-ia", "r-stock"]),
+    ("m-x5", "Projets par métier", "🏠", "Agence immobilière, garage, organisme de formation : adapter un système à un secteur.",
+     ["r-agence", "r-garage", "r-formation"]),
+    ("m-x6", "Projet de synthèse", "🏢", "Assembler webhook, base, IA, documents, validation humaine, alertes et gestion d'erreurs dans un système complet.",
+     ["r-systeme-complet"]),
 ]
 
 
@@ -109,10 +121,20 @@ def _make_missions():
 
 
 def _all_modules():
-    return fond.MODULES + n8n.MODULES + make.MODULES + _make_missions() + ia.MODULES
+    return fond.MODULES + make.MODULES + airtable.MODULES + n8n.MODULES + ia.MODULES + ia2.MODULES + _make_missions() + pro.MODULES
 
+
+from .objectives import OBJECTIVES, PREREQ  # noqa: E402
 
 MODULES = _all_modules()
+for _m in MODULES:
+    for _l in _m["lessons"]:
+        if _l["id"].startswith("x-"):
+            _r = next(x for x in RECIPES if x["id"] == _l["id"][2:])
+            _l["objectives"] = [f"Construire « {_r['title']} » sur n8n puis sur Make", "Anticiper les exceptions et les pièges de ce cas réel", f"Chiffrer le gain : ≈ {roi(_r)} € par mois"]
+        else:
+            _l["objectives"] = [o.strip() for o in OBJECTIVES.get(_l["id"], "").split("|") if o.strip()]
+        _l["prereq"] = PREREQ[_m["track"]]
 MODULE_BY_ID = {m["id"]: m for m in MODULES}
 LESSON_BY_ID = {}
 EXERCISE_BY_ID = {}
@@ -174,6 +196,7 @@ def public_exercise(ex, rng=None):
 
 def public_lesson(m, l, rng=None):
     return {"id": l["id"], "title": l["title"], "minutes": l["minutes"], "body": l["body"],
+            "objectives": l.get("objectives", []), "prereq": l.get("prereq", ""), "video": l.get("video"),
             "module": {"id": m["id"], "title": m["title"], "track": m["track"]},
             "exercises": [public_exercise(e, rng) for e in l["exercises"]]}
 

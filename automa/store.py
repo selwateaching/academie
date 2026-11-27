@@ -94,6 +94,21 @@ coach_usage = Table(
     Column("day", String(10), primary_key=True),
     Column("n", Integer, nullable=False, default=0),
 )
+projects = Table(  # projets remis par les apprenants (espace projets / portfolio)
+    "projects", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+    Column("mission", String(48), nullable=False),          # id de recette, « final » ou « libre »
+    Column("title", String(120), nullable=False),
+    Column("platform", String(10), nullable=False),
+    Column("description", Text, nullable=False),
+    Column("link", String(300), nullable=True),
+    Column("status", String(12), nullable=False, default="submitted"),   # submitted | validated | revision
+    Column("score", Integer, nullable=True),
+    Column("feedback", Text, nullable=True),
+    Column("created_at", DateTime, nullable=False),
+    Column("reviewed_at", DateTime, nullable=True),
+)
 pw_requests = Table(
     "pw_requests", metadata,
     Column("id", Integer, primary_key=True, autoincrement=True),

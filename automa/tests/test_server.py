@@ -84,7 +84,7 @@ def test_requires_auth(app):
 def test_catalog_and_lesson_hide_answers(app):
     c, _ = register(app)
     cat = c.get("/api/catalog").json
-    assert [t["id"] for t in cat["tracks"]] == ["fond", "n8n", "make", "miss", "ia"]
+    assert [t["id"] for t in cat["tracks"]] == ["fond", "make", "airtable", "n8n", "ia", "miss", "pro"]
     lesson = c.get("/api/lessons/f1-l1").json
     blob = json.dumps(lesson)
     assert "explain" not in blob and '"answer"' not in blob
@@ -194,16 +194,18 @@ def test_exam_timeout_and_foreign_attempt(app):
     assert post(c, "/api/exams/miss/start").status_code == 404
 
 
-def test_missions_certificate_after_10_missions(app):
+def test_missions_certificate_after_required_missions(app):
     c, _ = register(app)
-    for r in content.RECIPES[:9]:
+    need = content.TRACK_BY_ID["miss"]["missions_required"]
+    for r in content.RECIPES[:need - 1]:
         post(c, f"/api/exercises/b-{r['id']}-n8n/submit", {"answer": build_answer(content.EXERCISE_BY_ID[f"b-{r['id']}-n8n"])})
     assert not [x for x in c.get("/api/certificates").json if x["track"] == "miss"]
-    r = post(c, f"/api/exercises/b-{content.RECIPES[9]['id']}-make/submit", {"answer": build_answer(content.EXERCISE_BY_ID[f"b-{content.RECIPES[9]['id']}-make"])}).json
+    last = content.RECIPES[need - 1]["id"]
+    r = post(c, f"/api/exercises/b-{last}-make/submit", {"answer": build_answer(content.EXERCISE_BY_ID[f"b-{last}-make"])}).json
     assert r["certificate"]["track"] == "miss"
     assert [x for x in c.get("/api/certificates").json if x["track"] == "miss"]
     prog = c.get("/api/progress").json
-    assert prog["tracks"]["miss"]["missions_solved"] == 10 and "builder_5" in prog["badges"]
+    assert prog["tracks"]["miss"]["missions_solved"] == need and "builder_5" in prog["badges"]
 
 
 def test_organisations_seats_and_manager_scope(make_app):
@@ -285,7 +287,7 @@ def test_account_export_password_and_delete(app):
 def test_recipes_and_n8n_export(app):
     c = app.test_client()
     rec = c.get("/api/recipes").json
-    assert len(rec) == 12 and rec[0]["roi_month"] == 700
+    assert len(rec) == 21 and rec[0]["roi_month"] == 700
     assert len(rec[0]["steps"]["make"]) == len(rec[0]["steps"]["n8n"]) + 1
     wf = c.get("/api/recipes/r-factures/n8n.json").json
     assert wf["nodes"][0]["type"] == "n8n-nodes-base.gmailTrigger"
@@ -339,4 +341,86 @@ def test_brand_env(make_app):
     app = make_app(BRAND_NAME="Acme Formation", BRAND_COLOR="#ff0000")
     assert app.test_client().get("/api/config").json["brand"]["name"] == "Acme Formation"
     app = make_app(BRAND_COLOR="red; <script>")
-    assert app.test_client().get("/api/config").json["brand"]["color"] == "#4f46e5"
+    assert app.test_client().get("/api/config").json["brand"]["color"] == "#2dd4bf"
+
+
+def test_offers_gate_tracks(make_app):
+    app = make_app(PAID_ACCESS="1", PRICE_MAKE="490 €")
+    admin, _ = register(app)
+    offers = {o["id"]: o for o in app.test_client().get("/api/config").json["offers"]}
+    assert set(offers) == {"make", "n8n", "expert"} and offers["make"]["price"] == "490 €" and offers["expert"]["hours"] > offers["make"]["hours"]
+    c, _ = register(app, "b@exemple.fr")
+    assert c.get("/api/lessons/k2-l1").status_code == 402
+    assert post(c, "/api/upgrade", {"plan": "nope"}).status_code == 400
+    assert post(c, "/api/upgrade", {"plan": "make"}).status_code == 200
+    assert c.get("/api/lessons/k2-l1").status_code == 200 and c.get("/api/lessons/at2-l1").status_code == 200
+    assert c.get("/api/lessons/n2-l1").status_code == 402 and c.get("/api/lessons/p2-l1").status_code == 402
+    assert post(c, "/api/upgrade", {"plan": "expert"}).status_code == 200 and c.get("/api/lessons/p2-l1").status_code == 200
+
+
+def test_solution_only_after_success_and_skills(app):
+    c, _ = register(app)
+    ex = content.EXERCISE_BY_ID["b-r-rdv-n8n"]
+    assert c.get("/api/exercises/b-r-rdv-n8n/solution").status_code == 403
+    post(c, "/api/exercises/b-r-rdv-n8n/submit", {"answer": build_answer(ex)})
+    sol = c.get("/api/exercises/b-r-rdv-n8n/solution").json
+    assert len(sol["steps"]) == len(ex["solution"]) and sol["explain"]
+    post(c, "/api/lessons/at1-l1/done")
+    sk = {s["id"]: s for s in c.get("/api/skills").json["skills"]}
+    assert len(sk) == 16 and sk["c10"]["pct"] > 0 and sk["c10"]["level"] == "À travailler" and sk["c01"]["pct"] == 0
+
+
+def test_project_flow_review_portfolio_and_diploma(app):
+    admin, _ = register(app, "admin@exemple.fr", "Chef")
+    c, _ = register(app, "l@exemple.fr", "Léa Test")
+    good = {"mission": "r-factures", "title": "Mon archivage de factures", "platform": "make", "link": "https://example.org/demo",
+            "description": "Scénario Make qui range les factures reçues par e-mail, évite les doublons et prévient la compta sur Slack."}
+    assert post(c, "/api/projects", dict(good, mission="zzz")).status_code == 400
+    assert post(c, "/api/projects", dict(good, description="trop court")).status_code == 400
+    assert post(c, "/api/projects", dict(good, link="javascript:alert(1)")).status_code == 400
+    assert post(c, "/api/projects", dict(good, platform="excel")).status_code == 400
+    pid = post(c, "/api/projects", good).json["id"]
+    assert post(c, "/api/projects", good).status_code == 400                       # déjà en attente
+    assert c.get("/api/portfolio").json["projects"] == []
+    assert c.get("/api/admin/projects").status_code == 403
+    pending = admin.get("/api/admin/projects").json
+    assert pending[0]["user"] == "Léa Test" and admin.get("/api/admin/stats").json["projects_pending"] == 1
+    assert post(admin, f"/api/admin/projects/{pid}/review", {"status": "revision", "feedback": ""}).status_code == 400
+    assert post(admin, f"/api/admin/projects/{pid}/review", {"status": "revision", "feedback": "Ajoutez la gestion des erreurs."}).status_code == 200
+    assert c.get("/api/projects").json[0]["status"] == "revision" and "erreurs" in c.get("/api/projects").json[0]["feedback"]
+    pid2 = post(c, "/api/projects", good).json["id"]                               # nouvelle remise après correction
+    assert post(admin, f"/api/admin/projects/{pid2}/review", {"status": "validated", "score": 88, "feedback": "Très bien."}).status_code == 200
+    pf = c.get("/api/portfolio").json
+    assert pf["name"] == "Léa Test" and pf["projects"][0]["score"] == 88
+    # diplôme : exige tous les certificats ET un projet final validé
+    from sqlalchemy import insert
+    import store as db
+    from datetime import datetime
+    uid = next(u["id"] for u in admin.get("/api/admin/users").json if u["email"] == "l@exemple.fr")
+    with app.engine.begin() as conn:
+        for t in content.TRACKS:
+            conn.execute(insert(db.certificates).values(code="AL-TEST%05d" % (hash(t["id"]) % 99999), user_id=uid, track=t["id"], holder="Léa Test", score=90, issued_at=datetime.utcnow()))
+    assert "all" not in [x["track"] for x in c.get("/api/certificates").json]
+    fid = post(c, "/api/projects", dict(good, mission="final", title="Projet final complet")).json["id"]
+    post(admin, f"/api/admin/projects/{fid}/review", {"status": "validated", "score": 90})
+    assert "all" in [x["track"] for x in c.get("/api/certificates").json]
+    code = next(x["code"] for x in c.get("/api/certificates").json if x["track"] == "all")
+    v = c.get(f"/api/verify/{code}").json
+    assert "pas une certification" in v["kind"] or "ne constitue pas une certification" in v["kind"]
+
+
+def test_manager_sees_only_own_projects(make_app):
+    app = make_app(ADMIN_EMAILS="boss@exemple.fr")
+    admin, _ = register(app, "boss@exemple.fr", "Boss")
+    post(admin, "/api/admin/orgs", {"name": "ACME", "code": "ACME1"})
+    m, _ = register(app, "m@exemple.fr", "Manon", org_code="ACME1")
+    a, _ = register(app, "a@exemple.fr", "Alex", org_code="ACME1")
+    o, _ = register(app, "o@exemple.fr", "Oscar")
+    mid = next(u["id"] for u in admin.get("/api/admin/users").json if u["email"] == "m@exemple.fr")
+    admin.patch(f"/api/admin/users/{mid}", json={"role": "manager"}, headers=H)
+    d = {"mission": "libre", "title": "Mon projet libre", "platform": "n8n", "description": "Workflow n8n qui trie mes e-mails et crée des tâches, avec gestion des erreurs."}
+    pa = post(a, "/api/projects", d).json["id"]
+    po = post(o, "/api/projects", d).json["id"]
+    assert [p["user"] for p in m.get("/api/admin/projects").json] == ["Alex"]
+    assert post(m, f"/api/admin/projects/{po}/review", {"status": "validated"}).status_code == 404
+    assert post(m, f"/api/admin/projects/{pa}/review", {"status": "validated"}).status_code == 200
