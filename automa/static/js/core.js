@@ -94,9 +94,10 @@ A.md = function (src) {
 
 /* ---------- routeur ---------- */
 A.route = (pattern, handler, opts = {}) => A.routes.push({ re: new RegExp("^" + pattern.replace(/:[a-z]+/g, "([^/]+)") + "$"), handler, opts });
+A.currentPath = () => (location.hash.replace(/^#/, "") || "/").split("?")[0];
 A.go = path => { if (location.hash === "#" + path) A.render(); else location.hash = path; };
 A.render = async () => {
-  const path = (location.hash.replace(/^#/, "") || "/").split("?")[0];
+  const path = A.currentPath();
   const app = A.$("#app");
   for (const r of A.routes) {
     const m = path.match(r.re);

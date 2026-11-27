@@ -4,6 +4,7 @@
   try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* stockage indisponible */ }
   const V = A.views;
   A.route("/", V.landing);
+  A.route("/presentation", app => V.landing(app, true));
   A.route("/connexion", app => V.auth(app, "login"));
   A.route("/inscription", app => V.auth(app, "register"));
   A.route("/parcours", V.catalog);

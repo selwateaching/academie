@@ -6,7 +6,7 @@
 
   /* ---------- en-tête et pied de page ---------- */
   A.chrome = function (path) {
-    path = path || (location.hash.replace(/^#/, "") || "/");
+    path = path || A.currentPath();
     const u = A.S.user, cfg = A.S.config, me = A.S.me;
     const nav = [["/", "Accueil", u ? "/" : "/"], ["/parcours", "Parcours", "/parcours"], ["/modeles", "Modèles", "/modele"], ["/glossaire", "Glossaire", "/glossaire"]];
     if (u) { nav.push(["/revision", "Révision", "/revision"], ["/classement", "Classement", "/classement"]); }
@@ -34,8 +34,8 @@
   };
 
   /* ---------- accueil (visiteur) ---------- */
-  V.landing = async function (app) {
-    if (A.S.user) return V.dashboard(app);
+  V.landing = async function (app, force) {
+    if (A.S.user && !force) return V.dashboard(app);
     const c = counts(), cfg = A.S.config;
     app.innerHTML = `
     <section class="hero"><div class="wrap hero-in">
