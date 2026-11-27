@@ -118,7 +118,9 @@ def owned_levels(user_id):
 # ─── Pages ──────────────────────────────────────────────────────────────────
 @app.get("/")
 def index():
-    return send_from_directory(BASE / "static", "index.html")
+    resp = send_from_directory(BASE / "static", "index.html")
+    resp.headers["Cache-Control"] = "no-cache"   # toujours la dernière version
+    return resp
 
 
 @app.get("/config.js")
