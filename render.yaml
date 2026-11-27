@@ -55,7 +55,38 @@ services:
       - key: CHARGILY_MODE
         value: test
 
+  - type: web
+    name: automalab
+    runtime: python
+    rootDir: automa
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --workers 1 --threads 8 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: automa-db
+          property: connectionString
+      - key: BRAND_NAME
+        value: AutomaLab
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: PAID_ACCESS
+        value: "0"
+      - key: OPEN_REGISTRATION
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
 databases:
+  - name: automa-db
+    plan: free
+    databaseName: automa
   - name: tadriss-db
     plan: free
     databaseName: tadriss
