@@ -1,0 +1,33 @@
+Le même type de projet sur Make
+
+Le même type de projet sur Make
+
+Relances de factures impayées sur Make. Le vocabulaire change : module au lieu de nœud, bundle au lieu d'item. Surveillez l'Iterator.
+
+Objectif : construire ce scénario Make en 6 étapes, avec les bons réglages.
+
+Étape 1 : Tous les jours à 9 h. Un déclencheur planifié part à heure fixe, sans événement externe.
+
+Réglages : Fréquence → Tous les jours.
+
+Étape 2 : Lire les factures « non payées ». On cherche avant d'agir : cette lecture sert à vérifier l'état actuel.
+
+Étape 3 : Une facture à la fois. Sur Make, une liste doit être éclatée en éléments avec un Iterator : un bundle par élément. Sur n8n, ce n'est pas nécessaire.
+
+Étape 4 : Garder celles dont l'échéance est dépassée. Un filtre ne laisse passer que ce qui respecte la condition : on évite de traiter des éléments inutiles.
+
+Réglages : Condition → Date d'échéance dépassée.
+
+Étape 5 : Envoyer la relance au client. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Étape 6 : Noter « Relancée le … » dans le tableau. On met à jour le statut : c'est ce qui empêche un traitement en double.
+
+Réglages : Colonnes → Champs mappés (dynamiques).
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Remarquez l'Iterator, propre à Make. Sur n8n, les nœuds traitent chaque élément automatiquement.

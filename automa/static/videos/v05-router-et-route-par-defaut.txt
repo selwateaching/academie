@@ -1,0 +1,35 @@
+Router et route par défaut
+
+Router et route par défaut
+
+Tri automatique des e-mails entrants. Chaque message est classé, puis orienté vers la bonne suite.
+
+Objectif : construire ce workflow n8n en 6 étapes, avec les bons réglages.
+
+Étape 1 : Nouvel e-mail sur contact@. Tout scénario démarre par un déclencheur : ici, l'arrivée d'un e-mail.
+
+Réglages : Filtre → Tous les e-mails · Pièces jointes → Ignorer.
+
+Étape 2 : Classer : Facture / RH / Réclamation / Autre. La classification oriente la suite : donnez une liste fermée de catégories.
+
+Étape 3 : Orienter selon la catégorie (+ défaut). Toujours prévoir une route par défaut : aucune donnée ne doit disparaître en silence.
+
+Réglages : Routes → 2 routes + route par défaut.
+
+Étape 4 : Créer le ticket pour le responsable support. Une tâche assignée à un responsable : le suivi ne dépend plus de la mémoire de quelqu'un.
+
+Réglages : Assigné à → Responsable du process.
+
+Étape 5 : Alerter le canal dédié. Une alerte dans le bon canal : l'équipe concernée est prévenue.
+
+Réglages : Destination → Canal dédié (#compta, #rh…).
+
+Étape 6 : Accuser réception au client. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Sans route par défaut, un message inclassable disparaîtrait. Prévoyez toujours le cas non prévu.

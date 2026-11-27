@@ -1,0 +1,15 @@
+Écrire une expression n8n
+
+Écrire une expression n8n
+
+Une expression lit ou transforme les données. Objectif : renvoyer « Validation » si le montant dépasse 1000.
+
+Première tentative : les deux valeurs sont inversées. Le correcteur le détecte.
+
+Pas tout à fait. Relisez la leçon ou prenez un indice, puis réessayez.
+
+Correction : condition, puis valeur si vrai, puis valeur si faux.
+
+✔ Bravo ! +14 XP
+
+Retenez la forme condition ? siVrai : siFaux.

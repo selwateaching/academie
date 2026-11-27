@@ -167,7 +167,8 @@
     const solvedHere = new Set(L.exercises.filter(e => e.state.solved).map(e => e.id));
     app.innerHTML = `<div class="wrap lesson" style="--tc:${track.color}"><p class="crumb"><a href="#/parcours">Parcours</a> › <a href="#/parcours/${track.id}">${esc(track.title)}</a> › ${esc(L.module.title)}</p>
       <article class="card prose"><div class="lh"><h1>${esc(L.title)}</h1><span class="chip">⏱ ${L.minutes} min</span></div>
-        ${L.objectives && L.objectives.length ? `<aside class="obj"><strong>🎯 À la fin de cette leçon, vous saurez :</strong><ul>${L.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul><p class="tiny">Prérequis : ${esc(L.prereq)}${L.video ? ` · <a href="${esc(L.video)}" target="_blank" rel="noopener">▶ Voir la vidéo</a>` : ""}</p></aside>` : ""}
+        ${L.objectives && L.objectives.length ? `<aside class="obj"><strong>🎯 À la fin de cette leçon, vous saurez :</strong><ul>${L.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul><p class="tiny">Prérequis : ${esc(L.prereq)}</p></aside>` : ""}
+        ${L.video ? `<figure class="vid"><video controls preload="metadata" playsinline src="${esc(L.video.src)}" aria-label="${esc(L.video.title)}"></video><figcaption class="tiny">🎬 ${esc(L.video.title)} — démonstration dans le simulateur AutomaLab, sous-titrée, sans voix · <a href="${esc(L.video.transcript)}" target="_blank" rel="noopener">texte de la vidéo</a></figcaption></figure>` : ""}
         ${A.md(L.body)}</article>
       ${L.exercises.length ? `<section><h2>À vous de jouer <span class="tiny" id="exc">(${solvedHere.size}/${L.exercises.length})</span></h2><div id="exs"></div></section>` : ""}
       <div class="card notes"><label for="note"><strong>📝 Mes notes</strong> <small>(enregistrées automatiquement)</small></label><textarea id="note" rows="3" maxlength="4000" placeholder="Ce que je veux retenir…">${esc(L.note)}</textarea></div>

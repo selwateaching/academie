@@ -1,0 +1,45 @@
+Éviter les doublons
+
+Éviter les doublons
+
+Un CRM intelligent : un prospect peut arriver deux fois. Comment éviter deux fiches pour la même personne ?
+
+Objectif : construire ce scénario Make en 9 étapes, avec les bons réglages.
+
+Étape 1 : Nouveau prospect via le formulaire. Le déclencheur est une réponse de formulaire : chaque envoi lance le scénario.
+
+Étape 2 : Créer ou mettre à jour la fiche (sans doublon). « Chercher puis créer » évite les doublons si le déclencheur part deux fois.
+
+Réglages : Mode → Chercher puis créer si absent.
+
+Étape 3 : Qualifier : chaud / tiède / froid. La classification oriente la suite : donnez une liste fermée de catégories.
+
+Étape 4 : Orienter selon la qualification (+ défaut). Toujours prévoir une route par défaut : aucune donnée ne doit disparaître en silence.
+
+Réglages : Routes → 2 routes + route par défaut.
+
+Étape 5 : Envoyer l'accusé de réception personnalisé. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Étape 6 : Attendre 3 jours. Une pause permet de relancer plus tard sans bloquer le reste.
+
+Réglages : Attente → 3 jours.
+
+Étape 7 : Continuer seulement si le prospect n'a pas répondu. Un filtre ne laisse passer que ce qui respecte la condition : on évite de traiter des éléments inutiles.
+
+Réglages : Condition → Prospect sans réponse.
+
+Étape 8 : Envoyer la relance. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Étape 9 : Créer une tâche d'appel pour le commercial. Une tâche assignée à un responsable : le suivi ne dépend plus de la mémoire de quelqu'un.
+
+Réglages : Assigné à → Responsable du process.
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Retenez : chercher avant de créer, puis marquer ce qui est traité. C'est l'idempotence.

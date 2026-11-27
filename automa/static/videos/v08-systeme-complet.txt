@@ -1,0 +1,61 @@
+Le système complet
+
+Le système complet
+
+Projet de synthèse : webhook, base de données, IA, document, validation, tâche, alerte, réponse et gestion d'erreurs, dans un seul système.
+
+Objectif : construire ce workflow n8n en 13 étapes, avec les bons réglages.
+
+Étape 1 : Recevoir la demande (webhook sécurisé). Un webhook démarre le scénario instantanément quand un autre outil l'appelle.
+
+Réglages : Méthode HTTP → POST · Réponse à l'appelant → Après le traitement.
+
+Étape 2 : Standardiser les champs. Ne garder que les champs utiles : moins de données, moins d'erreurs.
+
+Réglages : Champs conservés → Garder seulement les champs utiles.
+
+Étape 3 : Créer ou retrouver le client. « Chercher puis créer » évite les doublons si le déclencheur part deux fois.
+
+Réglages : Mode → Chercher puis créer si absent.
+
+Étape 4 : Classer la demande. La classification oriente la suite : donnez une liste fermée de catégories.
+
+Étape 5 : Orienter par type (+ défaut). Toujours prévoir une route par défaut : aucune donnée ne doit disparaître en silence.
+
+Réglages : Routes → 2 routes + route par défaut.
+
+Étape 6 : Générer le devis. Le document est produit depuis un modèle avec des champs à remplacer.
+
+Réglages : Modèle → Modèle avec champs à remplacer.
+
+Étape 7 : Faire valider par le responsable. Une personne valide avant toute action sensible. L'automatisation prépare, l'humain décide.
+
+Réglages : Approbateur → Le manager.
+
+Étape 8 : Envoyer le devis au client. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Étape 9 : Journaliser dans le suivi. On mappe des champs dynamiques plutôt que des valeurs écrites à la main.
+
+Réglages : Colonnes → Champs mappés (dynamiques).
+
+Étape 10 : Créer la tâche de suivi commercial. Une tâche assignée à un responsable : le suivi ne dépend plus de la mémoire de quelqu'un.
+
+Réglages : Assigné à → Responsable du process.
+
+Étape 11 : Alerter l'équipe. Une alerte dans le bon canal : l'équipe concernée est prévenue.
+
+Réglages : Destination → Canal dédié (#compta, #rh…).
+
+Étape 12 : Répondre à l'appelant. On répond à l'appelant avec le résultat du traitement.
+
+Étape 13 : Gestion d'erreur : prévenir l'équipe. Prévenir l'équipe en cas d'échec : une panne silencieuse est la pire des pannes.
+
+Réglages : Stratégie → Notifier l'équipe.
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Un système fiable se reconnaît à ses validations humaines et à sa gestion d'erreurs.

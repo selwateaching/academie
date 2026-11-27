@@ -1,0 +1,27 @@
+Votre premier scénario sur n8n
+
+Votre premier scénario sur n8n
+
+Nous allons construire l'archivage automatique de documents, étape par étape. Lisez le brief, repérez le déclencheur, les données, les règles et les actions.
+
+Objectif : construire ce workflow n8n en 5 étapes, avec les bons réglages.
+
+Étape 1 : Nouveau fichier dans « À ranger ».
+
+Étape 2 : Déterminer le type de document. La classification oriente la suite : donnez une liste fermée de catégories.
+
+Étape 3 : Calculer année et mois.
+
+Étape 4 : Déplacer vers Type/Année/Mois avec nom normalisé. Un dossier par année et par mois, et un nom de fichier normalisé : on retrouve tout.
+
+Réglages : Dossier → Dossier par année/mois (dynamique) · Nom du fichier → Nom normalisé (date + fournisseur).
+
+Étape 5 : Journaliser dans l'index des documents. On mappe des champs dynamiques plutôt que des valeurs écrites à la main.
+
+Réglages : Colonnes → Champs mappés (dynamiques).
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Scénario validé. Lancez la simulation pour voir les données circuler, puis refaites le même projet sur Make.

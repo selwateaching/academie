@@ -141,3 +141,21 @@ def test_big_missions_are_buildable_on_both_platforms():
         for p in ("n8n", "make"):
             ex = content.EXERCISE_BY_ID[f"b-{rid}-{p}"]
             assert 7 <= len(ex["solution"]) <= 14
+
+
+def test_lesson_videos_exist_and_have_transcripts():
+    import os
+    from content.videos import VIDEOS
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "videos")
+    for lid, (vid, title) in VIDEOS.items():
+        assert lid in content.LESSON_BY_ID, lid
+        assert os.path.getsize(os.path.join(root, vid + ".mp4")) > 50_000, vid
+        assert len(open(os.path.join(root, vid + ".txt"), encoding="utf-8").read()) > 80, vid
+        m, l = content.LESSON_BY_ID[lid]
+        assert l["video"]["src"] == f"/videos/{vid}.mp4"
+
+
+def test_palettes_have_no_duplicate_bricks():
+    for ex in content.EXERCISE_BY_ID.values():
+        if ex["type"] == "build":
+            assert len(ex["palette"]) == len(set(ex["palette"])), ex["id"]

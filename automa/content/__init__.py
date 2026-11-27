@@ -93,7 +93,7 @@ def _build_exercise(r, platform):
     for s in steps:
         sol.append({"node": [s["node"]], "cfg": {k: list(v) for k, v in s["cfg"].items()},
                     "grp": group_of.get(s["node"]), "label": s["label"], "log": s["log"]})
-    needed = [s["node"] for s in steps]
+    needed = list(dict.fromkeys(s["node"] for s in steps))  # sans doublon (une brique peut servir plusieurs fois)
     rng = random.Random(int(hashlib.md5(f"{r['id']}{platform}".encode()).hexdigest()[:8], 16))
     others = [n for n in catalog.available(platform) if n not in needed and not n.startswith("trigger_manual")]
     rng.shuffle(others)
@@ -125,6 +125,7 @@ def _all_modules():
 
 
 from .objectives import OBJECTIVES, PREREQ  # noqa: E402
+from .videos import video_for  # noqa: E402
 
 MODULES = _all_modules()
 for _m in MODULES:
@@ -135,6 +136,7 @@ for _m in MODULES:
         else:
             _l["objectives"] = [o.strip() for o in OBJECTIVES.get(_l["id"], "").split("|") if o.strip()]
         _l["prereq"] = PREREQ[_m["track"]]
+        _l["video"] = video_for(_l["id"])
 MODULE_BY_ID = {m["id"]: m for m in MODULES}
 LESSON_BY_ID = {}
 EXERCISE_BY_ID = {}

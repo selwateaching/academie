@@ -191,3 +191,8 @@ pre.code { background: #11142b; color: #e7e9ff; padding: 14px 16px; border-radiu
 .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); } .plan .chip { margin-bottom: 8px; }
 .warn-foot { max-width: 520px; } .cert-kind { margin-top: 16px; color: #6b5a2a; font-style: italic; }
 @media print { .lesson .card.ex, .lesson .notes, .lesson-nav, .lesson .hintbox { display: none !important; } .prose { box-shadow: none; border: 0; } body { color: #000; } }
+
+.vid { margin: 0 0 1.4em; } .vid video { width: 100%; max-height: 520px; border-radius: 12px; background: #000; border: 1px solid var(--line); display: block; } .vid figcaption { margin-top: 6px; }
+@media print { .vid { display: none; } }
+/* le canvas défile dans sa carte au lieu de la faire déborder (scénarios longs) */
+.bld, .bld-grid, .bld-main, .bld-grid > * { min-width: 0; } .bld { overflow: hidden; } .canvas { max-width: 100%; }

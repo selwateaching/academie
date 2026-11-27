@@ -1,0 +1,37 @@
+Mettre un humain dans la boucle
+
+Mettre un humain dans la boucle
+
+Demandes de congés : le scénario vérifie le solde, mais c'est le manager qui décide.
+
+Objectif : construire ce scénario Make en 7 étapes, avec les bons réglages.
+
+Étape 1 : Réponse au formulaire de demande de congé. Le déclencheur est une réponse de formulaire : chaque envoi lance le scénario.
+
+Étape 2 : Lire le solde de congés de l'employé. On cherche avant d'agir : cette lecture sert à vérifier l'état actuel.
+
+Étape 3 : Continuer si le solde est suffisant. Un filtre ne laisse passer que ce qui respecte la condition : on évite de traiter des éléments inutiles.
+
+Réglages : Condition → Solde de congés suffisant.
+
+Étape 4 : Demander l'approbation du manager (Approuver/Refuser). Une personne valide avant toute action sensible. L'automatisation prépare, l'humain décide.
+
+Réglages : Approbateur → Le manager.
+
+Étape 5 : Orienter : approuvé / refusé / sans réponse. Toujours prévoir une route par défaut : aucune donnée ne doit disparaître en silence.
+
+Réglages : Routes → 2 routes + route par défaut.
+
+Étape 6 : Mettre à jour le tableau (statut, solde). On met à jour le statut : c'est ce qui empêche un traitement en double.
+
+Réglages : Colonnes → Champs mappés (dynamiques).
+
+Étape 7 : Informer l'employé de la décision. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le demandeur · Contenu → Texte avec champs dynamiques.
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+L'approbation humaine protège les décisions sensibles. Le scénario prépare, le manager valide.

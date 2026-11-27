@@ -1,0 +1,11 @@
+Écrire une formule Airtable
+
+Écrire une formule Airtable
+
+Dans Airtable, un champ Formule calcule une valeur à partir des autres champs. Les champs s'écrivent entre accolades.
+
+La fonction IF prend la condition, puis la valeur si vrai, puis la valeur si faux.
+
+✔ Bravo ! +20 XP
+
+Une formule peut servir de drapeau que Make ou n8n lit ensuite.

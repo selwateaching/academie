@@ -1,0 +1,35 @@
+Un assistant IA prudent
+
+Un assistant IA prudent
+
+L'IA lit, classe et prépare des réponses. Regardez où se place la relecture humaine.
+
+Objectif : construire ce workflow n8n en 6 étapes, avec les bons réglages.
+
+Étape 1 : Nouvel e-mail entrant. Tout scénario démarre par un déclencheur : ici, l'arrivée d'un e-mail.
+
+Réglages : Filtre → Tous les e-mails · Pièces jointes → Ignorer.
+
+Étape 2 : Classer : suivi de commande / facture / réclamation / autre. La classification oriente la suite : donnez une liste fermée de catégories.
+
+Étape 3 : Orienter selon la catégorie (+ défaut). Toujours prévoir une route par défaut : aucune donnée ne doit disparaître en silence.
+
+Réglages : Routes → 2 routes + route par défaut.
+
+Étape 4 : Préparer un brouillon de réponse. L'IA prépare un brouillon, jamais un envoi automatique sans relecture.
+
+Réglages : Réponse préparée → Brouillon enregistré, jamais envoyé seul.
+
+Étape 5 : Faire relire par le responsable. Une personne valide avant toute action sensible. L'automatisation prépare, l'humain décide.
+
+Réglages : Approbateur → Le manager.
+
+Étape 6 : Envoyer la réponse validée. Le message utilise des champs dynamiques pour s'adapter à chaque destinataire.
+
+Réglages : Destinataire → Le client · Contenu → Texte avec champs dynamiques.
+
+Le scénario est complet. Validons : le correcteur vérifie les briques et les réglages.
+
+Bravo ! Lançons maintenant la simulation avec des données d'exemple.
+
+Brouillon, relecture, puis envoi : l'IA accélère sans jamais décider seule.
