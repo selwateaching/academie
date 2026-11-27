@@ -1,0 +1,46 @@
+# Blueprint Render : New > Blueprint > choisissez ce dépôt GitHub
+services:
+  - type: web
+    name: academie-saas
+    runtime: python
+    plan: starter            # 'free' pour tester (mise en veille après 15 min)
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 60
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SITE_NAME
+        value: Académie SaaS
+      # Supabase > Project Settings > API
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Stripe > Développeurs > Clés API / Webhooks
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # Stripe > Liens de paiement : URL publique (https://buy.stripe.com/...)
+      - key: STRIPE_LINK_URL_DEBUTANT
+        sync: false
+      - key: STRIPE_LINK_URL_INTERMEDIAIRE
+        sync: false
+      - key: STRIPE_LINK_URL_EXPERT
+        sync: false
+      - key: STRIPE_LINK_URL_PACK
+        sync: false
+      # Stripe > Liens de paiement : ID du lien (plink_...)
+      - key: STRIPE_LINK_ID_DEBUTANT
+        sync: false
+      - key: STRIPE_LINK_ID_INTERMEDIAIRE
+        sync: false
+      - key: STRIPE_LINK_ID_EXPERT
+        sync: false
+      - key: STRIPE_LINK_ID_PACK
+        sync: false

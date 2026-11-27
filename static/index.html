@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Académie SaaS</title>
+<meta name="description" content="Formation vidéo pour créer et vendre une application SaaS : HTML, Python, Flask, Supabase, Stripe, Render. Trois paliers : Débutant, Intermédiaire, Expert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<!--DEMO_DATA-->
+<style>
+/* VOICE: confiant, pédagogue, clair — une école qui donne envie de s'y mettre.
+   IDEA: un escalier en trois marches (Débutant → Intermédiaire → Expert) qu'on gravit.
+   PICTURE: trois blocs isométriques reliés par un chemin turquoise ; le lecteur vidéo reprend le même marine.
+   COLOUR and TYPE: bleu marine dominant, turquoise en accent, touche orange (offres, gratuit, arrivée), glace en support ; Space Grotesk + Inter.
+   LAYOUT: bandeau marine plein écran, parcours en 3 colonnes, tarifs, FAQ ; lecteur + sommaire en leçon. */
+:root{color-scheme:light dark;
+ --marine:#0b1f3a;--abysse:#071428;--turq:#14c8c0;--turq-ink:#0a8f89;--glace:#e3f5f7;
+ --bg:light-dark(#f4f9fb,#071428);--card:light-dark(#ffffff,#0d2344);--ink:light-dark(#0b1f3a,#e6f2f6);
+ --muted:light-dark(#4a5d78,#9fb4c9);--line:light-dark(#d4e3ea,#1c3a61);--soft:light-dark(#e3f5f7,#0f2c50);
+ --accent-ink:light-dark(#0a8f89,#3ee0d6);--orange:#ff8a3d;--orange-ink:light-dark(#c4560f,#ffa266);--hero:light-dark(#0b1f3a,#091a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
+a{color:var(--accent-ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,.btn{font:600 16px/1 Inter,sans-serif;border:0;border-radius:12px;padding:14px 20px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn-turq{background:var(--turq);color:#062033}.btn-turq:hover{background:#2fdcd3}
+.btn-orange{background:var(--orange);color:#2a1200}.btn-orange:hover{background:#ffa266}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-marine{background:var(--marine);color:#fff}:root .card .btn-marine{background:light-dark(#0b1f3a,#14c8c0);color:light-dark(#fff,#062033)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+input{font:16px Inter,sans-serif;width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.demo{background:var(--turq);color:#062033;text-align:center;font-size:14px;padding:8px 16px}
+header.top{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;border-bottom:1px solid #ffffff1a}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 20px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--turq),#0e6f9e);display:block;box-shadow:inset -6px -6px 0 -3px var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#d8ecf2;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}nav a:hover{background:#ffffff14;color:#fff}
+nav a.cta{background:var(--turq);color:#062033}
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:#c9dfe8;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;color:#9fc3d0;font-size:14px}.stats b{display:block;color:#fff;font:600 24px "Space Grotesk",sans-serif}
+.hero-fig{aspect-ratio:13/10;width:100%}.hero-fig svg{width:100%;height:100%;display:block}
+.flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.sec-head p{color:var(--muted);margin:0;max-width:36em}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.lv-tag{font-size:14px;color:var(--accent-ink);font-weight:600}
+.lv-pitch{color:var(--muted);font-size:15px;margin:0 0 14px}
+.meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 14px}.meter i{display:block;height:100%;background:var(--turq);border-radius:9px}
+.lessons{list-style:none;margin:0 0 18px;padding:0;flex:1}
+.lessons a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);border-radius:8px}
+.lessons a:hover{background:var(--soft)}.lessons a.cur{background:var(--soft)}
+.lessons small{color:var(--muted);white-space:nowrap}.ic{width:20px;height:20px;color:var(--muted)}.ic.ok{color:var(--turq)}
+.free{font-size:12px;font-weight:600;color:#2a1200;background:var(--orange);border-radius:6px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.stack div{padding:16px;border-radius:14px;background:var(--soft)}.stack b{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;display:block}.stack span{color:var(--muted);font-size:14px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.price{font:700 40px "Space Grotesk",sans-serif;margin:6px 0}.price small{font-size:15px;color:var(--muted);font-weight:500}
+.card.best{background:var(--marine);color:#fff;border-color:var(--marine);box-shadow:inset 0 4px 0 var(--orange)}.card.best .lv-pitch,.card.best .price small{color:#b9d3de}
+.owned{color:var(--accent-ink);font-weight:600}
+.faq details{border-top:1px solid var(--line);padding:6px 0}.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}.faq p{color:var(--muted);margin:0 0 12px}
+footer{background:var(--abysse);color:#9fb4c9;font-size:14px}footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+/* Leçon */
+.lesson-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:8px}.crumb a{text-decoration:none}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#12507a 0%,#0b1f3a 55%,#061226 100%);color:#fff;box-shadow:0 20px 40px -24px #071428}
+.stage iframe,.stage video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.stage .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:32px 32px}
+.scene{position:absolute;inset:0;padding:clamp(18px,4.5%,44px) clamp(18px,6%,56px) 76px;display:flex;flex-direction:column;justify-content:center}
+.scene .num{position:absolute;top:clamp(14px,3%,24px);left:clamp(18px,6%,56px);font-size:13px;color:#8fd9e0}
+.scene h3{font-size:clamp(20px,3.4vw,36px);margin:0 0 12px;max-width:20em}
+.scene .bar{width:64px;height:4px;background:var(--turq);border-radius:4px;margin-bottom:14px;transform-origin:left}
+.scene p{font-size:clamp(14px,1.7vw,19px);color:#d3e7ef;max-width:40em;margin:0}
+.in h3,.in p,.in .bar{animation:rise .7s both}.in p{animation-delay:.12s}.in .bar{animation-name:grow}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes grow{from{transform:scaleX(0)}}
+.ctrl{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(12px,3%,22px);display:flex;align-items:center;gap:6px;background:linear-gradient(transparent,#06122699)}
+.ctrl button{background:#ffffff1c;color:#fff;min-height:40px;padding:8px 12px;font-size:14px;border-radius:10px}.ctrl button:hover{background:#ffffff33}
+.ctrl .segs{flex:1;display:flex;gap:4px}.segs span{flex:1;height:5px;border-radius:5px;background:#ffffff2e;overflow:hidden}.segs i{display:block;height:100%;width:0;background:var(--turq)}
+.ctrl .voice[aria-pressed=true]{background:var(--turq);color:#062033}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#06122680;cursor:pointer;border:0;border-radius:0;width:100%;color:#fff;padding:20px}
+.overlay .play{width:78px;height:78px;border-radius:50%;background:var(--turq);display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 10px #14c8c033}
+.overlay span{font:600 18px "Space Grotesk",Inter,sans-serif}.overlay small{display:block;color:#bfe1ea;font:400 14px Inter,sans-serif;margin-top:4px}
+.lesson-body{margin-top:24px}.lesson-body h2{font-size:clamp(24px,3vw,32px)}
+.lesson-body .sum{font-size:18px;color:var(--muted)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.blk h3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+pre.code{background:#071428;color:#d7eef5;border-radius:12px;padding:16px;font:14px/1.6 "JetBrains Mono",monospace;margin:0;max-height:520px}
+.copy{min-height:38px;padding:8px 14px;font-size:14px;background:var(--soft);color:var(--ink)}
+ol.trans{padding-left:20px;margin:0}ol.trans li{margin-bottom:10px}ol.trans b{display:block}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:22px}
+.lock{padding:28px;text-align:center}.lock .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+aside .card{position:sticky;top:84px}
+.auth{max-width:460px;margin:0 auto}.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs button{flex:1;background:var(--soft);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--marine);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.msg{margin-top:12px;font-size:15px;color:var(--accent-ink)}.msg.err{color:#e2526b}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--soft);border-radius:9px;padding:6px 10px;font-size:14px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(200%);background:var(--marine);color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0006;transition:transform .3s,visibility .3s;visibility:hidden;z-index:50;max-width:min(92vw,520px);font-size:15px}
+#toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.loading{padding:80px 16px;text-align:center;color:var(--muted)}
+/* Assistant (chatbot) */
+#bot-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:62px;height:62px;border-radius:50%;padding:0;background:var(--turq);color:#062033;box-shadow:0 10px 26px -8px #071428aa}
+#bot-fab:hover{background:#2fdcd3}#bot-fab svg{width:28px;height:28px}
+#bot-fab .dot{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--orange);border:2px solid var(--hero)}
+#bot-fab[aria-expanded=true] .dot{display:none}
+#bot{position:fixed;right:20px;bottom:94px;z-index:45;width:min(400px,calc(100vw - 40px));height:min(640px,calc(100vh - 120px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px #071428b3;display:flex;flex-direction:column;overflow:hidden}
+#bot[hidden]{display:none}
+.bot-head{background:var(--marine);color:#fff;padding:14px 14px 14px 18px;display:flex;align-items:center;gap:12px}
+.bot-head .av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--turq),#0e6f9e);display:grid;place-items:center;flex:none;box-shadow:inset -7px -7px 0 -4px var(--orange)}
+.bot-head b{font:600 17px "Space Grotesk",Inter,sans-serif;display:block}.bot-head small{color:#a9cbd8;font-size:13px}
+.bot-head button{margin-left:auto;background:#ffffff1c;color:#fff;min-height:40px;width:40px;padding:0;border-radius:10px;font-size:20px}
+.bot-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.bm{max-width:92%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.55}
+.bm p{margin:0 0 6px}.bm p:last-child{margin:0}
+.bm code{font:13px "JetBrains Mono",monospace;background:light-dark(#e6eef3,#0a1a33);padding:1px 5px;border-radius:5px}
+.bm pre{margin:8px 0;padding:12px;border-radius:10px;background:#071428;color:#d7eef5;font:13px/1.55 "JetBrains Mono",monospace;overflow-x:auto}
+.bm pre code{background:none;padding:0;color:inherit}
+.bm.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bm.me{background:var(--marine);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bm .qt{font:600 15px "Space Grotesk",Inter,sans-serif;color:var(--accent-ink);margin-bottom:6px}
+.bm .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--orange-ink);margin-bottom:4px}
+.bot-sugg{display:flex;flex-wrap:wrap;gap:6px;align-self:stretch}
+.bot-sugg button{background:var(--soft);color:var(--ink);font:500 14px/1.3 Inter,sans-serif;min-height:38px;padding:8px 12px;border-radius:12px;text-align:left;justify-content:flex-start}
+.bot-sugg button:hover{background:light-dark(#cdeef1,#16406b)}
+.bot-sugg button.cat{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.bot-sugg .lbl{width:100%;font-size:13px;color:var(--muted);margin-top:2px}
+.bot-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.bot-form input{flex:1;padding:12px 14px}
+.bot-form button{background:var(--turq);color:#062033;padding:0 16px}
+.bot-tools{display:flex;gap:6px;padding:8px 12px 0;background:var(--card);overflow-x:auto}
+.bot-tools button{flex:none;background:transparent;color:var(--accent-ink);font:600 13px Inter,sans-serif;min-height:34px;padding:6px 10px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.help-link{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.help-link p{margin:0;color:var(--muted)}
+@media(max-width:600px){#bot{inset:0;width:100%;height:100%;border-radius:0;border:0}#bot-fab{right:14px;bottom:14px}#bot:not([hidden])~#bot-fab{display:none}}
+@media(max-width:1000px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:minmax(0,1fr)}aside .card{position:static}}
+@media(max-width:860px){.levels{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-fig{max-width:520px}}
+@media(max-width:600px){.prices{grid-template-columns:minmax(0,1fr)}.stage.anim{aspect-ratio:auto}.stage.anim .scene{position:relative;min-height:330px;padding-top:46px}.scene .num{right:18px}nav a{padding:8px 9px;font-size:15px}.ctrl .lbl{display:none}.scene{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="demo-banner" class="demo" hidden>Démonstration : la connexion et les paiements sont simulés. En ligne, ils passent par Supabase et Stripe.</div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#accueil"><i></i><span id="site-name">Académie SaaS</span></a>
+ <nav><a href="#parcours">Parcours</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a href="#compte" id="nav-account" class="cta">Se connecter</a></nav>
+</div></header>
+<main id="app"><div class="loading">Chargement de la plateforme…</div></main>
+<footer class="band"><div class="wrap">
+ <span>© <span id="year"></span> <span class="fname">Académie SaaS</span> · Paiement sécurisé par Stripe</span>
+ <span>Mentions légales · CGV · Confidentialité</span>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="bot" role="dialog" aria-label="Assistant de l'Académie" hidden>
+ <div class="bot-head"><div class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#062033" stroke-width="2.4"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+  <div><b>Assistant de l'Académie</b><small>Erreurs, solutions et questions de cours</small></div>
+  <button id="bot-close" aria-label="Fermer l'assistant">×</button></div>
+ <div class="bot-msgs" id="bot-msgs" aria-live="polite"></div>
+ <div class="bot-tools"><button data-bot="themes">Parcourir par thème</button><button data-bot="lesson">Aide sur cette leçon</button><button data-bot="reset">Nouvelle question</button></div>
+ <form class="bot-form" id="bot-form"><input id="bot-in" type="text" autocomplete="off" placeholder="Collez votre erreur ou posez une question" aria-label="Votre question"><button type="submit" aria-label="Envoyer">Envoyer</button></form>
+</section>
+<button id="bot-fab" aria-label="Ouvrir l'assistant" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3" stroke-linecap="round"/></svg><span class="dot"></span></button>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG = window.APP_CONFIG || null, DEMO = window.DEMO_DATA || null;
+const MODE = DEMO ? 'demo' : (CFG && CFG.supabaseUrl && CFG.supabaseAnonKey ? 'live' : 'local');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const S = { levels: [], pack: null, lessons: [], user: null, owned: [], completed: [], full: {}, pendingBuy: null, flash: '' };
+let sbc = null, P = null;
+const SITE = (CFG && CFG.siteName) || 'Académie SaaS';
+
+const ICON = {
+  lock: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  ok: '<svg class="ic ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>',
+  play: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>'
+};
+
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 4200); };
+const has = lv => S.owned.includes(lv) || S.owned.includes('pack');
+const levelOf = id => S.levels.find(l => l.id === id);
+const lessonsOf = lv => S.lessons.filter(l => l.level_id === lv).sort((a, b) => a.position - b.position);
+const done = id => S.completed.includes(id);
+const canOpen = l => l.is_free || has(l.level_id);
+const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min`;
+const loadScript = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.append(s); });
+
+/* ───────────── Données & API ───────────── */
+const api = {
+  async init() {
+    if (MODE === 'demo') {
+      Object.assign(S, { levels: DEMO.levels, pack: DEMO.pack, lessons: DEMO.lessons });
+      DEMO.lessons.forEach(l => S.full[l.id] = l);
+      const u = store.get('demo_user', null);
+      if (u) Object.assign(S, { user: u, owned: store.get('demo_owned', []), completed: store.get('demo_done', []) });
+      return;
+    }
+    const r = await fetch('/api/catalog');
+    if (!r.ok) throw new Error('catalogue indisponible');
+    const d = await r.json();
+    Object.assign(S, { levels: d.levels, pack: d.pack, lessons: d.lessons });
+    if (MODE === 'live') {
+      await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+      sbc = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'pkce' } });
+      const { data } = await sbc.auth.getSession();
+      if (data.session) await api.refreshMe();
+      sbc.auth.onAuthStateChange((ev) => {
+        if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') setTimeout(async () => { await api.refreshMe(); afterAuth(); }, 0);
+      });
+    }
+  },
+  async token() { if (!sbc) return null; const { data } = await sbc.auth.getSession(); return data.session ? data.session.access_token : null; },
+  async fetchAuth(url, opt = {}) {
+    const t = await api.token();
+    opt.headers = Object.assign({}, opt.headers, t ? { Authorization: 'Bearer ' + t } : {});
+    return fetch(url, opt);
+  },
+  async refreshMe() {
+    if (MODE !== 'live') return;
+    const r = await api.fetchAuth('/api/me');
+    if (r.ok) { const d = await r.json(); Object.assign(S, { user: { id: d.id, email: d.email }, owned: d.owned, completed: d.completed }); }
+    else { Object.assign(S, { user: null, owned: [], completed: [] }); for (const k in S.full) if (!S.full[k].is_free) delete S.full[k]; }
+  },
+  async lesson(id) {
+    const meta = S.lessons.find(l => l.id === id);
+    if (MODE === 'demo') return canOpen(meta) ? { status: 200, lesson: S.full[id] } : { status: S.user ? 403 : 401 };
+    if (S.full[id] && canOpen(meta)) return { status: 200, lesson: S.full[id] };
+    const r = await api.fetchAuth('/api/lessons/' + encodeURIComponent(id));
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) { S.full[id] = d; return { status: 200, lesson: d }; }
+    return { status: r.status };
+  },
+  async progress(id, isDone) {
+    if (MODE === 'demo') {
+      S.completed = isDone ? [...new Set([...S.completed, id])] : S.completed.filter(x => x !== id);
+      store.set('demo_done', S.completed); return true;
+    }
+    const r = await api.fetchAuth('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lesson_id: id, done: isDone }) });
+    if (r.ok) S.completed = isDone ? [...new Set([...S.completed, id])] : S.completed.filter(x => x !== id);
+    return r.ok;
+  },
+  async signIn(email, pw) {
+    if (MODE === 'demo') { demoLogin(email); return {}; }
+    const { error } = await sbc.auth.signInWithPassword({ email, password: pw }); return { error };
+  },
+  async signUp(email, pw) {
+    if (MODE === 'demo') { demoLogin(email); return {}; }
+    const { data, error } = await sbc.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + '/' } });
+    return { error, confirm: !error && !data.session };
+  },
+  async magic(email) {
+    if (MODE === 'demo') { demoLogin(email); return {}; }
+    const { error } = await sbc.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/' } }); return { error, sent: !error };
+  },
+  async signOut() {
+    if (MODE === 'demo') { Object.assign(S, { user: null, owned: [], completed: [] }); store.set('demo_user', null); afterAuth(); return; }
+    await sbc.auth.signOut();
+  }
+};
+function demoLogin(email) {
+  S.user = { id: 'demo-' + email, email }; store.set('demo_user', S.user);
+  S.owned = store.get('demo_owned', []); S.completed = store.get('demo_done', []);
+  setTimeout(afterAuth, 0);
+}
+function afterAuth() {
+  if (S.user && S.pendingBuy) { const lv = S.pendingBuy; S.pendingBuy = null; buy(lv); return; }
+  route();
+}
+
+/* ───────────── Achat : liens de paiement Stripe ───────────── */
+function buy(lv) {
+  if (lv !== 'pack' && has(lv)) { location.hash = lessonsOf(lv)[0].id; return; }
+  if (!S.user) { S.pendingBuy = lv; S.flash = 'Créez votre compte (ou connectez-vous) pour finaliser votre achat.'; location.hash = 'compte'; if (location.hash === '#compte') route(); return; }
+  if (MODE === 'demo') {
+    S.owned = [...new Set([...S.owned, lv])]; store.set('demo_owned', S.owned);
+    toast(`Achat simulé : ${lv === 'pack' ? 'Pack complet' : 'palier ' + levelOf(lv).title} débloqué.`);
+    location.hash = 'merci'; route(); return;
+  }
+  const base = CFG && CFG.paymentLinks && CFG.paymentLinks[lv];
+  if (!base) { toast(`Lien de paiement non configuré (variable STRIPE_LINK_URL_${lv.toUpperCase()} sur Render).`); return; }
+  const url = new URL(base);
+  url.searchParams.set('client_reference_id', S.user.id);
+  if (S.user.email) url.searchParams.set('prefilled_email', S.user.email);
+  location.href = url.toString();
+}
+
+/* ───────────── Vues ───────────── */
+const app = () => $('#app');
+function updateNav() {
+  $('#nav-account').textContent = S.user ? 'Mon espace' : 'Se connecter';
+}
+
+function heroFig() {
+  const blocks = [[30, 270, 90, 'Débutant', 'Palier 1', '<html>'], [190, 190, 170, 'Intermédiaire', 'Palier 2', 'def api():'], [350, 110, 250, 'Expert', 'Palier 3', '$ deploy']];
+  const b = blocks.map(([x, y, h, t, p, chip]) => `
+    <polygon points="${x},${y} ${x + 30},${y - 20} ${x + 160},${y - 20} ${x + 130},${y}" fill="#5eead4"/>
+    <polygon points="${x + 130},${y} ${x + 160},${y - 20} ${x + 160},${y + h - 20} ${x + 130},${y + h}" fill="#0a3a63"/>
+    <rect x="${x}" y="${y}" width="130" height="${h}" fill="#124a7c"/>
+    <rect x="${x}" y="${y}" width="130" height="3" fill="#14c8c0"/>
+    <text x="${x + 65}" y="${y + 30}" text-anchor="middle" fill="#8fd9e0" font-size="12" font-family="Inter, sans-serif">${p}</text>
+    <text x="${x + 65}" y="${y + 52}" text-anchor="middle" fill="#fff" font-size="${t.length > 9 ? 15 : 17}" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">${t}</text>
+    <g transform="translate(${x + 80},${y - 46})"><rect x="-50" y="-15" width="100" height="28" rx="8" fill="#071428" stroke="#14c8c0" stroke-width="1.2"/>
+    <text y="4" text-anchor="middle" fill="#5eead4" font-size="12" font-family="JetBrains Mono, monospace">${esc(chip)}</text></g>`).join('');
+  return `<svg viewBox="0 0 520 400" role="img" aria-label="Trois marches : Débutant, Intermédiaire, Expert">
+    <ellipse cx="270" cy="368" rx="250" ry="18" fill="#000" opacity=".25"/>
+    ${b}
+    <path class="flow" d="M110 262 C 170 240, 210 200, 270 182 S 380 120, 430 102" fill="none" stroke="#14c8c0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="430" cy="100" r="7" fill="#ff8a3d"/><circle cx="430" cy="100" r="15" fill="none" stroke="#ff8a3d" opacity=".5"/>
+  </svg>`;
+}
+
+function levelCard(lv) {
+  const ls = lessonsOf(lv.id), n = ls.filter(l => done(l.id)).length, own = has(lv.id);
+  const items = ls.map(l => `<li><a href="#${esc(l.id)}">${done(l.id) ? ICON.ok : canOpen(l) ? ICON.play : ICON.lock}
+    <span>${esc(l.title)}${l.is_free && !own ? '<span class="free">Gratuit</span>' : ''}</span><small>${l.minutes} min</small></a></li>`).join('');
+  const total = ls.reduce((s, l) => s + l.minutes, 0);
+  return `<article class="card">
+    <span class="lv-tag">Palier ${lv.position} · ${fmtMin(total)} · ${ls.length} leçons</span>
+    <h3 style="font-size:26px;margin:6px 0 2px">${esc(lv.title)}</h3>
+    <div style="font-weight:600;margin-bottom:8px">${esc(lv.subtitle)}</div>
+    <p class="lv-pitch">${esc(lv.pitch)}</p>
+    ${S.user ? `<div style="font-size:14px;color:var(--muted)">Progression : ${n}/${ls.length}</div><div class="meter"><i style="width:${ls.length ? n / ls.length * 100 : 0}%"></i></div>` : ''}
+    <ul class="lessons">${items}</ul>
+    ${own ? `<a class="btn btn-marine" href="#${esc((ls.find(l => !done(l.id)) || ls[0]).id)}">${n ? 'Continuer' : 'Commencer'} le palier</a>`
+          : `<button class="btn btn-marine" data-buy="${esc(lv.id)}">Débloquer · ${lv.price_eur} €</button>`}
+  </article>`;
+}
+
+function renderHome() {
+  const total = S.lessons.reduce((s, l) => s + l.minutes, 0);
+  const firstFree = S.lessons.find(l => l.is_free);
+  const sum = S.levels.reduce((s, l) => s + l.price_eur, 0);
+  const stack = [
+    ['HTML & CSS', 'Structure, style, Flexbox, responsive mobile'], ['JavaScript', 'DOM, événements, fetch, sécurité XSS'],
+    ['Python', 'Variables, boucles, fonctions, dictionnaires'], ['Flask', 'Serveur web, routes, API REST, gunicorn'],
+    ['Git & GitHub', 'Versionner, pousser, déployer automatiquement'], ['Supabase', 'Tables Postgres, Auth, Row Level Security'],
+    ['Clés API & .env', 'Clés publiques vs secrètes, variables d\'environnement'], ['Stripe', 'Produits, liens de paiement, webhooks signés'],
+    ['Render', 'render.yaml, variables, logs, domaine'], ['Lancement', 'Sécurité, RGPD, prix, premiers clients']
+  ].map(([t, s]) => `<div><b>${t}</b><span>${s}</span></div>`).join('');
+  const offers = [...S.levels.map(l => ({ id: l.id, title: l.title, sub: l.subtitle, price: l.price_eur, pitch: l.pitch })),
+    S.pack ? { id: 'pack', title: S.pack.title, sub: 'Les 3 paliers', price: S.pack.price_eur, pitch: S.pack.pitch, best: true } : null].filter(Boolean);
+  const priceCards = offers.map(o => {
+    const own = o.id === 'pack' ? S.owned.includes('pack') : has(o.id);
+    return `<article class="card ${o.best ? 'best' : ''}">
+      <span class="lv-tag" ${o.best ? 'style="color:var(--orange)"' : ''}>${o.best ? 'Le plus avantageux' : esc(o.sub)}</span>
+      <h3 style="margin:6px 0 0">${esc(o.title)}</h3>
+      <div class="price">${o.price} €<small> · paiement unique</small></div>
+      ${o.best && sum > o.price ? `<div style="color:var(--orange);font-weight:600;margin-bottom:6px">Économisez ${sum - o.price} €</div>` : ''}
+      <p class="lv-pitch" style="flex:1">${esc(o.pitch)}</p>
+      ${own ? '<span class="owned">✓ Déjà débloqué</span>' : `<button class="btn ${o.best ? 'btn-orange' : 'btn-marine'}" data-buy="${esc(o.id)}">Acheter</button>`}
+    </article>`;
+  }).join('');
+  app().innerHTML = `
+  <section class="hero band"><div class="wrap">
+    <div>
+      <h1>Créez et vendez votre application SaaS, de zéro à en ligne.</h1>
+      <p class="lead">Python, HTML, Supabase, Stripe et Render expliqués pas à pas en vidéos courtes. Trois paliers pour passer de débutant complet à créateur de SaaS.</p>
+      <div class="acts">
+        ${firstFree ? `<a class="btn btn-turq" href="#${esc(firstFree.id)}">Regarder la 1re leçon gratuite</a>` : ''}
+        <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+      </div>
+      <div class="stats"><span><b>${S.lessons.length}</b>leçons vidéo</span><span><b>${fmtMin(total)}</b>de formation</span><span><b>3</b>paliers</span><span><b>1</b>leçon offerte par palier</span></div>
+    </div>
+    <div class="hero-fig">${heroFig()}</div>
+  </div></section>
+  <section class="band" id="parcours"><div class="wrap">
+    <div class="sec-head"><h2>Le parcours en trois paliers</h2><p>Chaque leçon : une vidéo courte, le code complet à copier, un exercice concret et sa transcription.</p></div>
+    <div class="levels">${S.levels.map(levelCard).join('')}</div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2>Tout ce qui tourne autour d'un SaaS</h2><p>Pas seulement du code : les outils, les comptes et les réglages pour encaisser vos premiers clients.</p></div>
+    <div class="stack">${stack}</div>
+  </div></section>
+  <section class="band" id="tarifs" style="background:var(--soft)"><div class="wrap">
+    <div class="sec-head"><h2>Tarifs</h2><p>Paiement sécurisé par Stripe (carte, Apple Pay, Google Pay). Accès immédiat après paiement.</p></div>
+    <div class="prices">${priceCards}</div>
+  </div></section>
+  <section class="band faq" id="faq"><div class="wrap" style="max-width:820px">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Faut-il déjà savoir coder ?</summary><p>Non. Le palier Débutant part de zéro : installation des outils, première page HTML, premiers programmes Python.</p></details>
+    <details><summary>Puis-je essayer avant d'acheter ?</summary><p>Oui : la première leçon de chaque palier est gratuite, sans compte.</p></details>
+    <details><summary>Comment se passe le paiement ?</summary><p>Vous êtes redirigé vers une page de paiement Stripe sécurisée. Dès que le paiement est validé, votre palier se débloque automatiquement dans votre espace.</p></details>
+    <details><summary>Combien de temps pour tout suivre ?</summary><p>Environ ${fmtMin(total)} de vidéos, plus les exercices. À raison de 30 minutes par jour, comptez 4 à 6 semaines.</p></details>
+    <details><summary>Est-ce que je repars avec un vrai projet ?</summary><p>Oui : le projet fil rouge est une plateforme de formation complète (comptes, paiements, base de données, mise en ligne) que vous pouvez réutiliser pour votre propre SaaS.</p></details>
+  </div></section>`;
+}
+
+function lessonList(lv, cur) {
+  return lessonsOf(lv).map(l => `<li><a class="${l.id === cur ? 'cur' : ''}" href="#${esc(l.id)}" ${l.id === cur ? 'aria-current="page"' : ''}>${done(l.id) ? ICON.ok : canOpen(l) ? ICON.play : ICON.lock}<span>${esc(l.title)}</span><small>${l.minutes} min</small></a></li>`).join('');
+}
+
+async function renderLesson(id) {
+  const meta = S.lessons.find(l => l.id === id), lv = levelOf(meta.level_id);
+  const all = S.lessons.slice().sort((a, b) => levelOf(a.level_id).position - levelOf(b.level_id).position || a.position - b.position);
+  const i = all.findIndex(l => l.id === id), prev = all[i - 1], next = all[i + 1];
+  app().innerHTML = `<section class="band"><div class="wrap lesson-grid">
+    <div><div class="crumb"><a href="#parcours">Parcours</a> › Palier ${lv.position} · ${esc(lv.title)}</div>
+      <h1 style="font-size:clamp(26px,3.6vw,40px)">${esc(meta.title)}</h1>
+      <div id="lesson-main"><div class="loading">Chargement de la leçon…</div></div>
+      <div class="row-btns">${prev ? `<a class="btn btn-ghost" href="#${esc(prev.id)}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn btn-ghost" href="#${esc(next.id)}">${esc(next.title)} →</a>` : ''}</div>
+    </div>
+    <aside><div class="card"><span class="lv-tag">Palier ${lv.position}</span><h3>${esc(lv.title)} · ${esc(lv.subtitle)}</h3><ul class="lessons" style="margin:0">${lessonList(lv.id, id)}</ul></div></aside>
+  </div></section>`;
+  window.scrollTo(0, 0);
+  const res = await api.lesson(id);
+  if (location.hash.slice(1) !== id) return;
+  const box = $('#lesson-main');
+  if (res.status !== 200) {
+    box.innerHTML = `<div class="card lock">${ICON.lock.replace('class="ic"', 'class="ic" style="width:40px;height:40px"')}
+      <h3 style="margin-top:10px">Cette leçon fait partie du palier ${esc(lv.title)}</h3>
+      <p class="lv-pitch">${esc(meta.summary)}</p>
+      <div class="acts">${res.status === 401 && !S.user ? '<a class="btn btn-ghost" href="#compte">J\'ai déjà acheté : me connecter</a>' : ''}
+        <button class="btn btn-marine" data-buy="${esc(lv.id)}">Débloquer le palier · ${lv.price_eur} €</button>
+        ${S.pack ? `<button class="btn btn-orange" data-buy="pack">Pack complet · ${S.pack.price_eur} €</button>` : ''}</div></div>`;
+    return;
+  }
+  const L = res.lesson;
+  box.innerHTML = `<div class="stage" id="stage"></div>
+    <div class="lesson-body">
+      <p class="sum">${esc(L.summary)}</p>
+      <div class="blk"><h3>Le code de la leçon <button class="copy" id="copy">Copier</button></h3><pre class="code"><code id="code">${esc(L.code && L.code.src)}</code></pre></div>
+      <div class="blk"><h3>Exercice</h3><p style="margin:0">${esc(L.exercise)}</p></div>
+      <div class="blk help-link"><p>Une erreur ou une question sur cette leçon ?</p><button class="btn btn-orange" data-open-bot>Demander à l'assistant</button></div>
+      <details class="blk"><summary style="cursor:pointer;font-weight:600">Transcription de la vidéo</summary><ol class="trans" style="margin-top:12px">${(L.slides || []).map(s => `<li><b>${esc(s.t)}</b>${esc(s.s)}</li>`).join('')}</ol></details>
+      <div class="row-btns" style="justify-content:flex-start"><button class="btn ${done(id) ? 'btn-ghost' : 'btn-turq'}" id="mark">${done(id) ? '✓ Terminée · annuler' : 'Marquer comme terminée'}</button></div>
+    </div>`;
+  mountPlayer($('#stage'), L);
+  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(L.code.src); toast('Code copié.'); } catch (e) { toast('Copie impossible : sélectionnez le code manuellement.'); } };
+  $('#mark').onclick = async () => {
+    if (!S.user) { S.flash = 'Connectez-vous pour enregistrer votre progression.'; location.hash = 'compte'; return; }
+    const ok = await api.progress(id, !done(id));
+    if (!ok) { toast('Enregistrement impossible, réessayez.'); return; }
+    if (done(id)) toast('Bravo, leçon terminée !');
+    const b = $('#mark'); b.textContent = done(id) ? '✓ Terminée · annuler' : 'Marquer comme terminée'; b.className = 'btn ' + (done(id) ? 'btn-ghost' : 'btn-turq');
+    $('aside .lessons').innerHTML = lessonList(lv.id, id);
+  };
+}
+
+/* ───────────── Lecteur vidéo ───────────── */
+function videoEmbed(url) {
+  if (!/^https:\/\//.test(url)) return '';
+  let m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" title="Vidéo de la leçon" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (m) return `<iframe src="https://player.vimeo.com/video/${m[1]}" title="Vidéo de la leçon" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  return `<video controls preload="metadata" src="${esc(url)}"></video>`;
+}
+function stopPlayer() { if (!P) return; P.playing = false; cancelAnimationFrame(P.raf); try { speechSynthesis.cancel(); } catch (e) {} P = null; }
+function mountPlayer(el, L) {
+  stopPlayer();
+  const emb = L.video_url ? videoEmbed(L.video_url) : '';
+  if (emb) { el.innerHTML = emb; return; }
+  const slides = L.slides || [];
+  el.classList.add('anim');
+  el.innerHTML = `<div class="grid"></div><div class="scene" id="scene"></div>
+    <div class="ctrl"><button id="p-prev" aria-label="Scène précédente">‹</button><button id="p-play" aria-label="Lecture">▶</button><button id="p-next" aria-label="Scène suivante">›</button>
+    <div class="segs">${slides.map(() => '<span><i></i></span>').join('')}</div>
+    <button class="voice" id="p-voice" aria-pressed="false" title="Narration vocale">🔊<span class="lbl"> Voix</span></button></div>
+    <button class="overlay" id="p-start"><div><div class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#062033"/></svg></div>
+    <span>Lancer la vidéo-cours</span><small>${slides.length} scènes · ${L.minutes} min avec les exercices</small></div></button>`;
+  P = { el, slides, i: 0, t: 0, playing: false, voice: false, speaking: false, raf: 0, last: 0 };
+  const segs = [...el.querySelectorAll('.segs i')];
+  const dur = i => Math.max(6, slides[i].s.split(/\s+/).length / 2.5);
+  const draw = () => segs.forEach((s, k) => s.style.width = k < P.i ? '100%' : k > P.i ? '0' : Math.min(100, P.t / dur(P.i) * 100) + '%');
+  const scene = (i, end) => {
+    P.i = i; P.t = 0;
+    const sc = el.querySelector('#scene');
+    sc.className = 'scene';
+    sc.innerHTML = end
+      ? `<div class="num">Fin de la vidéo</div><div class="bar"></div><h3>Leçon terminée ✓</h3><p>Copiez le code ci-dessous, faites l'exercice, puis marquez la leçon comme terminée.</p>`
+      : `<div class="num">Scène ${i + 1}/${slides.length} · ${esc(L.title)}</div><div class="bar"></div><h3>${esc(slides[i].t)}</h3><p>${esc(slides[i].s)}</p>`;
+    void sc.offsetWidth; sc.classList.add('in'); draw();
+    if (P.voice && P.playing && !end) speak(slides[i].s);
+  };
+  const speak = txt => {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = 1.02;
+      const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('fr')); if (v) u.voice = v;
+      P.speaking = true; u.onend = u.onerror = () => { if (P) P.speaking = false; };
+      speechSynthesis.speak(u);
+    } catch (e) { P.speaking = false; }
+  };
+  const setPlay = on => {
+    P.playing = on; el.querySelector('#p-play').textContent = on ? '❚❚' : '▶';
+    el.querySelector('#p-play').setAttribute('aria-label', on ? 'Pause' : 'Lecture');
+    if (on) { P.last = 0; if (P.voice) speak(slides[P.i].s); P.raf = requestAnimationFrame(tick); }
+    else { cancelAnimationFrame(P.raf); try { speechSynthesis.cancel(); } catch (e) {} P.speaking = false; }
+  };
+  const go = i => { if (i < 0) i = 0; if (i >= slides.length) { setPlay(false); P.i = slides.length - 1; P.t = dur(P.i); scene(P.i, true); segs.forEach(s => s.style.width = '100%'); return; } scene(i); };
+  function tick(ts) {
+    if (!P || !P.playing) return;
+    if (P.last) P.t += (ts - P.last) / 1000;
+    P.last = ts; draw();
+    if (P.t >= dur(P.i) && !(P.voice && P.speaking)) go(P.i + 1);
+    if (P && P.playing) P.raf = requestAnimationFrame(tick);
+  }
+  scene(0);
+  el.querySelector('#p-start').onclick = e => { e.currentTarget.remove(); setPlay(true); };
+  el.querySelector('#p-play').onclick = () => { const o = el.querySelector('#p-start'); if (o) o.remove(); if (!P.playing && P.i === slides.length - 1 && P.t >= dur(P.i)) scene(0); setPlay(!P.playing); };
+  el.querySelector('#p-prev').onclick = () => { go(P.i - 1); };
+  el.querySelector('#p-next').onclick = () => { go(P.i + 1); };
+  el.querySelector('#p-voice').onclick = e => {
+    if (!('speechSynthesis' in window)) { toast('La narration vocale n\'est pas disponible sur ce navigateur.'); return; }
+    P.voice = !P.voice; e.currentTarget.setAttribute('aria-pressed', P.voice);
+    if (P.voice && P.playing) speak(slides[P.i].s); else { try { speechSynthesis.cancel(); } catch (x) {} P.speaking = false; }
+  };
+}
+
+/* ───────────── Compte ───────────── */
+function renderAccount() {
+  if (S.user) {
+    const rows = S.levels.map(lv => { const ls = lessonsOf(lv.id), n = ls.filter(l => done(l.id)).length;
+      return `<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(lv.title)}</b><span style="color:var(--muted)">${has(lv.id) ? `${n}/${ls.length} leçons` : 'Non débloqué'}</span></div><div class="meter"><i style="width:${n / ls.length * 100}%"></i></div></div>`; }).join('');
+    const owned = S.owned.length ? S.owned.map(o => `<span class="chip">${o === 'pack' ? 'Pack complet' : esc(levelOf(o).title)}</span>`).join('') : '<span style="color:var(--muted)">Aucun palier pour l\'instant.</span>';
+    app().innerHTML = `<section class="band"><div class="wrap auth" style="max-width:640px">
+      <h1 style="font-size:36px">Mon espace</h1><p style="color:var(--muted)">${esc(S.user.email)}</p>
+      <div class="card"><h3>Mes paliers</h3><div class="chips">${owned}</div>${rows}
+      <div class="row-btns"><a class="btn btn-turq" href="#parcours">Aller au parcours</a><button class="btn btn-ghost" id="logout">Se déconnecter</button></div></div></div></section>`;
+    $('#logout').onclick = () => api.signOut();
+    return;
+  }
+  const local = MODE === 'local';
+  app().innerHTML = `<section class="band"><div class="wrap auth">
+    <h1 style="font-size:36px">Votre espace élève</h1>
+    ${S.flash ? `<p class="msg">${esc(S.flash)}</p>` : '<p style="color:var(--muted)">Connectez-vous pour suivre votre progression et accéder à vos paliers.</p>'}
+    <div class="card">
+      ${local ? '<p class="msg err">Connexion indisponible : renseignez SUPABASE_URL et SUPABASE_ANON_KEY sur le serveur.</p>' : ''}
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="in">Se connecter</button><button role="tab" aria-selected="false" data-tab="up">Créer un compte</button></div>
+      <form id="auth-form" novalidate>
+        <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="vous@exemple.fr">
+        <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum">
+        <div class="row-btns"><button class="btn btn-marine" id="submit" type="submit" ${local ? 'disabled' : ''}>Se connecter</button><button class="btn btn-ghost" type="button" id="magic" ${local ? 'disabled' : ''}>Recevoir un lien par e-mail</button></div>
+        <div class="msg" id="auth-msg"></div>
+      </form>
+    </div></div></section>`;
+  S.flash = '';
+  let tab = 'in';
+  app().querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+    tab = b.dataset.tab; app().querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+    $('#submit').textContent = tab === 'in' ? 'Se connecter' : 'Créer mon compte';
+    $('#pw').autocomplete = tab === 'in' ? 'current-password' : 'new-password';
+  });
+  const msg = (t, err) => { const m = $('#auth-msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); };
+  $('#auth-form').onsubmit = async e => {
+    e.preventDefault();
+    const email = $('#email').value.trim(), pw = $('#pw').value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg('Adresse e-mail invalide.', true);
+    if (pw.length < 8) return msg('Le mot de passe doit faire au moins 8 caractères.', true);
+    $('#submit').disabled = true; msg('Un instant…');
+    const r = tab === 'in' ? await api.signIn(email, pw) : await api.signUp(email, pw);
+    if ($('#submit')) $('#submit').disabled = false;
+    if (r.error) msg(r.error.message === 'Invalid login credentials' ? 'E-mail ou mot de passe incorrect.' : r.error.message, true);
+    else if (r.confirm) msg('Compte créé ! Cliquez sur le lien reçu par e-mail pour l\'activer.');
+  };
+  $('#magic').onclick = async () => {
+    const email = $('#email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return msg('Saisissez d\'abord votre e-mail.', true);
+    const r = await api.magic(email);
+    if (r.error) msg(r.error.message, true); else if (r.sent) msg('Lien envoyé ! Ouvrez votre boîte mail.');
+  };
+}
+
+async function renderMerci() {
+  app().innerHTML = `<section class="band"><div class="wrap auth" style="text-align:center">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--turq);display:grid;place-items:center;margin:0 auto 16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#062033" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h1 style="font-size:36px">Merci pour votre achat !</h1>
+    <p id="merci-msg" style="color:var(--muted)">Nous activons votre accès…</p>
+    <a class="btn btn-turq" href="#parcours">Commencer maintenant</a></div></section>`;
+  if (MODE === 'live') {
+    for (let k = 0; k < 6 && S.user; k++) { await api.refreshMe(); if (S.owned.length) break; await new Promise(r => setTimeout(r, 2000)); }
+  }
+  const m = $('#merci-msg'); if (!m) return;
+  m.textContent = S.owned.length ? 'Accès activé : ' + S.owned.map(o => o === 'pack' ? 'Pack complet' : levelOf(o).title).join(', ') + '.'
+    : 'Le paiement est en cours de confirmation. Rechargez la page dans une minute ; un reçu vous a été envoyé par e-mail.';
+}
+
+/* ───────────── Assistant (chatbot intégré) ───────────── */
+const LESSON_CATS = {
+  'c-est-quoi-un-saas': ['cours'], 'html-structure': ['html'], 'css-style': ['html'], 'python-bases': ['python'],
+  'python-fonctions': ['python'], 'outils-dev': ['pip', 'git'], 'javascript-fetch': ['js'], 'flask-serveur': ['flask', 'pip'],
+  'api-rest': ['flask', 'js'], 'supabase-tables': ['supabase'], 'auth-supabase': ['supabase', 'plateforme'],
+  'cles-api-env': ['cles', 'git'], 'architecture-saas': ['supabase'], 'stripe-liens-paiement': ['stripe'],
+  'webhooks-stripe': ['stripe'], 'deployer-render': ['render', 'pip'], 'securite-production': ['render', 'cles'], 'lancer-vendre': ['render', 'stripe']
+};
+const POPULAR = ['Par où commencer', 'ModuleNotFoundError', 'payé mais mes leçons', 'CSS ne s\'applique pas', 'IndentationError', 'Signature invalide', 'marche en local mais pas sur Render'];
+const STOP = new Set('le la les un une des de du d l et ou a au aux en dans pour par sur avec est sont je j me m mon ma mes tu te vous votre vos ce c cet cette ces que qu qui quoi comment pourquoi quand faire fait il elle on pas ne n plus ai as avez ca cela y se s si mais donc car comme tout tous tres bien peut peux dois faut quel quelle quels ma moi lui leur leurs the to of is in it and for on'.split(' '));
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_.\/@-]+/g, ' ').trim();
+const toks = t => norm(t).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+const BOT = { kb: null, cats: [], ctx: null, open: false, started: false };
+
+async function botLoad() {
+  if (BOT.kb) return;
+  let data = DEMO && DEMO.assistant;
+  if (!data) { try { const r = await fetch('/api/assistant'); data = r.ok ? await r.json() : null; } catch (e) { data = null; } }
+  data = data || { categories: [], entries: [] };
+  BOT.cats = data.categories;
+  BOT.kb = data.entries.map(e => ({ ...e, phrases: e.k.split(',').map(norm).filter(p => p.length > 2), set: new Set(toks(e.q + ' ' + e.k)), qset: new Set(toks(e.q)) }));
+}
+function botSearch(query) {
+  const qn = ' ' + norm(query) + ' ', qt = toks(query), ctxCats = LESSON_CATS[BOT.ctx] || [];
+  return BOT.kb.map(e => {
+    let sc = 0;
+    for (const p of e.phrases) if (qn.includes(p)) sc += 3 + Math.min(p.length, 40) / 8;
+    for (const w of qt) {
+      if (e.set.has(w)) sc += e.qset.has(w) ? 1.3 : 1;
+      else if (w.length >= 5 && [...e.set].some(x => x.length >= 5 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5))))) sc += 0.5;
+    }
+    if (sc > 0 && ctxCats.includes(e.cat)) sc += 0.4;
+    return { e, sc };
+  }).filter(r => r.sc > 0).sort((a, b) => b.sc - a.sc);
+}
+function rich(t) {
+  return String(t).split('```').map((part, i) => i % 2
+    ? `<pre><code>${esc(part.replace(/^[a-z]*\n/, '').replace(/^\n+|\n+$/g, ''))}</code></pre>`
+    : part.split('\n').map(l => l.trim()).filter(Boolean).map(l => `<p>${esc(l).replace(/`([^`]+)`/g, '<code>$1</code>')}</p>`).join('')
+  ).join('');
+}
+const catTitle = id => (BOT.cats.find(c => c.id === id) || {}).title || '';
+function botAdd(html, who) {
+  const box = $('#bot-msgs'), d = document.createElement('div');
+  d.className = who === 'me' ? 'bm me' : who === 'sugg' ? 'bot-sugg' : 'bm bot';
+  if (who === 'me') d.textContent = html; else d.innerHTML = html;
+  box.append(d); box.scrollTop = box.scrollHeight;
+  if (who === 'bot') box.scrollTop = d.offsetTop - 8;
+  return d;
+}
+function botSugg(entries, label) {
+  if (!entries.length) return;
+  botAdd((label ? `<div class="lbl">${esc(label)}</div>` : '') + entries.map(e => `<button data-kb="${esc(e.id)}">${esc(e.q)}</button>`).join(''), 'sugg');
+}
+function botAnswer(e, related) {
+  botAdd(`<span class="tag">${esc(catTitle(e.cat))}</span><div class="qt">${esc(e.q)}</div>${rich(e.a)}`, 'bot');
+  if (related && related.length) botSugg(related, 'Voir aussi');
+}
+function botAsk(text) {
+  text = text.trim(); if (!text) return;
+  botAdd(text, 'me');
+  const res = botSearch(text);
+  if (res.length && res[0].sc >= 2) {
+    botAnswer(res[0].e, res.slice(1, 4).filter(r => r.sc >= 1.5).map(r => r.e));
+  } else {
+    botAdd(`<p>Je n'ai pas trouvé de réponse précise à cette question.</p><p>Pour une erreur, collez la <b>dernière ligne</b> du message (par exemple <code>ModuleNotFoundError: No module named 'flask'</code>). Vous pouvez aussi parcourir les thèmes.</p>`, 'bot');
+    if (res.length) botSugg(res.slice(0, 4).map(r => r.e), 'Ces sujets s\'en approchent peut-être');
+    else botThemes();
+  }
+}
+function botThemes() {
+  botAdd(`<div class="lbl">Choisissez un thème</div>` + BOT.cats.map(c => `<button class="cat" data-cat="${esc(c.id)}">${esc(c.title)} · ${BOT.kb.filter(e => e.cat === c.id).length}</button>`).join(''), 'sugg');
+}
+function botLesson() {
+  const cats = LESSON_CATS[BOT.ctx];
+  if (!cats) { botAdd('<p>Ouvrez une leçon : je vous proposerai les erreurs et questions les plus fréquentes pour celle-ci.</p>', 'bot'); return; }
+  const l = S.lessons.find(x => x.id === BOT.ctx);
+  botAdd(`<p>Questions fréquentes pour la leçon <b>${esc(l ? l.title : '')}</b> :</p>`, 'bot');
+  botSugg(BOT.kb.filter(e => cats.includes(e.cat)).slice(0, 6));
+}
+function botWelcome() {
+  $('#bot-msgs').innerHTML = '';
+  botAdd(`<p>Bonjour ! Je suis l'assistant de l'Académie. Je connais <b>${BOT.kb.length} erreurs et questions fréquentes</b> : HTML, Python, Flask, Supabase, Stripe, Render…</p><p>Collez votre message d'erreur ou posez votre question.</p>`, 'bot');
+  if (LESSON_CATS[BOT.ctx]) botLesson();
+  else botSugg(POPULAR.map(p => (botSearch(p)[0] || {}).e).filter(Boolean), 'Questions fréquentes');
+  $('#bot-msgs').scrollTop = 0;
+}
+async function botOpen(show = true) {
+  BOT.open = show;
+  $('#bot').hidden = !show; $('#bot-fab').setAttribute('aria-expanded', show);
+  if (!show) { $('#bot-fab').focus(); return; }
+  await botLoad();
+  if (!BOT.started) { BOT.started = true; botWelcome(); }
+  if (matchMedia('(min-width:601px)').matches) $('#bot-in').focus();
+}
+$('#bot-fab').onclick = () => botOpen(!BOT.open);
+$('#bot-close').onclick = () => botOpen(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && BOT.open) botOpen(false); });
+$('#bot-form').onsubmit = e => { e.preventDefault(); const i = $('#bot-in'); botAsk(i.value); i.value = ''; };
+$('#bot').addEventListener('click', e => {
+  const k = e.target.closest('[data-kb]'), c = e.target.closest('[data-cat]'), t = e.target.closest('[data-bot]');
+  if (k) { const en = BOT.kb.find(x => x.id === k.dataset.kb); if (en) { botAdd(en.q, 'me'); botAnswer(en, botSearch(en.q).filter(r => r.e.id !== en.id && r.e.cat === en.cat).slice(0, 2).map(r => r.e)); } }
+  else if (c) { botAdd(catTitle(c.dataset.cat), 'me'); botSugg(BOT.kb.filter(x => x.cat === c.dataset.cat)); }
+  else if (t) { if (t.dataset.bot === 'themes') botThemes(); else if (t.dataset.bot === 'lesson') botLesson(); else botWelcome(); }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-open-bot]')) { e.preventDefault(); const fresh = !BOT.started; botOpen(true).then(() => { if (!fresh) botLesson(); }); } });
+
+/* ───────────── Routeur (#nom) ───────────── */
+const SECTIONS = ['parcours', 'tarifs', 'faq'];
+function route() {
+  stopPlayer(); updateNav();
+  const h = decodeURIComponent(location.hash.slice(1));
+  BOT.ctx = S.lessons.some(l => l.id === h) ? h : null;
+  if (h === 'compte') renderAccount();
+  else if (h === 'merci') renderMerci();
+  else if (S.lessons.some(l => l.id === h)) renderLesson(h);
+  else { renderHome(); if (SECTIONS.includes(h)) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } else window.scrollTo(0, 0); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (b) { e.preventDefault(); buy(b.dataset.buy); } });
+window.addEventListener('hashchange', route);
+
+document.title = SITE; $('#site-name').textContent = SITE; document.querySelector('.fname').textContent = SITE;
+$('#year').textContent = new Date().getFullYear();
+if (MODE === 'demo') $('#demo-banner').hidden = false;
+api.init().then(route).catch(err => {
+  app().innerHTML = `<div class="loading">Impossible de charger la plateforme (${esc(err.message)}). Vérifiez que le serveur tourne.</div>`;
+});
+}
+</script>
+</body>
+</html>
