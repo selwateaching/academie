@@ -469,8 +469,10 @@ function mountPlayer(el, L) {
     <div class="segs">${slides.map(() => '<span><i></i></span>').join('')}</div>
     <button class="voice" id="p-voice" aria-pressed="false" title="Narration vocale">🔊<span class="lbl"> Voix</span></button></div>
     <button class="overlay" id="p-start"><div><div class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#062033"/></svg></div>
-    <span>Lancer la vidéo-cours</span><small>${slides.length} scènes · ${L.minutes} min avec les exercices</small></div></button>`;
-  P = { el, slides, i: 0, t: 0, playing: false, voice: false, speaking: false, raf: 0, last: 0 };
+    <span>Lancer la vidéo-cours</span><small>Avec voix · ${slides.length} scènes · ${L.minutes} min avec les exercices</small></div></button>`;
+  const hasVoice = 'speechSynthesis' in window;
+  P = { el, slides, i: 0, t: 0, playing: false, voice: hasVoice, speaking: false, raf: 0, last: 0 };
+  el.querySelector('#p-voice').setAttribute('aria-pressed', hasVoice);
   const segs = [...el.querySelectorAll('.segs i')];
   const dur = i => Math.max(6, slides[i].s.split(/\s+/).length / 2.5);
   const draw = () => segs.forEach((s, k) => s.style.width = k < P.i ? '100%' : k > P.i ? '0' : Math.min(100, P.t / dur(P.i) * 100) + '%');
@@ -486,7 +488,8 @@ function mountPlayer(el, L) {
   };
   const speak = txt => {
     try {
-      speechSynthesis.cancel();
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = 1.02;
       const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('fr')); if (v) u.voice = v;
       P.speaking = true; u.onend = u.onerror = () => { if (P) P.speaking = false; };

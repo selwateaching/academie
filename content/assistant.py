@@ -74,7 +74,7 @@ E("cours", "Comment fonctionne le lecteur vidéo ?", "vidéo, lecteur, voix, son
 
 E("cours", "La voix de la vidéo ne fonctionne pas", "voix marche pas, pas de son, narration muette, son coupé, audio",
 '''1. Vérifiez le volume et, sur iPhone, le bouton silencieux sur le côté.
-2. Cliquez d'abord sur ▶, puis sur 🔊 : les navigateurs bloquent le son sans clic.
+2. Vérifiez que le bouton 🔊 Voix est turquoise (activé). S'il est gris, appuyez dessus.
 3. Essayez Chrome ou Safari à jour : certains navigateurs n'ont pas de voix française installée.
 La transcription sous la vidéo reprend mot pour mot la narration.''')
 
