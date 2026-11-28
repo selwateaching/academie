@@ -55,6 +55,8 @@ A.md = function (src) {
   const splitRow = r => r.replace(/^\s*\|/, "").replace(/\|\s*$/, "").replace(/\\\|/g, "\u0001").split("|").map(c => c.replace(/\u0001/g, "\\|").trim());
   while (i < lines.length) {
     const ln = lines[i];
+    const im = ln.match(/^!\[([^\]]*)\]\((\/img\/[^)\s]+)\)\s*$/);
+    if (im) { out.push(`<figure class="fig"><img src="${A.esc(im[2])}" alt="${A.esc(im[1])}" loading="lazy"><figcaption class="tiny">${A.esc(im[1])}</figcaption></figure>`); i++; continue; }
     if (/^```/.test(ln)) {
       const lang = ln.slice(3).trim(); const buf = []; i++;
       while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);

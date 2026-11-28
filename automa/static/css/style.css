@@ -198,3 +198,5 @@ pre.code { background: #11142b; color: #e7e9ff; padding: 14px 16px; border-radiu
 .bld, .bld-grid, .bld-main, .bld-grid > * { min-width: 0; } .bld { overflow: hidden; } .canvas { max-width: 100%; }
 
 .vid + .vid { margin-top: -.4em; }
+
+.fig { margin: 1em 0; } .fig img { max-width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; } .fig figcaption { margin-top: 6px; }

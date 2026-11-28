@@ -1,25 +1,127 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.704
+00:00:00.000 --> 00:00:04.467
 Dans cette leçon : Authentification : clés API, OAuth, credentials.
 
-00:00:07.204 --> 00:00:12.656
-Pour agir à votre place, une automatisation doit prouver qu'elle y est autorisée.
+00:00:04.967 --> 00:00:15.584
+Imaginez que votre automatisation soit un employé qui doit entrer dans l'immeuble d'un outil, par exemple Gmail ou un service d'intelligence artificielle.
 
-00:00:12.656 --> 00:00:17.772
-C'est le premier blocage des débutants, et il se résout avec trois méthodes.
+00:00:15.584 --> 00:00:18.135
+À l'entrée, il doit montrer un badge.
 
-00:00:18.272 --> 00:00:27.296
-Une clé secrète se range toujours dans un credential, jamais dans une adresse, jamais dans un message.
+00:00:18.135 --> 00:00:21.100
+Ce badge numérique s'appelle une clé A P I.
 
-00:00:27.296 --> 00:00:31.720
-Le credential est chiffré et se réutilise partout.
+00:00:21.600 --> 00:00:29.074
+Cette clé, vous ne l'inventez pas : c'est le service qui vous la remet, depuis votre compte.
 
-00:00:32.220 --> 00:00:40.854
-Créez un compte de service dédié, plutôt que d'utiliser le compte d'une personne : si elle part, rien ne casse.
+00:00:29.074 --> 00:00:31.755
+Vous vous connectez sur son site.
 
-00:00:40.854 --> 00:00:43.032
-Donnez le minimum de droits.
+00:00:31.755 --> 00:00:38.742
+Vous cherchez une page qui s'appelle A P I keys, ou clés A P I, ou parfois Developers.
 
-00:00:43.032 --> 00:00:48.788
-Et si une clé a fuité, révoquez-la et créez-en une nouvelle immédiatement.
+00:00:38.742 --> 00:00:42.317
+Et un bouton vous fabrique une nouvelle clé.
+
+00:00:42.817 --> 00:00:53.540
+Voici à quoi cela ressemble, en version simplifiée : chaque service a sa propre présentation, mais on retrouve toujours les mêmes éléments.
+
+00:00:53.540 --> 00:00:58.014
+Un : vous cliquez sur le bouton qui crée une nouvelle clé.
+
+00:00:58.014 --> 00:01:04.803
+Deux : vous lui donnez un nom que vous reconnaîtrez, par exemple le nom de votre projet.
+
+00:01:04.803 --> 00:01:12.980
+Trois : le service affiche la clé, une longue suite de lettres et de chiffres, et vous cliquez sur Copier.
+
+00:01:12.980 --> 00:01:17.454
+Quatre : attention, la clé ne s'affiche qu'une seule fois.
+
+00:01:17.454 --> 00:01:22.700
+Si vous fermez la page sans la copier, il faudra en créer une autre.
+
+00:01:23.200 --> 00:01:24.906
+Où coller cette clé ?
+
+00:01:24.906 --> 00:01:28.641
+Surtout pas dans un e-mail ni dans un message.
+
+00:01:28.641 --> 00:01:32.134
+On la colle dans un coffre prévu pour cela.
+
+00:01:32.134 --> 00:01:38.225
+Dans Make et dans n8n, ce coffre s'appelle une connexion, ou un credential.
+
+00:01:38.225 --> 00:01:42.610
+Un : vous créez un nouveau credential pour le service.
+
+00:01:42.610 --> 00:01:48.052
+Deux : dans le champ A P I key, vous collez la clé avec Contrôle V.
+
+00:01:48.052 --> 00:01:50.082
+Trois : vous enregistrez.
+
+00:01:50.082 --> 00:01:56.417
+À partir de là, tous vos scénarios peuvent l'utiliser, sans jamais la montrer.
+
+00:01:56.917 --> 00:02:05.445
+Si vous publiez vous-même un site, par exemple chez Render, on range la clé dans les variables d'environnement.
+
+00:02:05.445 --> 00:02:06.904
+Voici l'écran réel.
+
+00:02:06.904 --> 00:02:08.979
+Un : le nom de la variable.
+
+00:02:08.979 --> 00:02:12.590
+Deux : la valeur, c'est ici qu'on colle la clé.
+
+00:02:12.590 --> 00:02:20.196
+Trois : l'icône en forme d'œil masque la valeur, pour qu'on ne la lise pas par-dessus votre épaule.
+
+00:02:20.196 --> 00:02:23.883
+Quatre : ce bouton ajoute une nouvelle variable.
+
+00:02:24.383 --> 00:02:25.952
+Retenez ces réflexes.
+
+00:02:25.952 --> 00:02:33.423
+À faire : coller la clé dans un credential ou une variable, la masquer, et créer une clé par projet.
+
+00:02:33.423 --> 00:02:43.433
+Jamais : l'envoyer dans un e-mail ou un message, l'écrire dans l'adresse d'une requête, ou la laisser visible sur une capture d'écran.
+
+00:02:43.933 --> 00:02:46.015
+Et si la clé est exposée ?
+
+00:02:46.015 --> 00:02:48.417
+Pas de panique, on la révoque.
+
+00:02:48.417 --> 00:02:54.422
+Un : sur la page des clés du service, vous cliquez sur Révoquer, ou Revoke.
+
+00:02:54.422 --> 00:02:59.626
+L'ancienne clé ne marche plus, même pour la personne qui l'a vue.
+
+00:02:59.626 --> 00:03:02.428
+Deux : vous créez une nouvelle clé.
+
+00:03:02.428 --> 00:03:08.353
+Trois : vous remplacez l'ancienne dans votre credential ou votre variable.
+
+00:03:08.353 --> 00:03:09.233
+C'est tout.
+
+00:03:09.733 --> 00:03:14.135
+Dernier réflexe : donnez à la clé le minimum de droits.
+
+00:03:14.135 --> 00:03:18.697
+Si elle sert seulement à lire, créez-la en lecture seule.
+
+00:03:18.697 --> 00:03:26.700
+Et utilisez un compte de service, plutôt que le compte d'une personne : si elle part, rien ne casse.
+
+00:03:27.200 --> 00:03:38.750
+Une clé A P I, c'est un badge : on le range dans un coffre, on ne le montre à personne, et s'il fuit, on le change.

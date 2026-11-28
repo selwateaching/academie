@@ -2,8 +2,20 @@ Authentification : clés API, OAuth, credentials
 
 Dans cette leçon : Authentification : clés API, OAuth, credentials.
 
-Pour agir à votre place, une automatisation doit prouver qu'elle y est autorisée. C'est le premier blocage des débutants, et il se résout avec trois méthodes.
+Imaginez que votre automatisation soit un employé qui doit entrer dans l'immeuble d'un outil, par exemple Gmail ou un service d'intelligence artificielle. À l'entrée, il doit montrer un badge. Ce badge numérique s'appelle une clé A P I.
 
-Une clé secrète se range toujours dans un credential, jamais dans une adresse, jamais dans un message. Le credential est chiffré et se réutilise partout.
+Cette clé, vous ne l'inventez pas : c'est le service qui vous la remet, depuis votre compte. Vous vous connectez sur son site. Vous cherchez une page qui s'appelle A P I keys, ou clés A P I, ou parfois Developers. Et un bouton vous fabrique une nouvelle clé.
 
-Créez un compte de service dédié, plutôt que d'utiliser le compte d'une personne : si elle part, rien ne casse. Donnez le minimum de droits. Et si une clé a fuité, révoquez-la et créez-en une nouvelle immédiatement.
+Voici à quoi cela ressemble, en version simplifiée : chaque service a sa propre présentation, mais on retrouve toujours les mêmes éléments. Un : vous cliquez sur le bouton qui crée une nouvelle clé. Deux : vous lui donnez un nom que vous reconnaîtrez, par exemple le nom de votre projet. Trois : le service affiche la clé, une longue suite de lettres et de chiffres, et vous cliquez sur Copier. Quatre : attention, la clé ne s'affiche qu'une seule fois. Si vous fermez la page sans la copier, il faudra en créer une autre.
+
+Où coller cette clé ? Surtout pas dans un e-mail ni dans un message. On la colle dans un coffre prévu pour cela. Dans Make et dans n8n, ce coffre s'appelle une connexion, ou un credential. Un : vous créez un nouveau credential pour le service. Deux : dans le champ A P I key, vous collez la clé avec Contrôle V. Trois : vous enregistrez. À partir de là, tous vos scénarios peuvent l'utiliser, sans jamais la montrer.
+
+Si vous publiez vous-même un site, par exemple chez Render, on range la clé dans les variables d'environnement. Voici l'écran réel. Un : le nom de la variable. Deux : la valeur, c'est ici qu'on colle la clé. Trois : l'icône en forme d'œil masque la valeur, pour qu'on ne la lise pas par-dessus votre épaule. Quatre : ce bouton ajoute une nouvelle variable.
+
+Retenez ces réflexes. À faire : coller la clé dans un credential ou une variable, la masquer, et créer une clé par projet. Jamais : l'envoyer dans un e-mail ou un message, l'écrire dans l'adresse d'une requête, ou la laisser visible sur une capture d'écran.
+
+Et si la clé est exposée ? Pas de panique, on la révoque. Un : sur la page des clés du service, vous cliquez sur Révoquer, ou Revoke. L'ancienne clé ne marche plus, même pour la personne qui l'a vue. Deux : vous créez une nouvelle clé. Trois : vous remplacez l'ancienne dans votre credential ou votre variable. C'est tout.
+
+Dernier réflexe : donnez à la clé le minimum de droits. Si elle sert seulement à lire, créez-la en lecture seule. Et utilisez un compte de service, plutôt que le compte d'une personne : si elle part, rien ne casse.
+
+Une clé A P I, c'est un badge : on le range dans un coffre, on ne le montre à personne, et s'il fuit, on le change.

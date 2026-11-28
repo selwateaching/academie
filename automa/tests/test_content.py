@@ -165,3 +165,16 @@ def test_palettes_have_no_duplicate_bricks():
     for ex in content.EXERCISE_BY_ID.values():
         if ex["type"] == "build":
             assert len(ex["palette"]) == len(set(ex["palette"])), ex["id"]
+
+
+def test_images_referenced_in_lessons_exist():
+    import os
+    import re
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
+    found = 0
+    for m in content.MODULES:
+        for l in m["lessons"]:
+            for src in re.findall(r"!\[[^\]]*\]\((/img/[^)\s]+)\)", l["body"]):
+                assert os.path.getsize(root + src) > 1000, src
+                found += 1
+    assert found >= 1

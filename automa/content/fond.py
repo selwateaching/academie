@@ -83,6 +83,18 @@ Pour agir **à votre place**, l'automatisation doit prouver qu'elle y est autori
 - Les credentials se créent **une fois** dans le gestionnaire de l'outil et se réutilisent partout.
 
 > ⚠️ Dans Google, une application OAuth en mode « test » voit ses jetons expirer au bout de 7 jours : c'est une cause fréquente de « ça marchait la semaine dernière ».
+
+## Pas à pas : obtenir une clé et la ranger en sécurité
+1. **Sur le site du service** (OpenAI, Airtable, Google…) : connectez-vous à votre compte et ouvrez la page **API keys** (ou « Clés API », « Developers », « Tokens »).
+2. Cliquez sur **Create new secret key** (ou « Créer une clé »), donnez-lui un **nom** reconnaissable (le nom du projet) et, si on vous le propose, limitez ses **droits**.
+3. **Copiez la clé tout de suite** : la plupart des services ne l'affichent qu'une seule fois.
+4. **Dans votre outil**, collez-la dans un **credential** (n8n), une **connexion** (Make) ou une **variable d'environnement** (hébergeur comme Render). Jamais dans un e-mail, un message, une adresse web ou une capture d'écran.
+5. **Masquez la valeur** (icône en forme d'œil) et vérifiez que personne d'autre n'a accès à cet écran.
+6. **Si elle fuit** : sur la page du service, **révoquez** l'ancienne clé, créez-en une nouvelle et remplacez-la partout.
+
+![Exemple réel : les variables d'environnement de Render, repères 1 à 4](/img/guides/render-variables-annotee.png)
+
+> 💡 Sur cette capture réelle de Render : ① le nom de la variable ; ② la valeur, c'est ici qu'on colle la clé ; ③ l'œil qui masque la valeur ; ④ le bouton qui ajoute une variable. Make et n8n présentent leurs « credentials » un peu différemment, mais le principe est le même : un nom, une valeur secrète, un bouton Enregistrer.
 """, [
  qcm("q-f1-12", "Où doit-on stocker une clé API dans n8n ou Make ?", ["En dur dans l'URL du module HTTP", "Dans un credential / une connexion enregistrée", "Dans le nom du scénario", "Dans un e-mail envoyé à l'équipe"], 1, "Les credentials sont chiffrés et réutilisables ; une clé dans une URL finit dans les logs.", "Pensez « coffre-fort »."),
  qcm("q-f1-13", "Pourquoi créer un compte de service dédié plutôt que d'utiliser le compte d'une personne ?", ["C'est plus joli", "Les automatisations survivent au départ ou au changement de mot de passe de la personne", "Ça double la vitesse", "C'est obligatoire légalement"], 1, "Un scénario branché sur le compte d'un employé casse le jour où il quitte l'entreprise."),
