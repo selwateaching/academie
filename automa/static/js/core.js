@@ -106,8 +106,10 @@ A.render = async () => {
     if (r.opts.staff && !(A.S.user && ["admin", "manager"].includes(A.S.user.role))) return A.go("/");
     app.innerHTML = `<div class="wrap"><div class="skeleton"></div></div>`;
     window.scrollTo(0, 0);
+    const token = A._r = (A._r || 0) + 1;   // une réponse tardive d'une page quittée ne doit pas rediriger ni écraser la page courante
     try { await r.handler(app, ...m.slice(1).map(decodeURIComponent)); }
     catch (e) {
+      if (token !== A._r) return;
       if (e.status === 401) { A.S.user = null; A.chrome(); sessionStorage.setItem("after", path); return A.go("/connexion"); }
       if (e.status === 402) { app.innerHTML = `<div class="wrap narrow"><div class="card center"><h1>🔒 Offre complète</h1><p>${A.esc(e.message)}</p><p><a class="btn" href="#/tarifs">Voir les offres</a></p></div></div>`; return; }
       app.innerHTML = `<div class="wrap narrow"><div class="card center"><h1>Oups</h1><p>${A.esc(e.message)}</p><p><a class="btn" href="#/">Retour à l'accueil</a></p></div></div>`;
@@ -131,3 +133,5 @@ A.celebrate = res => {
   if (res.certificate && res.certificate.code) A.toast(`🎓 Attestation obtenue ! <a href="#/certificat/${res.certificate.code}">Voir</a>`, "badge", 9000);
 };
 A.trackTitle = id => id === "all" ? "Expert·e en automatisation administrative" : (A.S.catalog.tracks.find(t => t.id === id) || {}).title || id;
+
+A.planLabel = plan => { const L = { free: "Découverte", make: "Make", n8n: "n8n avancé", expert: "Expert", pro: "Expert" }; return (plan || "free").split(",").map(p => L[p] || p).join(" + "); };

@@ -6,12 +6,12 @@
   A.views.admin = async function (app) {
     const role = A.S.user.role;
     const tabs = [["overview", "Vue d'ensemble"], ["users", "Apprenants"], ["projects", "Projets à corriger"], ["orgs", role === "admin" ? "Organisations" : "Mon organisation"]];
-    if (role === "admin") tabs.push(["inbox", "Messages"]);
+    if (role === "admin") tabs.push(["payments", "Paiements"], ["inbox", "Messages"]);
     app.innerHTML = `<div class="wrap"><h1>${role === "admin" ? "Administration" : "Mon équipe"}</h1><div class="tabs adm" role="tablist">${tabs.map(t => `<button class="btn small ghost" data-t="${t[0]}" role="tab">${t[1]}</button>`).join("")}</div><div id="adm"></div></div>`;
     const show = async t => {
       $$(".adm button").forEach(b => b.classList.toggle("ghost", b.dataset.t !== t));
       const box = $("#adm"); box.innerHTML = `<div class="skeleton"></div>`;
-      try { await ({ overview, users, projects, orgs, inbox })[t](box); } catch (e) { box.innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; }
+      try { await ({ overview, users, projects, orgs, payments, inbox })[t](box); } catch (e) { box.innerHTML = `<div class="fb bad">${esc(e.message)}</div>`; }
     };
     $$(".adm button").forEach(b => b.onclick = () => show(b.dataset.t));
     show("overview");
@@ -78,6 +78,12 @@
       $("#rv", m.el).onclick = () => send("validated"); $("#rr", m.el).onclick = () => send("revision");
     };
     $("#ps").onchange = load; await load();
+  }
+
+  async function payments(box) {
+    const rows = await A.get("/api/admin/payments");
+    box.innerHTML = `<div class="card tbl"><table><thead><tr><th>Date</th><th>Apprenant</th><th>Offre</th><th>Moyen</th><th>Montant</th><th>Statut</th></tr></thead><tbody>${rows.map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.user)}<br><span class="tiny">${esc(p.email)}</span></td><td>${esc(A.planLabel(p.plan))}</td><td>${esc(p.provider)}</td><td>${p.amount} ${esc(p.currency)}</td><td><span class="chip ${p.status === "paid" ? "ok" : p.status === "failed" ? "warn" : ""}">${p.status === "paid" ? "payé" : p.status === "failed" ? "échoué" : "en attente"}</span></td></tr>`).join("") || `<tr><td colspan="6" class="muted">Aucun paiement.</td></tr>`}</tbody></table></div>
+      <p class="tiny">Les paiements « en attente » sont des paiements commencés mais non confirmés par le prestataire : aucun accès n'est ouvert tant que Stripe ou Chargily ne confirme pas.</p>`;
   }
 
   async function orgs(box) {

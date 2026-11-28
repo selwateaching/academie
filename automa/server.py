@@ -41,6 +41,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 import content
 import grading
 import n8n_export
+import payments
 import store as db
 from content import catalog
 from content.skills import RUBRIC as SKILLS_RUBRIC, SKILLS
@@ -125,6 +126,24 @@ def create_app(db_url=None):
     for _k, _o in OFFERS.items():
         _o["hours"] = round(sum(l["minutes"] for t in _o["tracks"] for m in content.track_modules(t) for l in m["lessons"]) / 60, 1)
         _o["price"] = env("PRICE_" + _k.upper(), "")
+        for _cur in ("EUR", "DZD"):
+            _v = env(f"PRICE_{_k.upper()}_{_cur}", "")
+            _o[_cur.lower()] = int(_v) if _v.isdigit() else None
+        if not _o["price"]:
+            _o["price"] = " · ".join(x for x in (f"{_o['eur']} €" if _o["eur"] else "", f"{_o['dzd']:,} DA".replace(",", " ") if _o["dzd"] else "") if x)
+
+    def providers_for(o):
+        en = payments.enabled()
+        return [p for p, ok in (("stripe", en["stripe"] and o["eur"]), ("chargily", en["chargily"] and o["dzd"])) if ok]
+
+    def demo_ok():
+        return env("DEMO_PAYMENTS", "1") != "0" and not any(payments.enabled().values())
+
+    def plan_set(u):
+        return {p for p in (u["plan"] or "").split(",") if p}
+
+    def base_url():
+        return (env("BASE_URL") or request.url_root).rstrip("/")
 
     # ------------------------------------------------------------ outils
     def err(msg, code=400, **extra):
@@ -162,7 +181,7 @@ def create_app(db_url=None):
 
     @app.before_request
     def csrf_guard():
-        if request.method in ("POST", "PUT", "PATCH", "DELETE") and request.path.startswith("/api/"):
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and request.path.startswith("/api/") and not request.path.startswith("/api/webhook/"):
             if request.headers.get("X-Requested-With") != "automa" or not (request.is_json or request.content_length in (None, 0)):
                 return err("Requête refusée.", 403)
 
@@ -210,9 +229,11 @@ def create_app(db_url=None):
 
     # ------------------------------------------------------------ accès aux contenus
     def has_access(u, module_id):
-        if not paid or u["role"] in ("admin", "manager") or u["plan"] in ("pro", "expert") or u["org_id"]:
+        owned = plan_set(u)
+        if not paid or u["role"] in ("admin", "manager") or owned & {"pro", "expert"} or u["org_id"]:
             return True
-        if u["plan"] in OFFERS and content.MODULE_BY_ID[module_id]["track"] in OFFERS[u["plan"]]["tracks"]:
+        track = content.MODULE_BY_ID[module_id]["track"]
+        if any(track in OFFERS[p]["tracks"] for p in owned if p in OFFERS):
             return True
         return module_id in FREE_MODULES
 
@@ -343,7 +364,8 @@ def create_app(db_url=None):
     @app.get("/api/config")
     def config():
         return jsonify({"brand": brand, "coach": coach_on, "paid": paid,
-                        "offers": [{"id": k, **v} for k, v in OFFERS.items()], "rubric": SKILLS_RUBRIC,
+                        "offers": [{"id": k, **v, "providers": providers_for(v)} for k, v in OFFERS.items()], "demo_upgrade": demo_ok(),
+                        "payment_test": (env("STRIPE_SECRET_KEY", "").startswith("sk_test") or env("CHARGILY_MODE", "test") != "live"), "rubric": SKILLS_RUBRIC,
                         "missions": {"total": len(content.RECIPES), "required": content.TRACK_BY_ID["miss"]["missions_required"]}, "open_registration": open_reg,
                         "exam": {"pass": content.EXAM_PASS, "minutes": content.EXAM_MINUTES},
                         "levels": [{"from": t, "title": n} for t, n in LEVELS],
@@ -505,6 +527,8 @@ def create_app(db_url=None):
     def upgrade():
         """Mode démonstration : passe le compte en « pro ». Remplacer par un vrai paiement (Stripe, Chargily…) avant la vente."""
         u = auth()
+        if not demo_ok():
+            return err("Le paiement en ligne est requis pour activer une offre.", 403)
         plan = str(body().get("plan") or "expert")
         if plan not in OFFERS:
             return err("Offre inconnue.")
@@ -932,7 +956,7 @@ def create_app(db_url=None):
             if uid == u["id"] and d["role"] != "admin":
                 return err("Vous ne pouvez pas retirer vos propres droits d'administrateur.")
             vals["role"] = d["role"]
-        if d.get("plan") in ("free", "pro", "make", "n8n", "expert"):
+        if d.get("plan") in ("free", "pro", "make", "n8n", "expert", "make,n8n"):
             vals["plan"] = d["plan"]
         if "org_id" in d:
             vals["org_id"] = d["org_id"] or None
@@ -1158,6 +1182,115 @@ def create_app(db_url=None):
                 maybe_master_certificate(c, dict(owner))
                 award_badges(c, dict(owner))
         return jsonify({"ok": True})
+
+    # ============================================================ paiement des offres
+    def activate_payment(c, p):
+        """Passe le paiement à « payé » et ajoute l'offre au compte (idempotent : sans effet si déjà payé)."""
+        if p["status"] == "paid":
+            return
+        c.execute(update(db.payments).where(db.payments.c.id == p["id"]).values(status="paid", paid_at=now()))
+        owner = c.execute(select(db.users).where(db.users.c.id == p["user_id"])).mappings().first()
+        owned = plan_set(owner) - {"free"} | {p["plan"]}
+        new = "expert" if owned & {"expert", "pro"} else ",".join(sorted(owned))
+        c.execute(update(db.users).where(db.users.c.id == p["user_id"]).values(plan=new))
+
+    def verify_and_activate(p):
+        """Relit l'état du paiement chez le prestataire ; active l'offre seulement s'il est payé."""
+        with engine.begin() as c:
+            row = c.execute(select(db.payments).where(db.payments.c.id == p["id"])).mappings().first()
+            if row["status"] == "paid" or not row["ext_id"]:
+                return row["status"]
+            try:
+                st = payments.stripe_status(row["ext_id"]) if row["provider"] == "stripe" else payments.chargily_status(row["ext_id"])
+            except payments.PaymentError as e:
+                print("[automa] paiement:", e)
+                return "pending"
+            if st == "paid":
+                activate_payment(c, row)
+                return "paid"
+            if st in ("failed", "expired"):
+                c.execute(update(db.payments).where(db.payments.c.id == row["id"]).values(status="failed"))
+                return "failed"
+            return "pending"
+
+    @app.post("/api/checkout")
+    def checkout():
+        u = auth()
+        d = body()
+        plan, provider, method = str(d.get("plan", "")), str(d.get("provider", "")), d.get("method")
+        if plan not in OFFERS:
+            return err("Offre inconnue.")
+        offer = OFFERS[plan]
+        if provider not in providers_for(offer):
+            return err("Ce moyen de paiement n'est pas disponible pour cette offre.")
+        if plan in plan_set(u) or "expert" in plan_set(u) or "pro" in plan_set(u):
+            return err("Vous avez déjà accès à cette offre.")
+        currency, amount = ("eur", offer["eur"]) if provider == "stripe" else ("dzd", offer["dzd"])
+        with engine.begin() as c:
+            pid = c.execute(insert(db.payments).values(user_id=u["id"], provider=provider, plan=plan, amount=amount, currency=currency, status="pending", created_at=now())).inserted_primary_key[0]
+        base = base_url()
+        try:
+            if provider == "stripe":
+                chk = payments.stripe_create(amount * 100, currency, f"{brand['name']} — {offer['title']}", f"{base}/#/paiement/{pid}", f"{base}/#/tarifs", pid, u["email"])
+            else:
+                chk = payments.chargily_create(amount, f"{base}/#/paiement/{pid}", f"{base}/#/tarifs", f"{base}/api/webhook/chargily", f"{brand['name']} — {offer['title']}", pid, method)
+        except (payments.PaymentError, Exception) as e:  # réseau, clé invalide…
+            print("[automa] checkout:", repr(e)[:200])
+            with engine.begin() as c:
+                c.execute(update(db.payments).where(db.payments.c.id == pid).values(status="failed"))
+            return err("Le service de paiement est momentanément indisponible. Réessayez dans un instant.", 502)
+        with engine.begin() as c:
+            c.execute(update(db.payments).where(db.payments.c.id == pid).values(ext_id=chk["id"]))
+        return jsonify({"url": chk["url"], "payment": pid})
+
+    @app.get("/api/payments/<int:pid>/confirm")
+    def payment_confirm(pid):
+        u = auth()
+        with engine.begin() as c:
+            p = c.execute(select(db.payments).where(db.payments.c.id == pid, db.payments.c.user_id == u["id"])).mappings().first()
+        if not p:
+            abort(404)
+        status = verify_and_activate(p)
+        with engine.begin() as c:
+            plan = c.execute(select(db.users.c.plan).where(db.users.c.id == u["id"])).scalar()
+        return jsonify({"status": status, "offer": p["plan"], "plan": plan})
+
+    def find_payment(provider, ext_id):
+        with engine.begin() as c:
+            return c.execute(select(db.payments).where(db.payments.c.provider == provider, db.payments.c.ext_id == ext_id)).mappings().first()
+
+    @app.post("/api/webhook/stripe")
+    def webhook_stripe():
+        raw = request.get_data()
+        if env("STRIPE_WEBHOOK_SECRET") and not payments.stripe_valid_signature(raw, request.headers.get("Stripe-Signature", "")):
+            return err("signature invalide", 403)
+        ev = request.get_json(silent=True) or {}
+        if ev.get("type") in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+            p = find_payment("stripe", str(((ev.get("data") or {}).get("object") or {}).get("id", "")))
+            if p:
+                verify_and_activate(p)
+        return jsonify({"ok": True})
+
+    @app.post("/api/webhook/chargily")
+    def webhook_chargily():
+        raw = request.get_data()
+        if not payments.chargily_valid_signature(raw, request.headers.get("signature", "")):
+            return err("signature invalide", 403)
+        ev = request.get_json(silent=True) or {}
+        p = find_payment("chargily", str(((ev.get("data") or {}).get("id")) or ev.get("id") or ""))
+        if p:
+            verify_and_activate(p)
+        return jsonify({"ok": True})
+
+    @app.get("/api/admin/payments")
+    def admin_payments():
+        auth("admin")
+        with engine.begin() as c:
+            rows = c.execute(select(db.payments, db.users.c.name.label("uname"), db.users.c.email.label("uemail"))
+                             .select_from(db.payments.join(db.users, db.users.c.id == db.payments.c.user_id))
+                             .order_by(db.payments.c.created_at.desc()).limit(100)).mappings().all()
+        return jsonify([{"id": r["id"], "user": r["uname"], "email": r["uemail"], "provider": r["provider"], "plan": r["plan"], "amount": r["amount"],
+                         "currency": r["currency"].upper(), "status": r["status"], "date": r["created_at"].strftime("%d/%m/%Y %H:%M")} for r in rows])
 
     # mot de passe de secours de l'administrateur
     new_pw = env("ADMIN_RESET_PASSWORD", "")

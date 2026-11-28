@@ -25,7 +25,7 @@ users = Table(
     Column("pw_hash", String(300), nullable=False),
     Column("role", String(12), nullable=False, default="learner"),   # learner | admin
     Column("org_id", Integer, ForeignKey("orgs.id", ondelete="SET NULL"), nullable=True, index=True),
-    Column("plan", String(8), nullable=False, default="free"),       # free | pro
+    Column("plan", String(40), nullable=False, default="free"),      # free | make | n8n | expert (liste séparée par des virgules)
     Column("created_at", DateTime, nullable=False),
     Column("last_seen", DateTime, nullable=True),
 )
@@ -108,6 +108,19 @@ projects = Table(  # projets remis par les apprenants (espace projets / portfoli
     Column("feedback", Text, nullable=True),
     Column("created_at", DateTime, nullable=False),
     Column("reviewed_at", DateTime, nullable=True),
+)
+payments = Table(
+    "payments", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+    Column("provider", String(10), nullable=False),            # stripe | chargily
+    Column("plan", String(10), nullable=False),
+    Column("amount", Integer, nullable=False),                 # euros (stripe) ou dinars (chargily)
+    Column("currency", String(3), nullable=False),
+    Column("ext_id", String(120), nullable=True),              # identifiant de session / checkout chez le prestataire
+    Column("status", String(10), nullable=False, default="pending"),   # pending | paid | failed
+    Column("created_at", DateTime, nullable=False),
+    Column("paid_at", DateTime, nullable=True),
 )
 pw_requests = Table(
     "pw_requests", metadata,

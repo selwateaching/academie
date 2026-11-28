@@ -57,18 +57,49 @@
     const pp = $("#pp"); if (pp) pp.onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
   };
 
-  /* ---------- offres ---------- */
+  /* ---------- offres et paiement ---------- */
   V.pricing = async function (app) {
-    const cfg = A.S.config, u = A.S.user, planLabel = { free: "Découverte", make: "Make", n8n: "n8n avancé", expert: "Expert", pro: "Expert" };
+    await A.refreshMe();
+    const cfg = A.S.config, u = A.S.user, owned = new Set((u ? u.plan : "").split(",").filter(Boolean));
+    const hasAll = owned.has("expert") || owned.has("pro");
+    const anyProvider = cfg.offers.some(o => o.providers.length);
     app.innerHTML = `<div class="wrap"><h1>Trois offres, un seul objectif : savoir construire des automatisations professionnelles</h1>
-      <p class="lead muted">${cfg.paid ? "Le premier module de chaque parcours est gratuit." : "Sur cette plateforme, l'ensemble des contenus est actuellement ouvert."}</p>
-      <div class="grid3">${cfg.offers.map((o, i) => `<div class="card plan ${o.id === "expert" ? "hl" : ""}"><span class="chip ${o.id === "expert" ? "alt" : ""}">Offre ${i + 1}</span><h3>${esc(o.title)}</h3><p class="muted">${esc(o.audience)}</p>
+      <p class="lead muted">${cfg.paid ? "Le premier module de chaque parcours est gratuit. Paiement unique, accès sans limite de durée." : "Sur cette plateforme, l'ensemble des contenus est actuellement ouvert."}</p>
+      ${cfg.paid && anyProvider && cfg.payment_test ? `<div class="fb note"><strong>Mode test :</strong> aucun vrai paiement n'est débité. Carte de test Stripe : <code>4242 4242 4242 4242</code>, date de fin dans le futur, code de sécurité au choix. Pour Chargily, utilisez les moyens de paiement de test fournis par Chargily.</div>` : ""}
+      <div class="grid3">${cfg.offers.map((o, i) => { const mine = hasAll || owned.has(o.id); return `<div class="card plan ${o.id === "expert" ? "hl" : ""}"><span class="chip ${o.id === "expert" ? "alt" : ""}">Offre ${i + 1}</span><h3>${esc(o.title)}</h3><p class="muted">${esc(o.audience)}</p>
         <ul>${o.tracks.map(t => `<li>${esc(A.trackTitle(t))}</li>`).join("")}</ul><p class="tiny">≈ ${o.hours} h de cours (hors exercices, projets et travail personnel)</p>
         <p class="price">${o.price ? esc(o.price) : "Tarif sur demande"}</p>
-        ${u && cfg.paid ? (u.plan === o.id || (o.id === "expert" && u.plan === "pro") ? `<p class="chip ok">✓ Votre offre</p>` : `<p><button class="btn ${o.id === "expert" ? "accent" : ""}" data-plan="${o.id}">Activer (démo)</button></p>`) : `<p><a class="btn ghost" href="#/contact">Nous contacter</a></p>`}</div>`).join("")}</div>
-      ${u ? `<p class="tiny">Votre offre actuelle : ${esc(planLabel[u.plan] || u.plan)}.</p>` : ""}
+        ${!cfg.paid ? "" : !u ? `<p><a class="btn" href="#/inscription">Créer un compte pour acheter</a></p>` : mine ? `<p class="chip ok">✓ Vous y avez accès</p>` : `<div class="buy">
+          ${o.providers.includes("stripe") ? `<button class="btn ${o.id === "expert" ? "accent" : ""}" data-plan="${o.id}" data-prov="stripe">💳 Payer par carte</button>` : ""}
+          ${o.providers.includes("chargily") ? `<button class="btn ghost" data-plan="${o.id}" data-prov="chargily" data-method="edahabia">Edahabia</button><button class="btn ghost" data-plan="${o.id}" data-prov="chargily" data-method="cib">CIB</button>` : ""}
+          ${!o.providers.length && cfg.demo_upgrade ? `<button class="btn" data-plan="${o.id}" data-prov="demo">Activer (démo)</button>` : ""}
+          ${!o.providers.length && !cfg.demo_upgrade ? `<a class="btn ghost" href="#/contact">Nous contacter</a>` : ""}</div>`}</div>`; }).join("")}</div>
+      ${u ? `<p class="tiny">Votre offre actuelle : ${esc(A.planLabel(u.plan))}.</p>` : ""}
       <div class="card"><h3>Équipe / entreprise</h3><p>Code d'organisation et places, tableau de bord du responsable, correction des projets, export CSV de la progression, marque blanche (nom, couleur, émetteur des attestations).</p><p><a class="btn ghost" href="#/contact">Parler de votre projet de formation</a></p></div>
-      ${cfg.paid ? `<p class="tiny">Mode démonstration : « Activer » change l'offre sans paiement. Branchez un prestataire de paiement avant la mise en vente.</p>` : ""}</div>`;
-    $$("[data-plan]").forEach(b => b.onclick = async () => { await A.post("/api/upgrade", { plan: b.dataset.plan }); await A.refreshMe(); A.S.user.plan = b.dataset.plan; A.toast("Offre activée ✔"); A.go("/parcours"); });
+      ${cfg.paid && cfg.demo_upgrade ? `<p class="tiny">Mode démonstration : « Activer » change l'offre sans paiement. Configurez Stripe ou Chargily pour vendre.</p>` : ""}</div>`;
+    $$("[data-prov]").forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        if (b.dataset.prov === "demo") { await A.post("/api/upgrade", { plan: b.dataset.plan }); await A.refreshMe(); A.toast("Offre activée ✔"); return A.go("/parcours"); }
+        const r = await A.post("/api/checkout", { plan: b.dataset.plan, provider: b.dataset.prov, method: b.dataset.method });
+        window.location.href = r.url;
+      } catch (e) { A.toast(esc(e.message), "warn"); b.disabled = false; }
+    });
+  };
+
+  V.payResult = async function (app, id) {
+    app.innerHTML = `<div class="wrap narrow"><div class="card center"><h1>⏳ Vérification de votre paiement…</h1><p class="muted">Nous interrogeons le service de paiement. Ne fermez pas cette page.</p></div></div>`;
+    let r = { status: "pending" };
+    for (let k = 0; k < 10; k++) {
+      r = await A.get(`/api/payments/${id}/confirm`);
+      if (r.status !== "pending") break;
+      await new Promise(res => setTimeout(res, 2000));
+    }
+    await A.refreshMe(); A.chrome("/tarifs");
+    app.innerHTML = r.status === "paid"
+      ? `<div class="wrap narrow"><div class="card center result pass"><h1>🎉 Paiement confirmé</h1><p>Votre offre est activée : <strong>${esc(A.planLabel(r.plan))}</strong>.</p><p><a class="btn big" href="#/parcours">Commencer la formation</a></p></div></div>`
+      : r.status === "failed"
+        ? `<div class="wrap narrow"><div class="card center"><h1>Paiement non abouti</h1><p>Aucun montant n'a été validé. Vous pouvez réessayer.</p><p><a class="btn" href="#/tarifs">Retour aux offres</a></p></div></div>`
+        : `<div class="wrap narrow"><div class="card center"><h1>Paiement en cours de confirmation</h1><p>Le service de paiement n'a pas encore confirmé. Votre accès s'ouvrira automatiquement dès que ce sera fait ; rechargez cette page dans quelques minutes. En cas de doute, <a href="#/contact">contactez-nous</a> en indiquant le numéro ${esc(id)}.</p></div></div>`;
   };
 })();

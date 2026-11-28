@@ -122,7 +122,7 @@
     await A.refreshMe(); const me = A.S.me; const u = A.S.user;
     const certs = await A.get("/api/certificates");
     app.innerHTML = `<div class="wrap narrow"><h1>Mon profil</h1>
-      <div class="card"><p><strong>${esc(u.name)}</strong> · ${esc(u.email)}</p><p class="tiny">Rôle : ${u.role === "admin" ? "administrateur" : u.role === "manager" ? "responsable d'équipe" : "apprenant"} · Offre : ${({ free: "gratuite", make: "Make", n8n: "n8n avancé", expert: "Expert", pro: "Expert" })[u.plan] || u.plan}${me.org ? ` · Organisation : ${esc(me.org)}` : ""}</p>${A.levelBar(me.xp)}</div>
+      <div class="card"><p><strong>${esc(u.name)}</strong> · ${esc(u.email)}</p><p class="tiny">Rôle : ${u.role === "admin" ? "administrateur" : u.role === "manager" ? "responsable d'équipe" : "apprenant"} · Offre : ${A.planLabel(u.plan)}${me.org ? ` · Organisation : ${esc(me.org)}` : ""}</p>${A.levelBar(me.xp)}</div>
       <div class="card"><p class="actions"><a class="btn ghost small" href="#/portfolio">🗂️ Mon portfolio</a><a class="btn ghost small" href="#/competences">🎯 Mes compétences</a><a class="btn ghost small" href="#/projets">📤 Mes projets</a></p></div>
       <div class="card"><h2>Attestations</h2>${certs.length ? `<ul>${certs.map(c => `<li><a href="#/certificat/${c.code}">${esc(A.trackTitle(c.track))}</a> — ${A.fmtDate(c.issued_at)} (${c.score} %)</li>`).join("")}</ul>` : `<p class="muted">Aucun pour l'instant.</p>`}</div>
       <div class="card"><h2>Nom affiché</h2><form id="nf" class="inline"><input name="name" value="${esc(u.name)}" maxlength="60" required aria-label="Nom"><button class="btn">Enregistrer</button></form><p class="tiny">Ce nom apparaît sur vos certificats et dans le classement.</p></div>

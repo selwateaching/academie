@@ -24,6 +24,7 @@
   A.route("/classement", V.leaderboard, { auth: true });
   A.route("/profil", V.profile, { auth: true });
   A.route("/tarifs", V.pricing);
+  A.route("/paiement/:id", V.payResult, { auth: true });
   A.route("/confidentialite", V.privacy);
   A.route("/contact", V.contact);
   A.route("/admin", V.admin, { auth: true, staff: true });

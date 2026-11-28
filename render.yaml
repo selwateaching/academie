@@ -60,8 +60,9 @@ services:
     runtime: python
     rootDir: automa
     plan: free
+    region: frankfurt
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn server:app --workers 1 --threads 8 --bind 0.0.0.0:$PORT
+    startCommand: gunicorn server:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
@@ -72,14 +73,46 @@ services:
         fromDatabase:
           name: automa-db
           property: connectionString
-      - key: BRAND_NAME
-        value: AutomaLab
+      # adresse publique du site, ex. https://automalab-xxxx.onrender.com (sert aux retours de paiement)
+      - key: BASE_URL
+        sync: false
+      # e-mail(s) administrateur(s), séparés par des virgules
       - key: ADMIN_EMAILS
         sync: false
+      - key: BRAND_NAME
+        value: AutomaLab
+      # 1 = seul le 1er module de chaque parcours est gratuit ; les offres s'achètent
       - key: PAID_ACCESS
+        value: "1"
+      # 0 = pas de bouton « activer sans payer » (laisser à 0 en production)
+      - key: DEMO_PAYMENTS
         value: "0"
       - key: OPEN_REGISTRATION
         value: "1"
+      # --- paiement par carte (Stripe) ---
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # --- paiement en dinars (Chargily : Edahabia / CIB) ---
+      - key: CHARGILY_SECRET_KEY
+        sync: false
+      - key: CHARGILY_MODE
+        value: test
+      # --- prix : euros entiers (Stripe) et dinars entiers (Chargily) ---
+      - key: PRICE_MAKE_EUR
+        sync: false
+      - key: PRICE_N8N_EUR
+        sync: false
+      - key: PRICE_EXPERT_EUR
+        sync: false
+      - key: PRICE_MAKE_DZD
+        sync: false
+      - key: PRICE_N8N_DZD
+        sync: false
+      - key: PRICE_EXPERT_DZD
+        sync: false
+      # --- coach IA facultatif ---
       - key: ANTHROPIC_API_KEY
         sync: false
 
