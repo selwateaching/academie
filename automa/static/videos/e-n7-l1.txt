@@ -1,0 +1,7 @@
+Premier agent IA : Chat Trigger et AI Agent
+
+Dans cette leçon : Premier agent IA : Chat Trigger et AI Agent.
+
+Un agent minimal, c'est trois briques : un déclencheur de chat, le nœud AI Agent, et un modèle de langage avec son credential.
+
+Le message de l'utilisateur est dans chat Input, la réponse de l'agent dans output. La consigne système définit son rôle, son ton et ses limites.

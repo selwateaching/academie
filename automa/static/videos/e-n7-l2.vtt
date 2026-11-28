@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.050
+Dans cette leçon : Mémoire et outils d'un agent.
+
+00:00:04.550 --> 00:00:08.119
+Sans mémoire, l'agent oublie la phrase précédente.
+
+00:00:08.119 --> 00:00:12.687
+La mémoire simple vit dans l'instance et se perd au redémarrage.
+
+00:00:12.687 --> 00:00:15.257
+Une base de données la rend durable.
+
+00:00:15.257 --> 00:00:18.183
+Elle est liée à l'identifiant de session.
+
+00:00:18.683 --> 00:00:21.990
+Un outil est une action que l'agent peut appeler.
+
+00:00:21.990 --> 00:00:28.200
+Il lit la description de chaque outil pour décider : une description claire est essentielle.
+
+00:00:28.200 --> 00:00:32.317
+Mettez les calculs sensibles dans un sous-workflow classique.

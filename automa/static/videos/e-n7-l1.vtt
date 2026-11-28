@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.717
+Dans cette leçon : Premier agent IA : Chat Trigger et AI Agent.
+
+00:00:06.217 --> 00:00:16.100
+Un agent minimal, c'est trois briques : un déclencheur de chat, le nœud AI Agent, et un modèle de langage avec son credential.
+
+00:00:16.600 --> 00:00:22.777
+Le message de l'utilisateur est dans chat Input, la réponse de l'agent dans output.
+
+00:00:22.777 --> 00:00:27.317
+La consigne système définit son rôle, son ton et ses limites.

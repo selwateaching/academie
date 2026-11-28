@@ -1,0 +1,7 @@
+Connecter les modèles d'IA
+
+Dans cette leçon : Connecter les modèles d'IA.
+
+La méthode est la même chez tous les fournisseurs : un compte avec du crédit, une limite de dépense, une clé API copiée tout de suite, puis un credential dans n8n.
+
+Pour choisir, testez sur dix exemples réels, comparez le coût, vérifiez où vont les données et s'il existe un contrat de sous-traitance. Un petit modèle suffit souvent pour trier, un plus puissant pour rédiger.

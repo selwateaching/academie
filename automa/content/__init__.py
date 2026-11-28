@@ -6,7 +6,7 @@ un exercice au navigateur (l'évaluation se fait dans grading.py).
 import hashlib
 import random
 
-from . import airtable, catalog, fond, glossary, ia, ia2, make, n8n, pro
+from . import airtable, catalog, fond, glossary, ia, ia2, make, n8n, n8n2, pro
 from .recipes import RECIPES, roi, steps_for
 from .helpers import lesson, module
 
@@ -121,7 +121,7 @@ def _make_missions():
 
 
 def _all_modules():
-    return fond.MODULES + make.MODULES + airtable.MODULES + n8n.MODULES + ia.MODULES + ia2.MODULES + _make_missions() + pro.MODULES
+    return fond.MODULES + make.MODULES + airtable.MODULES + n8n.MODULES + n8n2.MODULES + ia.MODULES + ia2.MODULES + _make_missions() + pro.MODULES
 
 
 from .objectives import OBJECTIVES, PREREQ  # noqa: E402

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.717
+Dans cette leçon : MCP : relier un agent à des outils externes.
+
+00:00:06.217 --> 00:00:13.892
+MCP, Model Context Protocol, est un protocole ouvert qui standardise le branchement d'une application d'IA à des outils.
+
+00:00:13.892 --> 00:00:15.683
+C'est une prise universelle.
+
+00:00:16.183 --> 00:00:23.378
+Dans n8n, le nœud MCP Client Tool permet à votre agent d'utiliser les outils d'un serveur externe.
+
+00:00:23.378 --> 00:00:28.150
+Le MCP Server Trigger fait de votre workflow un serveur d'outils.
+
+00:00:28.650 --> 00:00:36.033
+Côté sécurité : authentifiez l'accès, exposez peu d'outils, et exigez une validation humaine pour toute action sensible.

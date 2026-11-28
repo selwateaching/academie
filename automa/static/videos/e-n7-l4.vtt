@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.050
+Dans cette leçon : Garde-fous et tests d'un agent.
+
+00:00:04.550 --> 00:00:16.517
+Un agent ne se livre jamais sans garde-fous : validation humaine avant les actions sensibles, droits minimaux, limites de dépense et d'itérations, journal, et repli vers un humain.
+
+00:00:17.017 --> 00:00:25.244
+Préparez quinze à vingt messages de test : des cas normaux, des cas limites, et des pièges, comme ignore tes consignes.
+
+00:00:25.244 --> 00:00:27.733
+Rejouez-les après chaque changement.

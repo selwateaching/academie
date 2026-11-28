@@ -1,0 +1,9 @@
+Connecter Google : projet Cloud et OAuth2
+
+Dans cette leçon : Connecter Google : projet Cloud et OAuth2.
+
+En auto-hébergé, vous créez vous-même une application chez Google. D'abord un projet, puis l'activation des API, puis l'écran de consentement, enfin les identifiants OAuth.
+
+Ensuite, vous copiez l'adresse de redirection affichée par n8n chez Google, exactement, puis l'identifiant et le secret client dans n8n. Vous cliquez sur Sign in with Google.
+
+Trois erreurs classiques. Redirect URI mismatch : l'adresse ne correspond pas. Access denied : vous n'êtes pas utilisateur de test. Et en mode test, les jetons expirent au bout de sept jours.

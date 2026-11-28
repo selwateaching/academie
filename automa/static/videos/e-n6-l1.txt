@@ -1,0 +1,7 @@
+Credentials : les types et les bonnes pratiques
+
+Dans cette leçon : Credentials : les types et les bonnes pratiques.
+
+Un credential est une connexion enregistrée, chiffrée et réutilisable dans plusieurs workflows. Il en existe plusieurs types.
+
+Les bonnes pratiques : un nom parlant, un test avant usage, des droits minimaux, une rotation régulière. Et jamais de clé dans un champ de texte ou un nœud Code.

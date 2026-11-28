@@ -1,0 +1,9 @@
+MCP : relier un agent à des outils externes
+
+Dans cette leçon : MCP : relier un agent à des outils externes.
+
+MCP, Model Context Protocol, est un protocole ouvert qui standardise le branchement d'une application d'IA à des outils. C'est une prise universelle.
+
+Dans n8n, le nœud MCP Client Tool permet à votre agent d'utiliser les outils d'un serveur externe. Le MCP Server Trigger fait de votre workflow un serveur d'outils.
+
+Côté sécurité : authentifiez l'accès, exposez peu d'outils, et exigez une validation humaine pour toute action sensible.

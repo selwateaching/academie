@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.300
+Dans cette leçon : Credentials : les types et les bonnes pratiques.
+
+00:00:05.800 --> 00:00:11.457
+Un credential est une connexion enregistrée, chiffrée et réutilisable dans plusieurs workflows.
+
+00:00:11.457 --> 00:00:13.183
+Il en existe plusieurs types.
+
+00:00:13.683 --> 00:00:22.003
+Les bonnes pratiques : un nom parlant, un test avant usage, des droits minimaux, une rotation régulière.
+
+00:00:22.003 --> 00:00:26.483
+Et jamais de clé dans un champ de texte ou un nœud Code.

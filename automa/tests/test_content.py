@@ -158,7 +158,7 @@ def test_lesson_videos_exist_and_have_transcripts():
                 assert len(open(root + v["transcript"], encoding="utf-8").read()) > 80, v["transcript"]
                 if v["kind"] == "explainer":
                     assert open(root + v["captions"], encoding="utf-8").read().startswith("WEBVTT"), v["captions"]
-    assert n_explainers == 49
+    assert n_explainers == 59
 
 
 def test_palettes_have_no_duplicate_bricks():

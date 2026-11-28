@@ -16,6 +16,9 @@ SKILLS = [
     ("c14", "Réaliser des projets professionnels", "Facturation, CRM, rendez-vous, stock, secteurs, système complet.", ["m-x1", "m-x2", "m-x3", "m-x4", "m-x5", "m-x6"]),
     ("c15", "Concevoir et chiffrer pour un client", "Découverte, cahier des charges, proposition.", ["m-p1"]),
     ("c16", "Livrer, documenter et maintenir", "Tests, recette, documentation, maintenance, contrat, RGPD.", ["m-p2"]),
+    ("c17", "Installer et exploiter n8n", "Cloud ou auto-hébergé, Docker, HTTPS, mises à jour, sauvegardes.", ["m-n5"]),
+    ("c18", "Gérer credentials et connexions", "API key, OAuth2, Google, modèles d'IA, moindres droits.", ["m-n6"]),
+    ("c19", "Concevoir des agents IA avec n8n", "Agent, mémoire, outils, MCP, garde-fous.", ["m-n7"]),
 ]
 RUBRIC = [
     "Cahier des charges clair (objectif, périmètre, exclusions)",

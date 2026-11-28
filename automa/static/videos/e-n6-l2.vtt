@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.883
+Dans cette leçon : Connecter Google : projet Cloud et OAuth2.
+
+00:00:05.383 --> 00:00:09.359
+En auto-hébergé, vous créez vous-même une application chez Google.
+
+00:00:09.359 --> 00:00:15.683
+D'abord un projet, puis l'activation des API, puis l'écran de consentement, enfin les identifiants OAuth.
+
+00:00:16.183 --> 00:00:25.263
+Ensuite, vous copiez l'adresse de redirection affichée par n8n chez Google, exactement, puis l'identifiant et le secret client dans n8n.
+
+00:00:25.263 --> 00:00:27.733
+Vous cliquez sur Sign in with Google.
+
+00:00:28.233 --> 00:00:30.046
+Trois erreurs classiques.
+
+00:00:30.046 --> 00:00:33.817
+Redirect URI mismatch : l'adresse ne correspond pas.
+
+00:00:33.817 --> 00:00:37.588
+Access denied : vous n'êtes pas utilisateur de test.
+
+00:00:37.588 --> 00:00:41.867
+Et en mode test, les jetons expirent au bout de sept jours.

@@ -374,7 +374,7 @@ def test_solution_only_after_success_and_skills(app):
     assert len(sol["steps"]) == len(ex["solution"]) and sol["explain"]
     post(c, "/api/lessons/at1-l1/done")
     sk = {s["id"]: s for s in c.get("/api/skills").json["skills"]}
-    assert len(sk) == 16 and sk["c10"]["pct"] > 0 and sk["c10"]["level"] == "À travailler" and sk["c01"]["pct"] == 0
+    assert len(sk) == 19 and sk["c10"]["pct"] > 0 and sk["c10"]["level"] == "À travailler" and sk["c01"]["pct"] == 0
 
 
 def test_project_flow_review_portfolio_and_diploma(app):

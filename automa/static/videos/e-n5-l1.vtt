@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.467
+Dans cette leçon : Cloud ou auto-hébergé : bien choisir.
+
+00:00:04.967 --> 00:00:07.018
+Deux façons d'utiliser n8n.
+
+00:00:07.018 --> 00:00:12.183
+Le cloud : n8n gère le serveur, les mises à jour et les sauvegardes.
+
+00:00:12.183 --> 00:00:18.183
+L'auto-hébergé : c'est vous qui gérez tout, mais vos données restent chez vous.
+
+00:00:18.683 --> 00:00:22.986
+Le vrai coût de l'auto-hébergement, ce n'est pas le serveur.
+
+00:00:22.986 --> 00:00:28.150
+C'est la sécurité, les mises à jour, les sauvegardes et la surveillance.
+
+00:00:28.650 --> 00:00:39.776
+Côté licence, n8n est en fair-code : vous pouvez construire des workflows pour vos besoins ou vos clients, mais revendre n8n lui-même comme service est encadré.
+
+00:00:39.776 --> 00:00:45.617
+Lisez toujours le texte officiel, et n'utilisez jamais une clé trouvée sur un forum.

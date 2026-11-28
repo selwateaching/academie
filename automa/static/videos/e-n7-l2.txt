@@ -1,0 +1,7 @@
+Mémoire et outils d'un agent
+
+Dans cette leçon : Mémoire et outils d'un agent.
+
+Sans mémoire, l'agent oublie la phrase précédente. La mémoire simple vit dans l'instance et se perd au redémarrage. Une base de données la rend durable. Elle est liée à l'identifiant de session.
+
+Un outil est une action que l'agent peut appeler. Il lit la description de chaque outil pour décider : une description claire est essentielle. Mettez les calculs sensibles dans un sous-workflow classique.

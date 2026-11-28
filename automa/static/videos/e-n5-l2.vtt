@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.883
+Dans cette leçon : Installer n8n avec Docker, pas à pas.
+
+00:00:05.383 --> 00:00:19.017
+Avant de commencer, il vous faut un serveur Linux, un nom de domaine qui pointe vers lui, Docker installé, un accès par clé SSH et un pare-feu qui n'ouvre que trois ports.
+
+00:00:19.517 --> 00:00:25.740
+Ensuite, un fichier docker compose décrit deux services : PostgreSQL pour la base, et n8n.
+
+00:00:25.740 --> 00:00:30.650
+Un reverse proxy se place devant pour obtenir le HTTPS automatiquement.
+
+00:00:31.150 --> 00:00:32.962
+Trois réglages qu'on oublie.
+
+00:00:32.962 --> 00:00:35.938
+La clé de chiffrement, à sauvegarder ailleurs.
+
+00:00:35.938 --> 00:00:38.008
+L'adresse publique des webhooks.
+
+00:00:38.008 --> 00:00:39.367
+Et le fuseau horaire.

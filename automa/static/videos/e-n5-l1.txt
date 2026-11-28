@@ -1,0 +1,9 @@
+Cloud ou auto-hébergé : bien choisir
+
+Dans cette leçon : Cloud ou auto-hébergé : bien choisir.
+
+Deux façons d'utiliser n8n. Le cloud : n8n gère le serveur, les mises à jour et les sauvegardes. L'auto-hébergé : c'est vous qui gérez tout, mais vos données restent chez vous.
+
+Le vrai coût de l'auto-hébergement, ce n'est pas le serveur. C'est la sécurité, les mises à jour, les sauvegardes et la surveillance.
+
+Côté licence, n8n est en fair-code : vous pouvez construire des workflows pour vos besoins ou vos clients, mais revendre n8n lui-même comme service est encadré. Lisez toujours le texte officiel, et n'utilisez jamais une clé trouvée sur un forum.

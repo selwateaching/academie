@@ -1,0 +1,9 @@
+Mettre à jour, sauvegarder, surveiller
+
+Dans cette leçon : Mettre à jour, sauvegarder, surveiller.
+
+Trois choses à sauvegarder ensemble : la base de données, le volume de n8n, et la clé de chiffrement, rangée séparément. Une sauvegarde n'existe que si vous avez testé la restauration.
+
+Pour mettre à jour : lire les notes de version, sauvegarder, tester sur une copie si c'est critique, mettre à jour, puis vérifier. Et fixez la version de l'image en production.
+
+Surveillez la disponibilité, l'espace disque grâce à la purge des anciennes exécutions, et prévoyez une alerte quand un workflow échoue.

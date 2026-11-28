@@ -1,0 +1,7 @@
+Garde-fous et tests d'un agent
+
+Dans cette leçon : Garde-fous et tests d'un agent.
+
+Un agent ne se livre jamais sans garde-fous : validation humaine avant les actions sensibles, droits minimaux, limites de dépense et d'itérations, journal, et repli vers un humain.
+
+Préparez quinze à vingt messages de test : des cas normaux, des cas limites, et des pièges, comme ignore tes consignes. Rejouez-les après chaque changement.

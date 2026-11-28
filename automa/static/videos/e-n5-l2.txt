@@ -1,0 +1,9 @@
+Installer n8n avec Docker, pas à pas
+
+Dans cette leçon : Installer n8n avec Docker, pas à pas.
+
+Avant de commencer, il vous faut un serveur Linux, un nom de domaine qui pointe vers lui, Docker installé, un accès par clé SSH et un pare-feu qui n'ouvre que trois ports.
+
+Ensuite, un fichier docker compose décrit deux services : PostgreSQL pour la base, et n8n. Un reverse proxy se place devant pour obtenir le HTTPS automatiquement.
+
+Trois réglages qu'on oublie. La clé de chiffrement, à sauvegarder ailleurs. L'adresse publique des webhooks. Et le fuseau horaire.
