@@ -19,6 +19,21 @@ lesson("k1-l1", "L'éditeur Make : scénarios, modules, bundles", 8, """
 
 ## Ordre d'exécution
 Make exécute les modules **dans l'ordre de leur numéro** (la pastille 1, 2, 3…). Le numéro d'un module est aussi sa **référence de mapping** : `{{3.montant}}` = le champ « montant » du module 3.
+
+## Où trouver quoi dans Make (captures réelles)
+**Le tableau de bord** : ① *Scénarios* (vos automatisations), ② *Webhooks*, ③ *Magasins de données* (la mini base de Make), ④ le bouton *Créer un scénario*.
+
+![Tableau de bord de Make : ① Scénarios, ② Webhooks, ③ Magasins de données, ④ Créer un scénario](/img/guides/make-tableau-de-bord-annotee.png)
+
+**L'éditeur d'un scénario vide** : ① le grand **plus** ajoute le premier module, ② **Run once** teste une fois, ③ **Save** enregistre, ④ l'interrupteur **Inactif** indique que le scénario ne tourne pas encore tout seul.
+
+![Éditeur de scénario Make : ① plus, ② Run once, ③ Save, ④ Inactif](/img/guides/make-editeur-vide-annotee.png)
+
+**Le choix de l'application** quand on clique sur le plus : ① recherche, ② *Google Sheets*, ③ *Webhooks*, ④ *HTTP*, ⑤ *Contrôle du flux* (les briques de logique).
+
+![Choix de l'application d'un module Make](/img/guides/make-choix-application-annotee.png)
+
+> 💡 L'apparence de Make évolue : cette page a été capturée le 28 novembre 2026. Si un bouton a changé de place chez vous, cherchez son nom, il reste le même.
 """, [
  qcm("q-k1-1", "Dans Make, comment s'appelle un paquet de données traité par les modules ?", ["Un item", "Un bundle", "Un workflow", "Un nœud"], 1, "Le terme n8n est « item »."),
  qcm("q-k1-2", "Un module produit 10 bundles. Combien de fois le module suivant s'exécute-t-il ?", ["1", "10", "0", "Ça dépend de l'heure"], 1, "Une fois par bundle : 10 exécutions (donc au moins 10 opérations)."),

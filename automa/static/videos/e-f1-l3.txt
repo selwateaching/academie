@@ -8,7 +8,7 @@ Cette clé, vous ne l'inventez pas : c'est le service qui vous la remet, depuis 
 
 Voici la vraie page des clés A P I d'OpenAI. Un : ce bouton crée une nouvelle clé secrète. Deux : une fois créée, la clé n'est plus jamais montrée en entier, seuls les derniers caractères restent visibles. Trois : la colonne Dernière utilisation vous aide à repérer les clés qui ne servent plus. Quatre : la corbeille supprime une clé, c'est ainsi qu'on la révoque.
 
-Quand vous cliquez sur ce bouton, une fenêtre s'ouvre, ici reproduite en schéma. Un : choisissez à qui appartient la clé, à vous, ou à un compte de service. Une clé liée à votre utilisateur est désactivée si vous quittez l'organisation. Deux : donnez-lui un nom que vous reconnaîtrez. Trois : si possible, fixez une date d'expiration. Quatre : limitez les autorisations, par exemple en lecture seule si la clé ne sert qu'à lire. Cinq : validez.
+Quand vous cliquez sur ce bouton, cette fenêtre s'ouvre. Un : choisissez à qui appartient la clé, à vous, ou à un compte de service. Le texte le précise : une clé liée à votre utilisateur est désactivée si vous quittez l'organisation. Deux : donnez-lui un nom que vous reconnaîtrez. Trois : si possible, fixez une date d'expiration. Quatre : limitez les autorisations, par exemple en lecture seule si la clé ne sert qu'à lire. Cinq : validez.
 
 Ensuite, la clé s'affiche une seule fois : une longue suite de lettres et de chiffres. Un : cliquez sur Copier. Deux : attention, si vous fermez la page sans l'avoir copiée, elle est perdue et il faudra en créer une autre.
 

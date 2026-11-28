@@ -90,6 +90,10 @@ Pour agir **à votre place**, l'automatisation doit prouver qu'elle y est autori
 ![Page « Clés API » d'OpenAI : ① créer, ② clé masquée, ③ dernière utilisation, ④ corbeille (révoquer)](/img/guides/openai-cles-api-annotee.png)
 
 2. Cliquez sur **Créer une nouvelle clé secrète** (①). Dans la fenêtre qui s'ouvre : choisissez à qui appartient la clé (**vous**, ou un **compte de service** si c'est pour un usage durable), donnez-lui un **nom** reconnaissable, fixez si possible une **date d'expiration**, et limitez les **autorisations** (par exemple **Lecture seule** si elle ne sert qu'à lire).
+
+![Fenêtre « Créer une nouvelle clé secrète » : ① propriétaire, ② nom, ③ expiration, ④ autorisations, ⑤ créer](/img/guides/openai-creer-cle-annotee.png)
+
+Le texte de la fenêtre le dit : une clé liée à **votre** utilisateur est **désactivée si vous quittez l'organisation ou le projet**. D'où l'intérêt d'un **compte de service** pour une automatisation qui doit durer.
 3. **Copiez la clé tout de suite** : elle ne s'affiche qu'une seule fois (②, ensuite seuls les derniers caractères restent visibles).
 4. **Dans votre outil**, collez-la dans un **credential** (n8n), une **connexion** (Make) ou une **variable d'environnement** (hébergeur comme Render). Jamais dans un e-mail, un message, une adresse web ou une capture d'écran.
 5. **Masquez la valeur** (icône en forme d'œil) et vérifiez que personne d'autre n'a accès à cet écran.

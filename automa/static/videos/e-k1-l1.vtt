@@ -1,31 +1,88 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.056
+00:00:00.000 --> 00:00:04.467
 Dans cette leçon : L'éditeur Make : scénarios, modules, bundles.
 
-00:00:06.556 --> 00:00:11.351
+00:00:04.967 --> 00:00:08.914
 Dans Make, l'ensemble de l'automatisation s'appelle un scénario.
 
-00:00:11.351 --> 00:00:15.247
+00:00:08.914 --> 00:00:12.121
 Il est fait de modules, représentés par des cercles.
 
-00:00:15.247 --> 00:00:19.068
-Chaque module exécute une action d'une application.
+00:00:12.121 --> 00:00:15.267
+Le premier module déclenche, les suivants agissent.
 
-00:00:19.568 --> 00:00:22.796
+00:00:15.767 --> 00:00:18.106
+Voici le tableau de bord de Make.
+
+00:00:18.106 --> 00:00:24.981
+Dans la barre violette, à gauche : un, Scénarios, c'est là que vivent toutes vos automatisations.
+
+00:00:24.981 --> 00:00:29.022
+Deux, Webhooks, pour recevoir des appels d'autres outils.
+
+00:00:29.022 --> 00:00:33.983
+Trois, Magasins de données, la petite base de données interne de Make.
+
+00:00:34.483 --> 00:00:38.727
+En haut à droite, ce bouton crée un nouveau scénario.
+
+00:00:38.727 --> 00:00:41.450
+C'est par là que vous commencerez.
+
+00:00:41.950 --> 00:00:45.578
+Un nouveau scénario s'ouvre sur un espace vide.
+
+00:00:45.578 --> 00:00:49.515
+Un : le grand plus violet ajoute le premier module.
+
+00:00:49.515 --> 00:00:56.000
+Deux : tant que ce commutateur indique Inactif, le scénario ne tourne pas tout seul.
+
+00:00:56.500 --> 00:00:59.277
+En bas de l'écran, la barre d'outils.
+
+00:00:59.277 --> 00:01:03.930
+Un : Run once exécute le scénario une seule fois, pour tester.
+
+00:01:03.930 --> 00:01:06.707
+Deux : Save enregistre votre travail.
+
+00:01:06.707 --> 00:01:08.883
+Pensez à enregistrer souvent.
+
+00:01:09.383 --> 00:01:15.232
+Quand vous cliquez sur le plus, Make vous propose toutes ses applications.
+
+00:01:15.232 --> 00:01:21.397
+Un : un champ de recherche pour trouver Gmail, Slack, ou n'importe quel outil.
+
+00:01:21.397 --> 00:01:23.057
+Deux : Google Sheets.
+
+00:01:23.057 --> 00:01:27.641
+Trois : Webhooks, pour démarrer à la réception d'un appel.
+
+00:01:27.641 --> 00:01:32.621
+Quatre : H T T P, pour appeler une A P I sans connecteur dédié.
+
+00:01:32.621 --> 00:01:37.600
+Cinq : Contrôle du flux, où se trouvent les briques de logique.
+
+00:01:38.100 --> 00:01:40.962
 Les données circulent sous forme de bundles.
 
-00:00:22.796 --> 00:00:30.060
+00:01:40.962 --> 00:01:47.402
 Un module peut produire plusieurs bundles, et les modules suivants s'exécutent une fois par bundle.
 
-00:00:30.060 --> 00:00:35.416
+00:01:47.402 --> 00:01:52.150
 Chaque module exécuté pour chaque bundle consomme au moins une opération.
 
-00:00:35.916 --> 00:00:40.055
+00:01:52.650 --> 00:01:55.800
 Le numéro d'un module sert aussi de référence.
 
-00:00:40.055 --> 00:00:46.713
+00:01:55.800 --> 00:02:00.867
 Accolades, trois, point, montant désigne le champ montant du module trois.
 
-00:00:46.713 --> 00:00:51.572
-Pour tester sans activer, utilisez le bouton Run once.
+00:02:01.367 --> 00:02:09.167
+Retenez : on construit module par module, on teste avec Run once, et on n'active qu'à la fin.

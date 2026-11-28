@@ -2,8 +2,20 @@ L'éditeur Make : scénarios, modules, bundles
 
 Dans cette leçon : L'éditeur Make : scénarios, modules, bundles.
 
-Dans Make, l'ensemble de l'automatisation s'appelle un scénario. Il est fait de modules, représentés par des cercles. Chaque module exécute une action d'une application.
+Dans Make, l'ensemble de l'automatisation s'appelle un scénario. Il est fait de modules, représentés par des cercles. Le premier module déclenche, les suivants agissent.
+
+Voici le tableau de bord de Make. Dans la barre violette, à gauche : un, Scénarios, c'est là que vivent toutes vos automatisations. Deux, Webhooks, pour recevoir des appels d'autres outils. Trois, Magasins de données, la petite base de données interne de Make.
+
+En haut à droite, ce bouton crée un nouveau scénario. C'est par là que vous commencerez.
+
+Un nouveau scénario s'ouvre sur un espace vide. Un : le grand plus violet ajoute le premier module. Deux : tant que ce commutateur indique Inactif, le scénario ne tourne pas tout seul.
+
+En bas de l'écran, la barre d'outils. Un : Run once exécute le scénario une seule fois, pour tester. Deux : Save enregistre votre travail. Pensez à enregistrer souvent.
+
+Quand vous cliquez sur le plus, Make vous propose toutes ses applications. Un : un champ de recherche pour trouver Gmail, Slack, ou n'importe quel outil. Deux : Google Sheets. Trois : Webhooks, pour démarrer à la réception d'un appel. Quatre : H T T P, pour appeler une A P I sans connecteur dédié. Cinq : Contrôle du flux, où se trouvent les briques de logique.
 
 Les données circulent sous forme de bundles. Un module peut produire plusieurs bundles, et les modules suivants s'exécutent une fois par bundle. Chaque module exécuté pour chaque bundle consomme au moins une opération.
 
-Le numéro d'un module sert aussi de référence. Accolades, trois, point, montant désigne le champ montant du module trois. Pour tester sans activer, utilisez le bouton Run once.
+Le numéro d'un module sert aussi de référence. Accolades, trois, point, montant désigne le champ montant du module trois.
+
+Retenez : on construit module par module, on teste avec Run once, et on n'active qu'à la fin.
