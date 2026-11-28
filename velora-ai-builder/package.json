@@ -1,0 +1,21 @@
+{
+  "name": "velora-ai-builder",
+  "version": "0.1.0",
+  "description": "VELORA AI BUILDER – l'intelligence artificielle qui conçoit vos automatisations et vos agents IA (VeloraIA)",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/unit.test.js tests/api.test.js",
+    "assets": "node scripts/build-assets.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "lucide-static": "^0.468.0"
+  }
+}

@@ -1,0 +1,31 @@
+# MODÈLE pour créer le service sur Render (rootDir = dossier du logiciel dans le dépôt).
+# Ce fichier n'est PAS lu automatiquement (le render.yaml racine du dépôt gère d'autres services) :
+# suivez le guide LISEZ-MOI.md, section « Mettre en ligne sur Render », pour créer le service à la main.
+services:
+  - type: web
+    name: velora-ai-builder
+    runtime: node
+    rootDir: velora-ai-builder
+    plan: starter            # un disque persistant exige une offre payante
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    disk:
+      name: velora-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
