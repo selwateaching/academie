@@ -1,0 +1,9 @@
+L'interface : workflows, nœuds, exécutions
+
+Dans cette leçon : L'interface : workflows, nœuds, exécutions.
+
+Dans n8n, l'ensemble de l'automatisation s'appelle un workflow. Il est fait de nœuds reliés par des connexions. Un nœud déclencheur démarre, les nœuds d'action font le travail.
+
+Les données circulent sous forme d'items, des objets Jason. Chaque exécution est listée dans l'onglet Executions. Un credential est une connexion enregistrée à un outil.
+
+Distinguez bien l'éditeur et la production. Les tests de l'éditeur utilisent des données d'essai. Tant que l'interrupteur Active est éteint, le déclencheur ne tourne pas tout seul.

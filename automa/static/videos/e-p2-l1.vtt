@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.216
+Dans cette leçon : Tester, recetter et documenter.
+
+00:00:05.716 --> 00:00:17.868
+Testez comme un professionnel : le cas nominal, les cas limites comme un champ vide ou un doublon, les cas d'erreur comme un outil en panne, puis rejouez tout après chaque modification.
+
+00:00:18.368 --> 00:00:26.116
+La recette est la validation écrite du client, sur ses vraies données, par rapport aux critères d'acceptation.
+
+00:00:26.116 --> 00:00:27.736
+Elle évite les litiges.
+
+00:00:28.236 --> 00:00:42.788
+La documentation minimale : un schéma, la liste des outils et des droits sans les mots de passe, la description de chaque scénario, la gestion des erreurs, la procédure de reprise, et un contact.

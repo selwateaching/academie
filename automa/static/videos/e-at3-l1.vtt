@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.312
+Dans cette leçon : Les automatisations natives d'Airtable.
+
+00:00:05.812 --> 00:00:10.950
+Une automatisation Airtable se compose d'un déclencheur et d'actions.
+
+00:00:10.950 --> 00:00:22.716
+Le déclencheur peut être un enregistrement créé, mis à jour, ou qui correspond à des conditions, une heure planifiée, un formulaire envoyé ou un webhook reçu.
+
+00:00:23.216 --> 00:00:26.448
+Le natif suffit pour du simple et interne.
+
+00:00:26.448 --> 00:00:37.528
+Dès qu'il faut plusieurs outils externes, des routeurs, de l'intelligence artificielle ou une gestion d'erreurs avancée, passez par Make ou n8n.
+
+00:00:38.028 --> 00:00:44.520
+Un bon réflexe : Airtable garde l'état, avec les statuts et les dates.
+
+00:00:44.520 --> 00:00:50.084
+Make ou n8n agissent, puis mettent à jour cet état à la fin.

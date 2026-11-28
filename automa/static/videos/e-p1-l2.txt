@@ -1,0 +1,9 @@
+Chiffrer et proposer : forfait, maintenance, valeur
+
+Dans cette leçon : Chiffrer et proposer : forfait, maintenance, valeur.
+
+Trois façons de facturer : le forfait, pour un besoin clair et borné, la régie, pour un besoin évolutif, et l'abonnement de maintenance après la livraison.
+
+Estimez par tâches : découverte, construction, tests, documentation, formation, plus une marge pour imprévus. Par exemple, vingt heures plus vingt pour cent, soit vingt-quatre heures, à soixante euros de l'heure : mille quatre cent quarante euros. Ces chiffres sont des exemples de calcul.
+
+Raisonnez aussi en valeur. Si le projet fait gagner sept cents euros par mois, il est rentabilisé en environ deux mois. C'est l'argument de votre proposition.

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.520
+Dans cette leçon : Agents IA et garde-fous.
+
+00:00:05.020 --> 00:00:13.117
+Un workflow déterministe suit des étapes que vous avez décidées : prévisible et facile à auditer.
+
+00:00:13.117 --> 00:00:19.295
+Un agent choisit lui-même ses outils : plus souple, mais moins prévisible.
+
+00:00:19.295 --> 00:00:22.884
+Pour l'administratif, préférez le workflow.
+
+00:00:23.384 --> 00:00:36.304
+Un agent doit avoir peu d'outils, en lecture d'abord, une validation humaine avant toute action sensible, des limites de durée et de coût, et un journal de ce qu'il fait.
+
+00:00:36.804 --> 00:00:43.425
+Attention à l'injection de prompt : un e-mail peut contenir des instructions malveillantes.
+
+00:00:43.425 --> 00:00:46.772
+Traitez tout contenu externe comme non fiable.

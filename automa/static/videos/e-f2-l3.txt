@@ -1,0 +1,9 @@
+Calculer le ROI et choisir n8n ou Make
+
+Dans cette leçon : Calculer le ROI et choisir n8n ou Make.
+
+Le calcul qui convainc une direction : occurrences par mois, fois minutes économisées, fois coût horaire, divisé par soixante. Par exemple deux cents factures, six minutes, trente-cinq euros de l'heure : sept cents euros par mois.
+
+n8n se facture à l'exécution du workflow entier et peut s'auto-héberger. Make se facture à l'opération : chaque module exécuté compte. Make est très visuel et accessible, n8n est plus technique mais plus économique sur de gros volumes.
+
+Beaucoup d'entreprises utilisent les deux. Ce parcours vous apprend à passer de l'un à l'autre.

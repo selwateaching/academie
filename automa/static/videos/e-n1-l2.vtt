@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.360
+Dans cette leçon : Premier workflow : formulaire, Google Sheets, e-mail.
+
+00:00:08.860 --> 00:00:13.026
+Un employé remplit un formulaire de demande de matériel.
+
+00:00:13.026 --> 00:00:18.828
+Nous enregistrons la demande dans un tableau, puis nous confirmons par e-mail.
+
+00:00:19.328 --> 00:00:29.698
+On ajoute le déclencheur, on le teste avec le formulaire, puis on ajoute l'écriture dans Sheets en glissant les champs depuis la colonne Input.
+
+00:00:29.698 --> 00:00:33.976
+Pour l'e-mail, on lit le champ adresse avec une expression.
+
+00:00:34.476 --> 00:00:43.940
+Renommez chaque nœud avec un nom parlant, testez pas à pas, et n'activez qu'après un test réussi de bout en bout.

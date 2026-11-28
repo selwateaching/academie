@@ -1,0 +1,9 @@
+Filtres et routeurs
+
+Dans cette leçon : Filtres et routeurs.
+
+Un filtre se place sur le lien entre deux modules. Il ne laisse passer que les bundles qui respectent la condition. Les autres s'arrêtent là, sans erreur.
+
+Un routeur crée plusieurs routes, chacune avec son filtre. Un bundle peut passer par plusieurs routes. La route de secours, appelée fallback, ne part que si aucune autre n'est passée.
+
+Mettez le filtre le plus tôt possible pour économiser des opérations, et prévoyez toujours une route de secours. Ainsi, aucune donnée ne disparaît en silence.

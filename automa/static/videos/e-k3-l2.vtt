@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.048
+Dans cette leçon : Chaînage, webhooks et scénarios enfants.
+
+00:00:05.548 --> 00:00:08.884
+Un webhook personnalisé crée une adresse.
+
+00:00:08.884 --> 00:00:17.508
+Pour que Make découvre la structure des données, lancez Run once, puis envoyez un premier appel d'exemple.
+
+00:00:18.008 --> 00:00:25.319
+Le module Webhook response renvoie une réponse à l'appelant, avec un statut et un corps.
+
+00:00:25.319 --> 00:00:29.224
+C'est indispensable pour une interface interne.
+
+00:00:29.724 --> 00:00:41.828
+Ne laissez jamais une adresse de webhook publique sans contrôle : ajoutez un secret en en-tête, vérifié par un filtre au début du scénario, ou une restriction d'adresse IP.

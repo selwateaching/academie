@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.120
+Dans cette leçon : Expressions : lire et transformer les données.
+
+00:00:05.620 --> 00:00:12.395
+Dans un champ, passez en mode expression et écrivez entre doubles accolades.
+
+00:00:12.395 --> 00:00:18.636
+Dollar json, point, le nom du champ, lit une donnée du nœud précédent.
+
+00:00:19.136 --> 00:00:27.736
+C'est du JavaScript : minuscules, espaces en trop, valeur par défaut, condition, calcul, tout y est.
+
+00:00:28.236 --> 00:00:31.917
+Pour les dates, n8n utilise Luxon.
+
+00:00:31.917 --> 00:00:36.788
+Dans sept jours, au format année, mois, jour.

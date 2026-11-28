@@ -1,0 +1,9 @@
+Gmail, Google Sheets et Drive : le trio administratif
+
+Dans cette leçon : Gmail, Google Sheets et Drive : le trio administratif.
+
+Avec Gmail, utilisez un libellé dédié comme filtre, et marquez l'e-mail comme traité à la fin pour éviter un double traitement.
+
+Avec Sheets, l'opération Append or Update Row met à jour si la clé existe, sinon elle ajoute : une excellente protection contre les doublons. Ciblez une ligne par une colonne clé, jamais par son numéro, qui change quand on trie.
+
+Avec Drive, nommez les fichiers de façon normalisée : date, fournisseur, numéro. On les retrouve, et on détecte les doublons.

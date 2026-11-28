@@ -1,0 +1,9 @@
+Gérer les erreurs : Ignore, Resume, Commit, Rollback, Break
+
+Dans cette leçon : Gérer les erreurs : Ignore, Resume, Commit, Rollback, Break.
+
+Make propose cinq gestionnaires d'erreur. Ignore passe l'erreur sous silence. Resume la remplace par une valeur de substitution. Commit valide ce qui a été fait. Rollback annule. Break met le bundle en attente et réessaie plus tard.
+
+Break est le plus utile pour une interface momentanément indisponible. Activez le stockage des exécutions incomplètes : les bundles en échec sont conservés, réessayés, puis visibles pour relance manuelle.
+
+Associez toujours un gestionnaire à une notification, pour être prévenu avec le nom du scénario et le message d'erreur. Une panne silencieuse est la pire des pannes.

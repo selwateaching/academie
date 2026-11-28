@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.768
+Dans cette leçon : L'interface : workflows, nœuds, exécutions.
+
+00:00:06.268 --> 00:00:11.302
+Dans n8n, l'ensemble de l'automatisation s'appelle un workflow.
+
+00:00:11.302 --> 00:00:15.058
+Il est fait de nœuds reliés par des connexions.
+
+00:00:15.058 --> 00:00:20.172
+Un nœud déclencheur démarre, les nœuds d'action font le travail.
+
+00:00:20.672 --> 00:00:25.567
+Les données circulent sous forme d'items, des objets Jason.
+
+00:00:25.567 --> 00:00:29.965
+Chaque exécution est listée dans l'onglet Executions.
+
+00:00:29.965 --> 00:00:34.528
+Un credential est une connexion enregistrée à un outil.
+
+00:00:35.028 --> 00:00:38.532
+Distinguez bien l'éditeur et la production.
+
+00:00:38.532 --> 00:00:42.850
+Les tests de l'éditeur utilisent des données d'essai.
+
+00:00:42.850 --> 00:00:49.532
+Tant que l'interrupteur Active est éteint, le déclencheur ne tourne pas tout seul.

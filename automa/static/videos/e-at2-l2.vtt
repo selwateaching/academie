@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Dans cette leçon : Vues, filtres, tri et regroupements.
+
+00:00:05.500 --> 00:00:11.479
+Une vue montre les mêmes enregistrements autrement, sans copier les données.
+
+00:00:11.479 --> 00:00:14.232
+La grille est le tableau classique.
+
+00:00:14.232 --> 00:00:17.536
+Le kanban affiche des colonnes par statut.
+
+00:00:17.536 --> 00:00:20.289
+Le calendrier se base sur une date.
+
+00:00:20.289 --> 00:00:23.043
+Le formulaire collecte des données.
+
+00:00:23.043 --> 00:00:26.268
+La galerie présente des fiches visuelles.
+
+00:00:26.768 --> 00:00:34.318
+Une vue filtrée, par exemple Factures à relancer, devient une source parfaite pour une automatisation.
+
+00:00:34.318 --> 00:00:42.016
+Le scénario lit simplement cette vue, et la règle de sélection reste visible et modifiable par l'équipe.
+
+00:00:42.516 --> 00:00:48.913
+Attention : masquer un champ dans une vue ne protège pas une donnée confidentielle.
+
+00:00:48.913 --> 00:00:51.764
+Pour cela, réglez les droits d'accès.

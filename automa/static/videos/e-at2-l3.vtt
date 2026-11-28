@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.352
+Dans cette leçon : Formulaires et interfaces.
+
+00:00:04.852 --> 00:00:09.241
+Une vue formulaire transforme une table en formulaire.
+
+00:00:09.241 --> 00:00:20.052
+Vous choisissez les champs, les marquez obligatoires, ajoutez des conditions d'affichage et personnalisez le message de confirmation.
+
+00:00:20.552 --> 00:00:28.456
+Chaque envoi crée un enregistrement : c'est un déclencheur parfait pour Make ou n8n.
+
+00:00:28.456 --> 00:00:33.160
+Mieux vaut valider à la saisie que corriger après.
+
+00:00:33.660 --> 00:00:41.029
+Avec Interface Designer, vous créez des écrans sur mesure : listes, détails, graphiques, boutons.
+
+00:00:41.029 --> 00:00:44.828
+Chaque personne ne voit que ce dont elle a besoin.

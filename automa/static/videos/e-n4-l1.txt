@@ -1,0 +1,9 @@
+Gérer les erreurs : retry, Continue, workflow d'erreur
+
+Dans cette leçon : Gérer les erreurs : retry, Continue, workflow d'erreur.
+
+Un workflow professionnel prévoit l'erreur. Trois niveaux de défense : au niveau du nœud, au niveau du workflow, et avant même l'erreur, en validant les données.
+
+Retry On Fail réessaie avec un délai, idéal pour un quota. Un Error Workflow, déclenché par un Error Trigger, prévient l'équipe avec le nom du workflow, l'erreur et le lien vers l'exécution.
+
+Ne mettez pas Continue partout pour éviter les erreurs : vous cacheriez de vraies pannes. Continuez, mais journalisez et alertez.

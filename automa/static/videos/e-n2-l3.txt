@@ -1,0 +1,9 @@
+IF, Switch, Merge, Edit Fields
+
+Dans cette leçon : IF, Switch, Merge, Edit Fields.
+
+Le nœud IF a deux sorties, vrai et faux. Switch en a plusieurs, plus une sortie Fallback. Configurez toujours la sortie par défaut : un item qui ne rentre dans aucune case disparaîtrait sans bruit.
+
+Merge combine deux flux : à la suite, par position, ou par champ commun, comme une jointure. Edit Fields crée, renomme ou supprime des champs, et garde seulement l'utile.
+
+Un seul Edit Fields après le déclencheur standardise les noms de champs. Si l'outil source change, vous ne corrigez qu'à un seul endroit.

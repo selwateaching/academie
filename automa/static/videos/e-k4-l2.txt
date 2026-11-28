@@ -1,0 +1,9 @@
+Bonnes pratiques de production et gouvernance
+
+Dans cette leçon : Bonnes pratiques de production et gouvernance.
+
+Avant d'activer un scénario, testez-le avec de vraies données : un cas normal et trois cas limites. Vérifiez les filtres, les routes de secours, et la notification d'erreur.
+
+Organisez par dossiers, avec une convention de nom, par exemple le service, l'action, l'objet. Les connexions appartiennent à un compte de service, pas à une personne.
+
+Exportez régulièrement vos scénarios en blueprint : c'est votre sauvegarde et votre modèle. Surveillez aussi le quota d'opérations restant.

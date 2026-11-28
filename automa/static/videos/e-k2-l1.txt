@@ -1,0 +1,9 @@
+Le mapping et les fonctions Make
+
+Dans cette leçon : Le mapping et les fonctions Make.
+
+Mapper, c'est relier les données d'un module aux champs d'un autre. Vous cliquez dans un champ, puis sur une pastille de donnée. Vous pouvez mélanger du texte et des pastilles.
+
+Les fonctions s'écrivent avec des points-virgules entre les arguments. Lower met en minuscules, trim enlève les espaces, if pose une condition, ifempty donne une valeur par défaut.
+
+Pour les dates, format date met en forme et add days ajoute des jours. On peut imbriquer les fonctions, et les textes se mettent entre guillemets doubles.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.552
+Dans cette leçon : Schedule, Wait et approbations humaines.
+
+00:00:06.052 --> 00:00:14.578
+Le Schedule Trigger démarre à heure fixe : relances de factures, rapports hebdomadaires, rappels de contrats.
+
+00:00:14.578 --> 00:00:21.852
+Le nœud Wait met le workflow en pause, pour une durée, une date, ou jusqu'à un appel externe.
+
+00:00:22.352 --> 00:00:34.655
+Pour une approbation, utilisez Send and Wait for Response : un message avec des boutons Approuver ou Refuser, le workflow attend, puis un IF oriente la suite.
+
+00:00:34.655 --> 00:00:38.704
+Prévoyez un délai maximum, avec relance ou escalade.
+
+00:00:39.204 --> 00:00:48.620
+Mettre un humain dans la boucle pour les actions irréversibles ou sensibles est un signe de maturité, pas de faiblesse.

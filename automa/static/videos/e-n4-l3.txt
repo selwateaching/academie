@@ -1,0 +1,9 @@
+Sécurité, auto-hébergement et sauvegardes
+
+Dans cette leçon : Sécurité, auto-hébergement et sauvegardes.
+
+n8n existe en version cloud, sans installation, ou auto-hébergée, où vos données restent chez vous mais où vous gérez sécurité, mises à jour et sauvegardes.
+
+En production auto-hébergée : H T T P S obligatoire, base PostgreSQL, clé de chiffrement sauvegardée séparément, sauvegardes automatiques avec restauration testée, mises à jour planifiées, et purge régulière des exécutions.
+
+Sans la clé de chiffrement, les credentials enregistrés sont perdus. Une sauvegarde jamais restaurée n'est qu'une hypothèse.

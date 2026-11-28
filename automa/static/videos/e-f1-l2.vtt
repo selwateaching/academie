@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.360
+Dans cette leçon : API, webhook et JSON en dix minutes.
+
+00:00:05.860 --> 00:00:12.088
+Une API est la porte d'entrée qu'un outil ouvre aux demandes automatiques.
+
+00:00:12.088 --> 00:00:15.287
+Les connecteurs l'utilisent pour vous.
+
+00:00:15.287 --> 00:00:22.020
+Quand il n'y a pas de connecteur, on appelle l'API soi-même avec le module HTTP.
+
+00:00:22.520 --> 00:00:24.604
+Quatre verbes à connaître.
+
+00:00:24.604 --> 00:00:25.726
+Get pour lire.
+
+00:00:25.726 --> 00:00:27.889
+Post pour créer ou envoyer.
+
+00:00:27.889 --> 00:00:30.053
+Put et Patch pour modifier.
+
+00:00:30.053 --> 00:00:32.057
+Et Delete pour supprimer.
+
+00:00:32.057 --> 00:00:35.904
+La réponse porte un code : deux cent, c'est bon.
+
+00:00:35.904 --> 00:00:39.430
+Quatre cent un, vous n'êtes pas authentifié.
+
+00:00:39.430 --> 00:00:41.994
+Quatre cent quatre, introuvable.
+
+00:00:41.994 --> 00:00:45.280
+Quatre cent vingt-neuf, trop de requêtes.
+
+00:00:45.780 --> 00:00:50.360
+Un webhook est une adresse que vous donnez à un autre outil.
+
+00:00:50.360 --> 00:00:56.391
+Quand quelque chose arrive chez lui, il appelle cette adresse avec les données.
+
+00:00:56.391 --> 00:01:00.284
+Votre scénario démarre tout de suite, sans sondage.
+
+00:01:00.784 --> 00:01:04.266
+Les données circulent au format Jason.
+
+00:01:04.266 --> 00:01:09.488
+Les accolades désignent un objet, les crochets une liste.
+
+00:01:09.488 --> 00:01:17.184
+Pour atteindre le pays du fournisseur, on suit le chemin : fournisseur, point, pays.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.960
+Dans cette leçon : Prompts structurés et sorties JSON fiables.
+
+00:00:06.460 --> 00:00:17.364
+Un bon prompt de scénario contient un rôle, un contexte, une tâche unique, un format de sortie précis, des règles, et un à trois exemples.
+
+00:00:17.864 --> 00:00:27.472
+Si la réponse arrive sous forme de texte, lisez le Jason avec JSON point parse, puis un point et le nom du champ.
+
+00:00:27.972 --> 00:00:34.780
+Validez toujours la sortie : le montant est-il un nombre, la date est-elle valide.
+
+00:00:34.780 --> 00:00:38.599
+Sinon, orientez vers une vérification humaine.
+
+00:00:38.599 --> 00:00:43.580
+Versionnez vos prompts et testez-les sur des cas difficiles.

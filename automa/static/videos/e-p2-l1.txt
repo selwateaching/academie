@@ -1,0 +1,9 @@
+Tester, recetter et documenter
+
+Dans cette leçon : Tester, recetter et documenter.
+
+Testez comme un professionnel : le cas nominal, les cas limites comme un champ vide ou un doublon, les cas d'erreur comme un outil en panne, puis rejouez tout après chaque modification.
+
+La recette est la validation écrite du client, sur ses vraies données, par rapport aux critères d'acceptation. Elle évite les litiges.
+
+La documentation minimale : un schéma, la liste des outils et des droits sans les mots de passe, la description de chaque scénario, la gestion des erreurs, la procédure de reprise, et un contact.

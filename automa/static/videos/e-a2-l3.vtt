@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.800
+Dans cette leçon : Agents IA : outils, mémoire et validation humaine.
+
+00:00:07.300 --> 00:00:14.927
+Un agent combine un modèle, qui raisonne, des outils, qui sont les actions autorisées, et une mémoire.
+
+00:00:14.927 --> 00:00:24.348
+Le modèle n'a pas de mémoire entre deux appels : une mémoire durable se stocke dans une table Airtable ou une base de données.
+
+00:00:24.848 --> 00:00:33.118
+Pour un agent qui prépare des réponses aux clients, donnez-lui des outils en lecture et la rédaction de brouillons.
+
+00:00:33.118 --> 00:00:38.512
+Retirez tout outil financier ou destructeur, comme rembourser ou supprimer.
+
+00:00:39.012 --> 00:00:48.980
+Si un workflow classique résout le problème, préférez-le : plus prévisible, moins cher, plus facile à auditer.

@@ -1,0 +1,9 @@
+Expressions : lire et transformer les données
+
+Dans cette leçon : Expressions : lire et transformer les données.
+
+Dans un champ, passez en mode expression et écrivez entre doubles accolades. Dollar json, point, le nom du champ, lit une donnée du nœud précédent.
+
+C'est du JavaScript : minuscules, espaces en trop, valeur par défaut, condition, calcul, tout y est.
+
+Pour les dates, n8n utilise Luxon. Dans sept jours, au format année, mois, jour.

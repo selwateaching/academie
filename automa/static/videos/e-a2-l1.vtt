@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.520
+Dans cette leçon : Appeler un modèle d'IA par API depuis Make ou n8n.
+
+00:00:08.020 --> 00:00:19.980
+Il y a deux façons de brancher l'IA : le connecteur dédié, le plus simple, ou le module H T T P vers l'A P I du fournisseur, pour plus de contrôle.
+
+00:00:20.480 --> 00:00:31.404
+Un appel contient une adresse, la méthode Post, une authentification dans un credential, et un corps Jason avec le modèle, les messages et une limite de longueur.
+
+00:00:31.404 --> 00:00:33.832
+La réponse contient le texte généré.
+
+00:00:34.332 --> 00:00:39.650
+La clé va dans un credential, jamais dans l'adresse ni dans un prompt.
+
+00:00:39.650 --> 00:00:45.500
+Limitez la longueur, prévoyez un retry, et n'envoyez pas de données inutiles.

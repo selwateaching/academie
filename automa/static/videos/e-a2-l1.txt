@@ -1,0 +1,9 @@
+Appeler un modèle d'IA par API depuis Make ou n8n
+
+Dans cette leçon : Appeler un modèle d'IA par API depuis Make ou n8n.
+
+Il y a deux façons de brancher l'IA : le connecteur dédié, le plus simple, ou le module H T T P vers l'A P I du fournisseur, pour plus de contrôle.
+
+Un appel contient une adresse, la méthode Post, une authentification dans un credential, et un corps Jason avec le modèle, les messages et une limite de longueur. La réponse contient le texte généré.
+
+La clé va dans un credential, jamais dans l'adresse ni dans un prompt. Limitez la longueur, prévoyez un retry, et n'envoyez pas de données inutiles.

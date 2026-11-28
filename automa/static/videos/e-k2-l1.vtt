@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.264
+Dans cette leçon : Le mapping et les fonctions Make.
+
+00:00:05.764 --> 00:00:10.480
+Mapper, c'est relier les données d'un module aux champs d'un autre.
+
+00:00:10.480 --> 00:00:14.704
+Vous cliquez dans un champ, puis sur une pastille de donnée.
+
+00:00:14.704 --> 00:00:18.012
+Vous pouvez mélanger du texte et des pastilles.
+
+00:00:18.512 --> 00:00:23.677
+Les fonctions s'écrivent avec des points-virgules entre les arguments.
+
+00:00:23.677 --> 00:00:31.720
+Lower met en minuscules, trim enlève les espaces, if pose une condition, ifempty donne une valeur par défaut.
+
+00:00:32.220 --> 00:00:37.758
+Pour les dates, format date met en forme et add days ajoute des jours.
+
+00:00:37.758 --> 00:00:44.324
+On peut imbriquer les fonctions, et les textes se mettent entre guillemets doubles.

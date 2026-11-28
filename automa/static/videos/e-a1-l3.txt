@@ -1,0 +1,9 @@
+RGPD, confidentialité et coûts de l'IA
+
+Dans cette leçon : RGPD, confidentialité et coûts de l'IA.
+
+Une facture, un C V, un arrêt maladie contiennent des données personnelles. Avant de les envoyer à un service d'IA : minimisez, vérifiez le contrat et l'hébergement, informez les personnes.
+
+Une décision automatisée à fort impact, comme un tri de candidatures, exige une intervention humaine.
+
+Le coût dépend du volume de texte lu et écrit, multiplié par le nombre d'appels. Envoyez seulement le texte utile, utilisez un petit modèle pour classer, et réservez le grand modèle aux cas difficiles.

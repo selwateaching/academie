@@ -1,0 +1,9 @@
+Déployer, surveiller et maintenir
+
+Dans cette leçon : Déployer, surveiller et maintenir.
+
+Déployez proprement : travaillez sur une copie de test, utilisez des comptes de service qui appartiennent au client, activez après la recette, et surveillez les premiers jours.
+
+Surveillez les alertes d'erreur, les quotas et les coûts, le volume traité et le gain réel. Prévoyez un abonnement de maintenance : surveillance, corrections, mises à jour et rapport mensuel.
+
+Si tout dépend d'un compte personnel à vous, le client est bloqué le jour où vous arrêtez. Les comptes appartiennent au client.

@@ -1,0 +1,9 @@
+Cartographier un process avant d'ouvrir l'outil
+
+Dans cette leçon : Cartographier un process avant d'ouvrir l'outil.
+
+La plupart des échecs viennent d'un process mal compris, pas d'un outil mal maîtrisé. Dessinez d'abord sur papier, construisez ensuite.
+
+Six questions suffisent : quel événement démarre le process, quelles données entrent, quelles décisions sont prises, quelles actions en sortie, qui valide quoi, et que se passe-t-il quand ça échoue.
+
+Le chemin heureux, c'est quand tout se passe bien. Les exceptions, comme une pièce jointe absente ou un doublon, représentent souvent la moitié du travail. Prévoyez une route pour chacune.

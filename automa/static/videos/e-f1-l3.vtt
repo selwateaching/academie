@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.704
+Dans cette leçon : Authentification : clés API, OAuth, credentials.
+
+00:00:07.204 --> 00:00:12.656
+Pour agir à votre place, une automatisation doit prouver qu'elle y est autorisée.
+
+00:00:12.656 --> 00:00:17.772
+C'est le premier blocage des débutants, et il se résout avec trois méthodes.
+
+00:00:18.272 --> 00:00:27.296
+Une clé secrète se range toujours dans un credential, jamais dans une adresse, jamais dans un message.
+
+00:00:27.296 --> 00:00:31.720
+Le credential est chiffré et se réutilise partout.
+
+00:00:32.220 --> 00:00:40.854
+Créez un compte de service dédié, plutôt que d'utiliser le compte d'une personne : si elle part, rien ne casse.
+
+00:00:40.854 --> 00:00:43.032
+Donnez le minimum de droits.
+
+00:00:43.032 --> 00:00:48.788
+Et si une clé a fuité, révoquez-la et créez-en une nouvelle immédiatement.

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.312
+Dans cette leçon : Filtres et routeurs.
+
+00:00:05.812 --> 00:00:09.565
+Un filtre se place sur le lien entre deux modules.
+
+00:00:09.565 --> 00:00:14.368
+Il ne laisse passer que les bundles qui respectent la condition.
+
+00:00:14.368 --> 00:00:17.220
+Les autres s'arrêtent là, sans erreur.
+
+00:00:17.720 --> 00:00:22.029
+Un routeur crée plusieurs routes, chacune avec son filtre.
+
+00:00:22.029 --> 00:00:25.224
+Un bundle peut passer par plusieurs routes.
+
+00:00:25.224 --> 00:00:31.168
+La route de secours, appelée fallback, ne part que si aucune autre n'est passée.
+
+00:00:31.668 --> 00:00:39.772
+Mettez le filtre le plus tôt possible pour économiser des opérations, et prévoyez toujours une route de secours.
+
+00:00:39.772 --> 00:00:43.028
+Ainsi, aucune donnée ne disparaît en silence.

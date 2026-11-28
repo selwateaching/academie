@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.968
+Dans cette leçon : L'API d'Airtable : jeton, identifiants, requêtes.
+
+00:00:07.468 --> 00:00:21.516
+Pour appeler l'API, il vous faut trois choses : un jeton d'accès personnel avec des droits limités, l'identifiant de la base, qui commence par a p p, et le nom ou l'identifiant de la table.
+
+00:00:22.016 --> 00:00:27.166
+Get lit, Post crée, Patch modifie en partie, Delete supprime.
+
+00:00:27.166 --> 00:00:35.272
+Le jeton passe dans l'en-tête Authorization, à ranger dans un credential, jamais dans l'adresse.
+
+00:00:35.772 --> 00:00:39.232
+L'API limite le nombre de requêtes par seconde.
+
+00:00:39.232 --> 00:00:44.973
+En cas de code quatre cent vingt-neuf, espacez les appels et traitez par lots.
+
+00:00:44.973 --> 00:00:50.420
+Utilisez des filtres plutôt que de lire toute la table à chaque exécution.

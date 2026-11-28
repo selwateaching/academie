@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.456
+Dans cette leçon : Tableaux, itérateurs et agrégateurs.
+
+00:00:05.956 --> 00:00:13.099
+Parfois un module renvoie un seul bundle qui contient une liste, par exemple les trois pièces jointes d'un e-mail.
+
+00:00:13.099 --> 00:00:17.172
+Pour traiter chaque élément séparément, il faut éclater la liste.
+
+00:00:17.672 --> 00:00:23.718
+Les agrégateurs font l'inverse : plusieurs bundles deviennent un seul.
+
+00:00:23.718 --> 00:00:33.736
+L'Array aggregator fabrique un tableau, le Text aggregator un texte, le Numeric aggregator une somme ou une moyenne.
+
+00:00:34.236 --> 00:00:39.866
+Sur n8n, la plupart des nœuds traitent chaque élément automatiquement.
+
+00:00:39.866 --> 00:00:47.588
+Sur Make, les listes à l'intérieur d'un bundle demandent un Iterator, l'équivalent du Split Out.

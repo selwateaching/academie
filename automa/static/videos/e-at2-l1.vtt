@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.208
+Dans cette leçon : Les formules Airtable.
+
+00:00:04.708 --> 00:00:09.822
+Une formule calcule une valeur à partir des autres champs de la même ligne.
+
+00:00:09.822 --> 00:00:12.549
+Les champs se désignent entre accolades.
+
+00:00:12.549 --> 00:00:17.868
+Les fonctions s'écrivent en majuscules, avec des virgules entre les arguments.
+
+00:00:18.368 --> 00:00:23.033
+Une formule peut servir de drapeau lisible par Make ou n8n.
+
+00:00:23.033 --> 00:00:31.413
+Par exemple, un champ à relancer qui vaut oui quand la facture est envoyée et que l'échéance est dépassée.
+
+00:00:31.413 --> 00:00:34.576
+Le scénario n'a plus qu'à lire ce champ.
+
+00:00:35.076 --> 00:00:43.388
+Vérifiez toujours la syntaxe exacte des fonctions dans l'aide officielle d'Airtable avant de les utiliser en production.

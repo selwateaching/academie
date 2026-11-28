@@ -1,0 +1,7 @@
+Code node, dates et pièces jointes
+
+Dans cette leçon : Code node, dates et pièces jointes.
+
+Quand aucune expression ne suffit, le nœud Code permet d'écrire quelques lignes de JavaScript ou de Python. Mais l'ordre de préférence est clair : expression d'abord, Edit Fields ensuite, Code en dernier recours.
+
+Réglez le fuseau horaire du workflow, sinon un déclencheur à huit heures peut partir à une autre heure. Pour les fichiers, ils voyagent dans la propriété binary de chaque item.

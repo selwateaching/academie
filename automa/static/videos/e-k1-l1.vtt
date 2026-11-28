@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.056
+Dans cette leçon : L'éditeur Make : scénarios, modules, bundles.
+
+00:00:06.556 --> 00:00:11.351
+Dans Make, l'ensemble de l'automatisation s'appelle un scénario.
+
+00:00:11.351 --> 00:00:15.247
+Il est fait de modules, représentés par des cercles.
+
+00:00:15.247 --> 00:00:19.068
+Chaque module exécute une action d'une application.
+
+00:00:19.568 --> 00:00:22.796
+Les données circulent sous forme de bundles.
+
+00:00:22.796 --> 00:00:30.060
+Un module peut produire plusieurs bundles, et les modules suivants s'exécutent une fois par bundle.
+
+00:00:30.060 --> 00:00:35.416
+Chaque module exécuté pour chaque bundle consomme au moins une opération.
+
+00:00:35.916 --> 00:00:40.055
+Le numéro d'un module sert aussi de référence.
+
+00:00:40.055 --> 00:00:46.713
+Accolades, trois, point, montant désigne le champ montant du module trois.
+
+00:00:46.713 --> 00:00:51.572
+Pour tester sans activer, utilisez le bouton Run once.

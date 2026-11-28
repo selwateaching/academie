@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.304
+Dans cette leçon : Gérer les erreurs : retry, Continue, workflow d'erreur.
+
+00:00:07.804 --> 00:00:11.128
+Un workflow professionnel prévoit l'erreur.
+
+00:00:11.128 --> 00:00:20.172
+Trois niveaux de défense : au niveau du nœud, au niveau du workflow, et avant même l'erreur, en validant les données.
+
+00:00:20.672 --> 00:00:25.307
+Retry On Fail réessaie avec un délai, idéal pour un quota.
+
+00:00:25.307 --> 00:00:35.776
+Un Error Workflow, déclenché par un Error Trigger, prévient l'équipe avec le nom du workflow, l'erreur et le lien vers l'exécution.
+
+00:00:36.276 --> 00:00:44.108
+Ne mettez pas Continue partout pour éviter les erreurs : vous cacheriez de vraies pannes.
+
+00:00:44.108 --> 00:00:47.540
+Continuez, mais journalisez et alertez.

@@ -1,0 +1,9 @@
+Items et JSON : comment n8n fait circuler les données
+
+Dans cette leçon : Items et JSON : comment n8n fait circuler les données.
+
+Un nœud travaille sur une liste d'items. S'il en reçoit douze, la plupart des nœuds s'exécutent douze fois, automatiquement. Pas besoin de boucle pour le cas courant.
+
+Split Out transforme une liste contenue dans un item en plusieurs items. Aggregate fait l'inverse : plusieurs items deviennent un seul. Pour un e-mail récapitulatif unique, aggrégez avant d'envoyer.
+
+Si un nœud reçoit zéro item, il ne s'exécute pas et le workflow s'arrête là. Ce n'est pas une erreur, mais une notification de fin de traitement ne partirait jamais.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.512
+Dans cette leçon : RGPD, confidentialité et coûts de l'IA.
+
+00:00:07.012 --> 00:00:12.903
+Une facture, un C V, un arrêt maladie contiennent des données personnelles.
+
+00:00:12.903 --> 00:00:21.780
+Avant de les envoyer à un service d'IA : minimisez, vérifiez le contrat et l'hébergement, informez les personnes.
+
+00:00:22.280 --> 00:00:30.040
+Une décision automatisée à fort impact, comme un tri de candidatures, exige une intervention humaine.
+
+00:00:30.540 --> 00:00:36.668
+Le coût dépend du volume de texte lu et écrit, multiplié par le nombre d'appels.
+
+00:00:36.668 --> 00:00:45.860
+Envoyez seulement le texte utile, utilisez un petit modèle pour classer, et réservez le grand modèle aux cas difficiles.

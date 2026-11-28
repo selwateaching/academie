@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Dans cette leçon : Code node, dates et pièces jointes.
+
+00:00:05.500 --> 00:00:13.512
+Quand aucune expression ne suffit, le nœud Code permet d'écrire quelques lignes de JavaScript ou de Python.
+
+00:00:13.512 --> 00:00:21.300
+Mais l'ordre de préférence est clair : expression d'abord, Edit Fields ensuite, Code en dernier recours.
+
+00:00:21.800 --> 00:00:29.362
+Réglez le fuseau horaire du workflow, sinon un déclencheur à huit heures peut partir à une autre heure.
+
+00:00:29.362 --> 00:00:34.648
+Pour les fichiers, ils voyagent dans la propriété binary de chaque item.

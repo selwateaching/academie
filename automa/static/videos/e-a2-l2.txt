@@ -1,0 +1,9 @@
+Prompts structurés et sorties JSON fiables
+
+Dans cette leçon : Prompts structurés et sorties JSON fiables.
+
+Un bon prompt de scénario contient un rôle, un contexte, une tâche unique, un format de sortie précis, des règles, et un à trois exemples.
+
+Si la réponse arrive sous forme de texte, lisez le Jason avec JSON point parse, puis un point et le nom du champ.
+
+Validez toujours la sortie : le montant est-il un nombre, la date est-elle valide. Sinon, orientez vers une vérification humaine. Versionnez vos prompts et testez-les sur des cas difficiles.

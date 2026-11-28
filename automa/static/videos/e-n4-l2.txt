@@ -1,0 +1,7 @@
+Sous-workflows et organisation
+
+Dans cette leçon : Sous-workflows et organisation.
+
+Un workflow de quarante nœuds est illisible. Découpez en sous-workflows réutilisables, appelés avec le nœud Execute Workflow : notifier l'équipe, normaliser une facture, écrire dans un journal.
+
+Adoptez une convention de nom, des étiquettes par service, une note de documentation, et exportez régulièrement en Jason. Testez toujours une modification sur une copie.

@@ -1,0 +1,9 @@
+Premier scénario : formulaire, Google Sheets, e-mail
+
+Dans cette leçon : Premier scénario : formulaire, Google Sheets, e-mail.
+
+Un employé remplit un formulaire de demande de matériel. Nous voulons enregistrer la demande dans un tableau, puis confirmer par e-mail.
+
+On ajoute d'abord le déclencheur, en choisissant de démarrer à partir de maintenant pour ne pas traiter l'ancien. On exécute une fois pour obtenir un bundle de test. Ensuite on ajoute le module d'ajout de ligne, et on clique dans chaque colonne pour choisir la donnée.
+
+Quand tout fonctionne, on règle la planification, puis on passe l'interrupteur sur On. N'activez jamais avant d'avoir vu un test réussi de bout en bout.

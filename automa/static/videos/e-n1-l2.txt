@@ -1,0 +1,9 @@
+Premier workflow : formulaire, Google Sheets, e-mail
+
+Dans cette leçon : Premier workflow : formulaire, Google Sheets, e-mail.
+
+Un employé remplit un formulaire de demande de matériel. Nous enregistrons la demande dans un tableau, puis nous confirmons par e-mail.
+
+On ajoute le déclencheur, on le teste avec le formulaire, puis on ajoute l'écriture dans Sheets en glissant les champs depuis la colonne Input. Pour l'e-mail, on lit le champ adresse avec une expression.
+
+Renommez chaque nœud avec un nom parlant, testez pas à pas, et n'activez qu'après un test réussi de bout en bout.

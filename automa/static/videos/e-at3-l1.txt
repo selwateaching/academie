@@ -1,0 +1,9 @@
+Les automatisations natives d'Airtable
+
+Dans cette leçon : Les automatisations natives d'Airtable.
+
+Une automatisation Airtable se compose d'un déclencheur et d'actions. Le déclencheur peut être un enregistrement créé, mis à jour, ou qui correspond à des conditions, une heure planifiée, un formulaire envoyé ou un webhook reçu.
+
+Le natif suffit pour du simple et interne. Dès qu'il faut plusieurs outils externes, des routeurs, de l'intelligence artificielle ou une gestion d'erreurs avancée, passez par Make ou n8n.
+
+Un bon réflexe : Airtable garde l'état, avec les statuts et les dates. Make ou n8n agissent, puis mettent à jour cet état à la fin.

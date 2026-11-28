@@ -1,0 +1,9 @@
+Formulaires et interfaces
+
+Dans cette leçon : Formulaires et interfaces.
+
+Une vue formulaire transforme une table en formulaire. Vous choisissez les champs, les marquez obligatoires, ajoutez des conditions d'affichage et personnalisez le message de confirmation.
+
+Chaque envoi crée un enregistrement : c'est un déclencheur parfait pour Make ou n8n. Mieux vaut valider à la saisie que corriger après.
+
+Avec Interface Designer, vous créez des écrans sur mesure : listes, détails, graphiques, boutons. Chaque personne ne voit que ce dont elle a besoin.

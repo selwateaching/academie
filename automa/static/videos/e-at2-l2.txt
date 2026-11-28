@@ -1,0 +1,9 @@
+Vues, filtres, tri et regroupements
+
+Dans cette leçon : Vues, filtres, tri et regroupements.
+
+Une vue montre les mêmes enregistrements autrement, sans copier les données. La grille est le tableau classique. Le kanban affiche des colonnes par statut. Le calendrier se base sur une date. Le formulaire collecte des données. La galerie présente des fiches visuelles.
+
+Une vue filtrée, par exemple Factures à relancer, devient une source parfaite pour une automatisation. Le scénario lit simplement cette vue, et la règle de sélection reste visible et modifiable par l'équipe.
+
+Attention : masquer un champ dans une vue ne protège pas une donnée confidentielle. Pour cela, réglez les droits d'accès.

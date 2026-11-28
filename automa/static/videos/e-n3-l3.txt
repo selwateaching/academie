@@ -1,0 +1,9 @@
+Schedule, Wait et approbations humaines
+
+Dans cette leçon : Schedule, Wait et approbations humaines.
+
+Le Schedule Trigger démarre à heure fixe : relances de factures, rapports hebdomadaires, rappels de contrats. Le nœud Wait met le workflow en pause, pour une durée, une date, ou jusqu'à un appel externe.
+
+Pour une approbation, utilisez Send and Wait for Response : un message avec des boutons Approuver ou Refuser, le workflow attend, puis un IF oriente la suite. Prévoyez un délai maximum, avec relance ou escalade.
+
+Mettre un humain dans la boucle pour les actions irréversibles ou sensibles est un signe de maturité, pas de faiblesse.

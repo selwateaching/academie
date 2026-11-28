@@ -1,0 +1,9 @@
+Extraire, classer, résumer : l'IA comme brique de scénario
+
+Dans cette leçon : Extraire, classer, résumer : l'IA comme brique de scénario.
+
+L'intelligence artificielle est rentable dans un scénario pour trois usages : extraire des champs d'un document, classer par catégorie pour orienter la suite, et résumer ou rédiger.
+
+Demandez une sortie structurée, avec des clés précises, une température basse, une liste fermée de catégories, et validez le résultat. Si une information est absente, le modèle doit répondre null et ne rien inventer.
+
+Une extraction douteuse ou un montant élevé passe par une validation humaine. L'IA prépare, la personne décide sur les cas sensibles.

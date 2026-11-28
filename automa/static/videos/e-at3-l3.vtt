@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.256
+Dans cette leçon : Brancher Airtable sur Make et n8n sans doublons.
+
+00:00:07.756 --> 00:00:13.941
+Un déclencheur peut partir deux fois, par exemple après une reprise sur erreur.
+
+00:00:13.941 --> 00:00:19.812
+Pour que le résultat reste le même, il faut rendre l'opération idempotente.
+
+00:00:20.312 --> 00:00:27.351
+Cherchez d'abord l'enregistrement par une clé unique, comme l'e-mail ou le numéro de facture.
+
+00:00:27.351 --> 00:00:31.514
+Créez seulement s'il n'existe pas, sinon mettez à jour.
+
+00:00:31.514 --> 00:00:34.768
+Puis marquez l'enregistrement comme traité.
+
+00:00:35.268 --> 00:00:42.757
+Pour renseigner un champ lié, utilisez l'identifiant de l'enregistrement trouvé par la recherche.
+
+00:00:42.757 --> 00:00:49.628
+Et limitez les lectures avec une vue ou une formule de filtre pour économiser des appels.

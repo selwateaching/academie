@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.120
+Dans cette leçon : Déclencheur, actions et données.
+
+00:00:05.620 --> 00:00:15.357
+Toute automatisation tient en une phrase : un déclencheur, des actions, et des données qui circulent de l'un à l'autre.
+
+00:00:15.357 --> 00:00:17.484
+Voyons un exemple concret.
+
+00:00:17.984 --> 00:00:21.385
+Il existe trois familles de déclencheurs.
+
+00:00:21.385 --> 00:00:24.869
+Le déclencheur planifié part à heure fixe.
+
+00:00:24.869 --> 00:00:30.012
+Le webhook part instantanément quand un autre outil l'appelle.
+
+00:00:30.012 --> 00:00:36.400
+Et le sondage vérifie régulièrement s'il y a du nouveau, avec un petit délai.
+
+00:00:36.900 --> 00:00:51.068
+Les briques, elles, se rangent aussi en trois familles : les applications, qui parlent à un outil, la logique, qui décide ou répète, et les outils, qui transforment les données.
+
+00:00:51.568 --> 00:00:58.085
+Retenez une règle d'or : on n'automatise que ce que l'on sait faire à la main.
+
+00:00:58.085 --> 00:01:05.520
+Si vous ne savez pas décrire les étapes sur papier, l'outil ne le fera pas à votre place.

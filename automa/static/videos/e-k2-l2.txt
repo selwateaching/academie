@@ -1,0 +1,9 @@
+Tableaux, itérateurs et agrégateurs
+
+Dans cette leçon : Tableaux, itérateurs et agrégateurs.
+
+Parfois un module renvoie un seul bundle qui contient une liste, par exemple les trois pièces jointes d'un e-mail. Pour traiter chaque élément séparément, il faut éclater la liste.
+
+Les agrégateurs font l'inverse : plusieurs bundles deviennent un seul. L'Array aggregator fabrique un tableau, le Text aggregator un texte, le Numeric aggregator une somme ou une moyenne.
+
+Sur n8n, la plupart des nœuds traitent chaque élément automatiquement. Sur Make, les listes à l'intérieur d'un bundle demandent un Iterator, l'équivalent du Split Out.

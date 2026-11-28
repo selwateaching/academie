@@ -1,0 +1,9 @@
+L'éditeur Make : scénarios, modules, bundles
+
+Dans cette leçon : L'éditeur Make : scénarios, modules, bundles.
+
+Dans Make, l'ensemble de l'automatisation s'appelle un scénario. Il est fait de modules, représentés par des cercles. Chaque module exécute une action d'une application.
+
+Les données circulent sous forme de bundles. Un module peut produire plusieurs bundles, et les modules suivants s'exécutent une fois par bundle. Chaque module exécuté pour chaque bundle consomme au moins une opération.
+
+Le numéro d'un module sert aussi de référence. Accolades, trois, point, montant désigne le champ montant du module trois. Pour tester sans activer, utilisez le bouton Run once.

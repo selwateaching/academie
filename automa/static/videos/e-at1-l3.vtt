@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.008
+Dans cette leçon : Relations entre tables : lier, rechercher, cumuler.
+
+00:00:06.508 --> 00:00:15.194
+Au lieu de recopier Dupont SARL dans chaque commande, on lie la commande à la fiche client.
+
+00:00:15.194 --> 00:00:21.876
+Le nom n'existe qu'à un seul endroit, et on le corrige une seule fois.
+
+00:00:22.376 --> 00:00:24.938
+Trois champs exploitent les liens.
+
+00:00:24.938 --> 00:00:26.823
+Le lien crée la relation.
+
+00:00:26.823 --> 00:00:35.038
+La recherche, ou lookup, affiche dans la commande une information de la fiche liée, comme l'e-mail du client.
+
+00:00:35.038 --> 00:00:41.896
+Le cumul, ou rollup, calcule à partir des lignes liées, par exemple le total des commandes.
+
+00:00:42.396 --> 00:00:54.164
+Dans une API ou un scénario, un champ lié se renseigne avec l'identifiant de l'enregistrement, qui commence par r e c, et pas avec son nom.

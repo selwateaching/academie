@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.664
+Dans cette leçon : Variables, Set Multiple Variables et Data stores.
+
+00:00:08.164 --> 00:00:13.745
+Une variable calcule une valeur une fois et la réutilise dans la suite du scénario.
+
+00:00:13.745 --> 00:00:22.620
+Placez après le déclencheur un module qui standardise les noms de champs : si la source change, vous ne corrigez qu'un seul endroit.
+
+00:00:23.120 --> 00:00:27.274
+Un data store est une petite base de données interne.
+
+00:00:27.274 --> 00:00:35.032
+Il garde la mémoire entre deux exécutions : factures déjà traitées, compteurs, états d'approbation.
+
+00:00:35.532 --> 00:00:42.762
+Si des collègues doivent voir et corriger les données à la main, un tableur est plus adapté.
+
+00:00:42.762 --> 00:00:47.084
+Le data store convient à la mémoire purement technique.

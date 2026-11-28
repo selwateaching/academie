@@ -1,0 +1,9 @@
+Les formules Airtable
+
+Dans cette leçon : Les formules Airtable.
+
+Une formule calcule une valeur à partir des autres champs de la même ligne. Les champs se désignent entre accolades. Les fonctions s'écrivent en majuscules, avec des virgules entre les arguments.
+
+Une formule peut servir de drapeau lisible par Make ou n8n. Par exemple, un champ à relancer qui vaut oui quand la facture est envoyée et que l'échéance est dépassée. Le scénario n'a plus qu'à lire ce champ.
+
+Vérifiez toujours la syntaxe exacte des fonctions dans l'aide officielle d'Airtable avant de les utiliser en production.

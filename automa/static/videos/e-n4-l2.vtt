@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.256
+Dans cette leçon : Sous-workflows et organisation.
+
+00:00:04.756 --> 00:00:08.047
+Un workflow de quarante nœuds est illisible.
+
+00:00:08.047 --> 00:00:19.116
+Découpez en sous-workflows réutilisables, appelés avec le nœud Execute Workflow : notifier l'équipe, normaliser une facture, écrire dans un journal.
+
+00:00:19.616 --> 00:00:29.094
+Adoptez une convention de nom, des étiquettes par service, une note de documentation, et exportez régulièrement en Jason.
+
+00:00:29.094 --> 00:00:32.776
+Testez toujours une modification sur une copie.

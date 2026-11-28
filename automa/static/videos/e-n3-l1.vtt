@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.160
+Dans cette leçon : Gmail, Google Sheets et Drive : le trio administratif.
+
+00:00:07.660 --> 00:00:17.268
+Avec Gmail, utilisez un libellé dédié comme filtre, et marquez l'e-mail comme traité à la fin pour éviter un double traitement.
+
+00:00:17.768 --> 00:00:27.746
+Avec Sheets, l'opération Append or Update Row met à jour si la clé existe, sinon elle ajoute : une excellente protection contre les doublons.
+
+00:00:27.746 --> 00:00:33.832
+Ciblez une ligne par une colonne clé, jamais par son numéro, qui change quand on trie.
+
+00:00:34.332 --> 00:00:40.624
+Avec Drive, nommez les fichiers de façon normalisée : date, fournisseur, numéro.
+
+00:00:40.624 --> 00:00:44.084
+On les retrouve, et on détecte les doublons.

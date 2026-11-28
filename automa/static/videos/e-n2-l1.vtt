@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.608
+Dans cette leçon : Items et JSON : comment n8n fait circuler les données.
+
+00:00:07.108 --> 00:00:09.791
+Un nœud travaille sur une liste d'items.
+
+00:00:09.791 --> 00:00:15.358
+S'il en reçoit douze, la plupart des nœuds s'exécutent douze fois, automatiquement.
+
+00:00:15.358 --> 00:00:18.108
+Pas besoin de boucle pour le cas courant.
+
+00:00:18.608 --> 00:00:24.527
+Split Out transforme une liste contenue dans un item en plusieurs items.
+
+00:00:24.527 --> 00:00:29.623
+Aggregate fait l'inverse : plusieurs items deviennent un seul.
+
+00:00:29.623 --> 00:00:34.720
+Pour un e-mail récapitulatif unique, aggrégez avant d'envoyer.
+
+00:00:35.220 --> 00:00:40.874
+Si un nœud reçoit zéro item, il ne s'exécute pas et le workflow s'arrête là.
+
+00:00:40.874 --> 00:00:47.420
+Ce n'est pas une erreur, mais une notification de fin de traitement ne partirait jamais.

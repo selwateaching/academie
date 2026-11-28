@@ -1,0 +1,9 @@
+Agents IA et garde-fous
+
+Dans cette leçon : Agents IA et garde-fous.
+
+Un workflow déterministe suit des étapes que vous avez décidées : prévisible et facile à auditer. Un agent choisit lui-même ses outils : plus souple, mais moins prévisible. Pour l'administratif, préférez le workflow.
+
+Un agent doit avoir peu d'outils, en lecture d'abord, une validation humaine avant toute action sensible, des limites de durée et de coût, et un journal de ce qu'il fait.
+
+Attention à l'injection de prompt : un e-mail peut contenir des instructions malveillantes. Traitez tout contenu externe comme non fiable.

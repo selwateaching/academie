@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.320
+Dans cette leçon : IF, Switch, Merge, Edit Fields.
+
+00:00:06.820 --> 00:00:10.420
+Le nœud IF a deux sorties, vrai et faux.
+
+00:00:10.420 --> 00:00:14.741
+Switch en a plusieurs, plus une sortie Fallback.
+
+00:00:14.741 --> 00:00:24.372
+Configurez toujours la sortie par défaut : un item qui ne rentre dans aucune case disparaîtrait sans bruit.
+
+00:00:24.872 --> 00:00:31.513
+Merge combine deux flux : à la suite, par position, ou par champ commun, comme une jointure.
+
+00:00:31.513 --> 00:00:37.072
+Edit Fields crée, renomme ou supprime des champs, et garde seulement l'utile.
+
+00:00:37.572 --> 00:00:43.243
+Un seul Edit Fields après le déclencheur standardise les noms de champs.
+
+00:00:43.243 --> 00:00:48.284
+Si l'outil source change, vous ne corrigez qu'à un seul endroit.

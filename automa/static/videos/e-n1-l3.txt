@@ -1,0 +1,9 @@
+Tester, épingler des données, activer
+
+Dans cette leçon : Tester, épingler des données, activer.
+
+Execute step lance un seul nœud. Pin data fige la sortie d'un nœud : vous retravaillez la suite sans rappeler l'outil, donc sans envoyer de vrai e-mail ni consommer de quota.
+
+Un webhook a deux adresses. L'adresse de test n'écoute que quand vous cliquez sur Listen. L'adresse de production n'est active que lorsque le workflow est actif. Un oubli classique : appeler la mauvaise.
+
+Après une panne chez un outil externe, vous pouvez rejouer une exécution échouée depuis l'onglet Executions. Attention aux doublons si une partie des actions a déjà eu lieu.

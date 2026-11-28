@@ -1,0 +1,9 @@
+Variables, Set Multiple Variables et Data stores
+
+Dans cette leçon : Variables, Set Multiple Variables et Data stores.
+
+Une variable calcule une valeur une fois et la réutilise dans la suite du scénario. Placez après le déclencheur un module qui standardise les noms de champs : si la source change, vous ne corrigez qu'un seul endroit.
+
+Un data store est une petite base de données interne. Il garde la mémoire entre deux exécutions : factures déjà traitées, compteurs, états d'approbation.
+
+Si des collègues doivent voir et corriger les données à la main, un tableur est plus adapté. Le data store convient à la mémoire purement technique.

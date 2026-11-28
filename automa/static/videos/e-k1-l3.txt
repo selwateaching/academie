@@ -1,0 +1,9 @@
+Planification, opérations et crédits
+
+Dans cette leçon : Planification, opérations et crédits.
+
+Un scénario démarre de deux façons : par planification, avec un sondage à intervalle régulier, ou de façon instantanée, avec un webhook.
+
+Chaque module exécuté par bundle consomme au moins une opération. Un déclencheur en sondage en consomme une à chaque vérification, même sans nouveauté. Un scénario de cinq modules qui traite cent bundles consomme environ cinq cents opérations.
+
+Pour réduire la consommation, mettez un filtre le plus tôt possible, préférez les déclencheurs instantanés, agrégez avant d'envoyer, et espacez les planifications quand le délai n'est pas critique.

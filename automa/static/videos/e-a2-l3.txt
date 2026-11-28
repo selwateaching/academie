@@ -1,0 +1,9 @@
+Agents IA : outils, mémoire et validation humaine
+
+Dans cette leçon : Agents IA : outils, mémoire et validation humaine.
+
+Un agent combine un modèle, qui raisonne, des outils, qui sont les actions autorisées, et une mémoire. Le modèle n'a pas de mémoire entre deux appels : une mémoire durable se stocke dans une table Airtable ou une base de données.
+
+Pour un agent qui prépare des réponses aux clients, donnez-lui des outils en lecture et la rédaction de brouillons. Retirez tout outil financier ou destructeur, comme rembourser ou supprimer.
+
+Si un workflow classique résout le problème, préférez-le : plus prévisible, moins cher, plus facile à auditer.

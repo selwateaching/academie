@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.456
+Dans cette leçon : Tester, épingler des données, activer.
+
+00:00:05.956 --> 00:00:08.577
+Execute step lance un seul nœud.
+
+00:00:08.577 --> 00:00:20.124
+Pin data fige la sortie d'un nœud : vous retravaillez la suite sans rappeler l'outil, donc sans envoyer de vrai e-mail ni consommer de quota.
+
+00:00:20.624 --> 00:00:22.670
+Un webhook a deux adresses.
+
+00:00:22.670 --> 00:00:27.291
+L'adresse de test n'écoute que quand vous cliquez sur Listen.
+
+00:00:27.291 --> 00:00:32.670
+L'adresse de production n'est active que lorsque le workflow est actif.
+
+00:00:32.670 --> 00:00:35.776
+Un oubli classique : appeler la mauvaise.
+
+00:00:36.276 --> 00:00:45.956
+Après une panne chez un outil externe, vous pouvez rejouer une exécution échouée depuis l'onglet Executions.
+
+00:00:45.956 --> 00:00:51.692
+Attention aux doublons si une partie des actions a déjà eu lieu.

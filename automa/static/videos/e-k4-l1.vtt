@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Dans cette leçon : Gérer les erreurs : Ignore, Resume, Commit, Rollback, Break.
+
+00:00:08.500 --> 00:00:12.203
+Make propose cinq gestionnaires d'erreur.
+
+00:00:12.203 --> 00:00:15.365
+Ignore passe l'erreur sous silence.
+
+00:00:15.365 --> 00:00:19.881
+Resume la remplace par une valeur de substitution.
+
+00:00:19.881 --> 00:00:22.772
+Commit valide ce qui a été fait.
+
+00:00:22.772 --> 00:00:24.217
+Rollback annule.
+
+00:00:24.217 --> 00:00:29.004
+Break met le bundle en attente et réessaie plus tard.
+
+00:00:29.504 --> 00:00:34.663
+Break est le plus utile pour une interface momentanément indisponible.
+
+00:00:34.663 --> 00:00:44.464
+Activez le stockage des exécutions incomplètes : les bundles en échec sont conservés, réessayés, puis visibles pour relance manuelle.
+
+00:00:44.964 --> 00:00:53.607
+Associez toujours un gestionnaire à une notification, pour être prévenu avec le nom du scénario et le message d'erreur.
+
+00:00:53.607 --> 00:00:56.876
+Une panne silencieuse est la pire des pannes.

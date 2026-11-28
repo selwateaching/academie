@@ -1,0 +1,9 @@
+Chaînage, webhooks et scénarios enfants
+
+Dans cette leçon : Chaînage, webhooks et scénarios enfants.
+
+Un webhook personnalisé crée une adresse. Pour que Make découvre la structure des données, lancez Run once, puis envoyez un premier appel d'exemple.
+
+Le module Webhook response renvoie une réponse à l'appelant, avec un statut et un corps. C'est indispensable pour une interface interne.
+
+Ne laissez jamais une adresse de webhook publique sans contrôle : ajoutez un secret en en-tête, vérifié par un filtre au début du scénario, ou une restriction d'adresse IP.

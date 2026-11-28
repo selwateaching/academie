@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Dans cette leçon : Planification, opérations et crédits.
+
+00:00:05.500 --> 00:00:16.548
+Un scénario démarre de deux façons : par planification, avec un sondage à intervalle régulier, ou de façon instantanée, avec un webhook.
+
+00:00:17.048 --> 00:00:21.957
+Chaque module exécuté par bundle consomme au moins une opération.
+
+00:00:21.957 --> 00:00:28.376
+Un déclencheur en sondage en consomme une à chaque vérification, même sans nouveauté.
+
+00:00:28.376 --> 00:00:35.248
+Un scénario de cinq modules qui traite cent bundles consomme environ cinq cents opérations.
+
+00:00:35.748 --> 00:00:49.412
+Pour réduire la consommation, mettez un filtre le plus tôt possible, préférez les déclencheurs instantanés, agrégez avant d'envoyer, et espacez les planifications quand le délai n'est pas critique.

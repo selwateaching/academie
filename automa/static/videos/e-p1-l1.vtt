@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.912
+Dans cette leçon : Le rendez-vous de découverte et le cahier des charges.
+
+00:00:06.412 --> 00:00:11.196
+Un client ne dit jamais : je veux un scénario avec un routeur.
+
+00:00:11.196 --> 00:00:15.362
+Il dit : je perds des heures à ressaisir mes factures.
+
+00:00:15.362 --> 00:00:20.532
+Votre travail est de transformer ce problème en cahier des charges.
+
+00:00:21.032 --> 00:00:25.830
+Au rendez-vous, faites dérouler le process actuel étape par étape.
+
+00:00:25.830 --> 00:00:39.496
+Demandez qui fait quoi, quel volume, combien de temps, ce qui se passe quand ça rate, quelles données sont manipulées, quels outils sont accessibles, et comment on reconnaîtra la réussite.
+
+00:00:39.996 --> 00:00:52.574
+Le cahier des charges tient en une ou deux pages : objectif mesurable, périmètre inclus et surtout exclu, process cible, validations humaines, tests, maintenance.
+
+00:00:52.574 --> 00:00:56.612
+Un périmètre flou est la première cause de dérapage.

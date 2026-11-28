@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.320
+Dans cette leçon : Sécurité, auto-hébergement et sauvegardes.
+
+00:00:06.820 --> 00:00:19.740
+n8n existe en version cloud, sans installation, ou auto-hébergée, où vos données restent chez vous mais où vous gérez sécurité, mises à jour et sauvegardes.
+
+00:00:20.240 --> 00:00:36.544
+En production auto-hébergée : H T T P S obligatoire, base PostgreSQL, clé de chiffrement sauvegardée séparément, sauvegardes automatiques avec restauration testée, mises à jour planifiées, et purge régulière des exécutions.
+
+00:00:37.044 --> 00:00:42.197
+Sans la clé de chiffrement, les credentials enregistrés sont perdus.
+
+00:00:42.197 --> 00:00:46.364
+Une sauvegarde jamais restaurée n'est qu'une hypothèse.

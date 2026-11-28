@@ -1,0 +1,9 @@
+Contrat, RGPD et responsabilités
+
+Dans cette leçon : Contrat, RGPD et responsabilités.
+
+Cette leçon est une introduction pédagogique, pas un avis juridique. Pour vos contrats, consultez un juriste.
+
+Quand vous traitez des données personnelles pour le compte de votre client, vous êtes en général sous-traitant. Le client décide du pourquoi, vous exécutez selon ses instructions. Cela implique souvent un accord de sous-traitance.
+
+Un contrat prévoit le périmètre, la recette, les délais, la propriété des scénarios, la confidentialité, la responsabilité, la maintenance et la restitution des accès à la fin. Vos attestations de formation sont internes : ce ne sont pas des certifications reconnues par l'État.

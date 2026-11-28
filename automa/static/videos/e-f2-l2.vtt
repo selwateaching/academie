@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.408
+Dans cette leçon : Cartographier un process avant d'ouvrir l'outil.
+
+00:00:05.908 --> 00:00:12.094
+La plupart des échecs viennent d'un process mal compris, pas d'un outil mal maîtrisé.
+
+00:00:12.094 --> 00:00:15.660
+Dessinez d'abord sur papier, construisez ensuite.
+
+00:00:16.160 --> 00:00:29.560
+Six questions suffisent : quel événement démarre le process, quelles données entrent, quelles décisions sont prises, quelles actions en sortie, qui valide quoi, et que se passe-t-il quand ça échoue.
+
+00:00:30.060 --> 00:00:33.907
+Le chemin heureux, c'est quand tout se passe bien.
+
+00:00:33.907 --> 00:00:41.910
+Les exceptions, comme une pièce jointe absente ou un doublon, représentent souvent la moitié du travail.
+
+00:00:41.910 --> 00:00:44.372
+Prévoyez une route pour chacune.

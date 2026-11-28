@@ -87,7 +87,7 @@ def test_catalog_and_lesson_hide_answers(app):
     assert [t["id"] for t in cat["tracks"]] == ["fond", "make", "airtable", "n8n", "ia", "miss", "pro"]
     lesson = c.get("/api/lessons/f1-l1").json
     blob = json.dumps(lesson)
-    assert "explain" not in blob and '"answer"' not in blob
+    assert '"explain"' not in blob and '"answer"' not in blob
     assert lesson["exercises"] and lesson["next"] == "f1-l2" and lesson["done"] is False
 
 

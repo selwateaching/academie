@@ -1,0 +1,9 @@
+Brancher Airtable sur Make et n8n sans doublons
+
+Dans cette leçon : Brancher Airtable sur Make et n8n sans doublons.
+
+Un déclencheur peut partir deux fois, par exemple après une reprise sur erreur. Pour que le résultat reste le même, il faut rendre l'opération idempotente.
+
+Cherchez d'abord l'enregistrement par une clé unique, comme l'e-mail ou le numéro de facture. Créez seulement s'il n'existe pas, sinon mettez à jour. Puis marquez l'enregistrement comme traité.
+
+Pour renseigner un champ lié, utilisez l'identifiant de l'enregistrement trouvé par la recherche. Et limitez les lectures avec une vue ou une formule de filtre pour économiser des appels.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.448
+Dans cette leçon : Extraire, classer, résumer : l'IA comme brique de scénario.
+
+00:00:07.948 --> 00:00:22.308
+L'intelligence artificielle est rentable dans un scénario pour trois usages : extraire des champs d'un document, classer par catégorie pour orienter la suite, et résumer ou rédiger.
+
+00:00:22.808 --> 00:00:32.536
+Demandez une sortie structurée, avec des clés précises, une température basse, une liste fermée de catégories, et validez le résultat.
+
+00:00:32.536 --> 00:00:38.416
+Si une information est absente, le modèle doit répondre null et ne rien inventer.
+
+00:00:38.916 --> 00:00:45.137
+Une extraction douteuse ou un montant élevé passe par une validation humaine.
+
+00:00:45.137 --> 00:00:49.580
+L'IA prépare, la personne décide sur les cas sensibles.

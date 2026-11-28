@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Dans cette leçon : Webhook et HTTP Request.
+
+00:00:05.500 --> 00:00:08.255
+Le nœud Webhook génère une adresse.
+
+00:00:08.255 --> 00:00:17.544
+Choisissez la méthode, et si la réponse part tout de suite, ou à la fin du traitement avec le nœud Respond to Webhook.
+
+00:00:17.544 --> 00:00:20.220
+Les données reçues sont dans body.
+
+00:00:20.720 --> 00:00:30.543
+Sécurisez le webhook avec une authentification, par en-tête ou basique, et partagez le secret seulement avec l'appelant.
+
+00:00:30.543 --> 00:00:35.536
+Une adresse non protégée peut être appelée par n'importe qui.
+
+00:00:36.036 --> 00:00:39.992
+Le nœud HTTP Request appelle n'importe quelle API.
+
+00:00:39.992 --> 00:00:50.039
+Choisissez la méthode, l'adresse, l'authentification par credential, et activez la pagination si l'API renvoie plusieurs pages.
+
+00:00:50.039 --> 00:00:55.340
+Vous pouvez même coller une commande curl pour pré-remplir le nœud.

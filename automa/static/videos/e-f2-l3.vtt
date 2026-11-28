@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.968
+Dans cette leçon : Calculer le ROI et choisir n8n ou Make.
+
+00:00:07.468 --> 00:00:16.518
+Le calcul qui convainc une direction : occurrences par mois, fois minutes économisées, fois coût horaire, divisé par soixante.
+
+00:00:16.518 --> 00:00:23.916
+Par exemple deux cents factures, six minutes, trente-cinq euros de l'heure : sept cents euros par mois.
+
+00:00:24.416 --> 00:00:30.196
+n8n se facture à l'exécution du workflow entier et peut s'auto-héberger.
+
+00:00:30.196 --> 00:00:35.093
+Make se facture à l'opération : chaque module exécuté compte.
+
+00:00:35.093 --> 00:00:43.120
+Make est très visuel et accessible, n8n est plus technique mais plus économique sur de gros volumes.
+
+00:00:43.620 --> 00:00:46.680
+Beaucoup d'entreprises utilisent les deux.
+
+00:00:46.680 --> 00:00:50.468
+Ce parcours vous apprend à passer de l'un à l'autre.

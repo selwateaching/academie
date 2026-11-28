@@ -1,0 +1,11 @@
+API, webhook et JSON en dix minutes
+
+Dans cette leçon : API, webhook et JSON en dix minutes.
+
+Une API est la porte d'entrée qu'un outil ouvre aux demandes automatiques. Les connecteurs l'utilisent pour vous. Quand il n'y a pas de connecteur, on appelle l'API soi-même avec le module HTTP.
+
+Quatre verbes à connaître. Get pour lire. Post pour créer ou envoyer. Put et Patch pour modifier. Et Delete pour supprimer. La réponse porte un code : deux cent, c'est bon. Quatre cent un, vous n'êtes pas authentifié. Quatre cent quatre, introuvable. Quatre cent vingt-neuf, trop de requêtes.
+
+Un webhook est une adresse que vous donnez à un autre outil. Quand quelque chose arrive chez lui, il appelle cette adresse avec les données. Votre scénario démarre tout de suite, sans sondage.
+
+Les données circulent au format Jason. Les accolades désignent un objet, les crochets une liste. Pour atteindre le pays du fournisseur, on suit le chemin : fournisseur, point, pays.

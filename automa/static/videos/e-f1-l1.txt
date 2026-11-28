@@ -1,0 +1,11 @@
+Déclencheur, actions et données
+
+Dans cette leçon : Déclencheur, actions et données.
+
+Toute automatisation tient en une phrase : un déclencheur, des actions, et des données qui circulent de l'un à l'autre. Voyons un exemple concret.
+
+Il existe trois familles de déclencheurs. Le déclencheur planifié part à heure fixe. Le webhook part instantanément quand un autre outil l'appelle. Et le sondage vérifie régulièrement s'il y a du nouveau, avec un petit délai.
+
+Les briques, elles, se rangent aussi en trois familles : les applications, qui parlent à un outil, la logique, qui décide ou répète, et les outils, qui transforment les données.
+
+Retenez une règle d'or : on n'automatise que ce que l'on sait faire à la main. Si vous ne savez pas décrire les étapes sur papier, l'outil ne le fera pas à votre place.

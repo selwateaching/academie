@@ -1,0 +1,9 @@
+Authentification : clés API, OAuth, credentials
+
+Dans cette leçon : Authentification : clés API, OAuth, credentials.
+
+Pour agir à votre place, une automatisation doit prouver qu'elle y est autorisée. C'est le premier blocage des débutants, et il se résout avec trois méthodes.
+
+Une clé secrète se range toujours dans un credential, jamais dans une adresse, jamais dans un message. Le credential est chiffré et se réutilise partout.
+
+Créez un compte de service dédié, plutôt que d'utiliser le compte d'une personne : si elle part, rien ne casse. Donnez le minimum de droits. Et si une clé a fuité, révoquez-la et créez-en une nouvelle immédiatement.
