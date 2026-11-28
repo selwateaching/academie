@@ -4,9 +4,13 @@ Dans cette leçon : Authentification : clés API, OAuth, credentials.
 
 Imaginez que votre automatisation soit un employé qui doit entrer dans l'immeuble d'un outil, par exemple Gmail ou un service d'intelligence artificielle. À l'entrée, il doit montrer un badge. Ce badge numérique s'appelle une clé A P I.
 
-Cette clé, vous ne l'inventez pas : c'est le service qui vous la remet, depuis votre compte. Vous vous connectez sur son site. Vous cherchez une page qui s'appelle A P I keys, ou clés A P I, ou parfois Developers. Et un bouton vous fabrique une nouvelle clé.
+Cette clé, vous ne l'inventez pas : c'est le service qui vous la remet, depuis votre compte. Vous vous connectez sur son site, vous cherchez une page qui s'appelle A P I keys, ou clés A P I, ou parfois Developers, et un bouton vous fabrique une nouvelle clé.
 
-Voici à quoi cela ressemble, en version simplifiée : chaque service a sa propre présentation, mais on retrouve toujours les mêmes éléments. Un : vous cliquez sur le bouton qui crée une nouvelle clé. Deux : vous lui donnez un nom que vous reconnaîtrez, par exemple le nom de votre projet. Trois : le service affiche la clé, une longue suite de lettres et de chiffres, et vous cliquez sur Copier. Quatre : attention, la clé ne s'affiche qu'une seule fois. Si vous fermez la page sans la copier, il faudra en créer une autre.
+Voici la vraie page des clés A P I d'OpenAI. Un : ce bouton crée une nouvelle clé secrète. Deux : une fois créée, la clé n'est plus jamais montrée en entier, seuls les derniers caractères restent visibles. Trois : la colonne Dernière utilisation vous aide à repérer les clés qui ne servent plus. Quatre : la corbeille supprime une clé, c'est ainsi qu'on la révoque.
+
+Quand vous cliquez sur ce bouton, une fenêtre s'ouvre, ici reproduite en schéma. Un : choisissez à qui appartient la clé, à vous, ou à un compte de service. Une clé liée à votre utilisateur est désactivée si vous quittez l'organisation. Deux : donnez-lui un nom que vous reconnaîtrez. Trois : si possible, fixez une date d'expiration. Quatre : limitez les autorisations, par exemple en lecture seule si la clé ne sert qu'à lire. Cinq : validez.
+
+Ensuite, la clé s'affiche une seule fois : une longue suite de lettres et de chiffres. Un : cliquez sur Copier. Deux : attention, si vous fermez la page sans l'avoir copiée, elle est perdue et il faudra en créer une autre.
 
 Où coller cette clé ? Surtout pas dans un e-mail ni dans un message. On la colle dans un coffre prévu pour cela. Dans Make et dans n8n, ce coffre s'appelle une connexion, ou un credential. Un : vous créez un nouveau credential pour le service. Deux : dans le champ A P I key, vous collez la clé avec Contrôle V. Trois : vous enregistrez. À partir de là, tous vos scénarios peuvent l'utiliser, sans jamais la montrer.
 
@@ -14,8 +18,10 @@ Si vous publiez vous-même un site, par exemple chez Render, on range la clé da
 
 Retenez ces réflexes. À faire : coller la clé dans un credential ou une variable, la masquer, et créer une clé par projet. Jamais : l'envoyer dans un e-mail ou un message, l'écrire dans l'adresse d'une requête, ou la laisser visible sur une capture d'écran.
 
-Et si la clé est exposée ? Pas de panique, on la révoque. Un : sur la page des clés du service, vous cliquez sur Révoquer, ou Revoke. L'ancienne clé ne marche plus, même pour la personne qui l'a vue. Deux : vous créez une nouvelle clé. Trois : vous remplacez l'ancienne dans votre credential ou votre variable. C'est tout.
+Et si la clé est exposée ? Pas de panique, on la révoque. Retournez sur la page des clés, repérez la clé concernée, et cliquez sur la corbeille. L'ancienne clé ne marche plus, même pour la personne qui l'a vue.
 
-Dernier réflexe : donnez à la clé le minimum de droits. Si elle sert seulement à lire, créez-la en lecture seule. Et utilisez un compte de service, plutôt que le compte d'une personne : si elle part, rien ne casse.
+Ensuite, vous créez une nouvelle clé, puis vous remplacez l'ancienne dans votre credential ou votre variable. C'est tout.
+
+Dernier réflexe : donnez à la clé le minimum de droits. Si elle sert seulement à lire, créez-la en lecture seule. Préférez un compte de service au compte d'une personne : si elle part, rien ne casse. Et fixez une date d'expiration quand c'est possible.
 
 Une clé A P I, c'est un badge : on le range dans un coffre, on ne le montre à personne, et s'il fuit, on le change.

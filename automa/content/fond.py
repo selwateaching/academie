@@ -85,12 +85,15 @@ Pour agir **à votre place**, l'automatisation doit prouver qu'elle y est autori
 > ⚠️ Dans Google, une application OAuth en mode « test » voit ses jetons expirer au bout de 7 jours : c'est une cause fréquente de « ça marchait la semaine dernière ».
 
 ## Pas à pas : obtenir une clé et la ranger en sécurité
-1. **Sur le site du service** (OpenAI, Airtable, Google…) : connectez-vous à votre compte et ouvrez la page **API keys** (ou « Clés API », « Developers », « Tokens »).
-2. Cliquez sur **Create new secret key** (ou « Créer une clé »), donnez-lui un **nom** reconnaissable (le nom du projet) et, si on vous le propose, limitez ses **droits**.
-3. **Copiez la clé tout de suite** : la plupart des services ne l'affichent qu'une seule fois.
+1. **Sur le site du service** (ici OpenAI, mais c'est pareil chez Airtable, Google…) : connectez-vous et ouvrez la page **Clés API** (en anglais **API keys**, parfois **Developers** ou **Tokens**).
+
+![Page « Clés API » d'OpenAI : ① créer, ② clé masquée, ③ dernière utilisation, ④ corbeille (révoquer)](/img/guides/openai-cles-api-annotee.png)
+
+2. Cliquez sur **Créer une nouvelle clé secrète** (①). Dans la fenêtre qui s'ouvre : choisissez à qui appartient la clé (**vous**, ou un **compte de service** si c'est pour un usage durable), donnez-lui un **nom** reconnaissable, fixez si possible une **date d'expiration**, et limitez les **autorisations** (par exemple **Lecture seule** si elle ne sert qu'à lire).
+3. **Copiez la clé tout de suite** : elle ne s'affiche qu'une seule fois (②, ensuite seuls les derniers caractères restent visibles).
 4. **Dans votre outil**, collez-la dans un **credential** (n8n), une **connexion** (Make) ou une **variable d'environnement** (hébergeur comme Render). Jamais dans un e-mail, un message, une adresse web ou une capture d'écran.
 5. **Masquez la valeur** (icône en forme d'œil) et vérifiez que personne d'autre n'a accès à cet écran.
-6. **Si elle fuit** : sur la page du service, **révoquez** l'ancienne clé, créez-en une nouvelle et remplacez-la partout.
+6. **Si elle fuit** : retournez sur la page des clés et cliquez sur la **corbeille** (④) pour la **révoquer**, créez-en une nouvelle et remplacez-la partout. Repérez les clés inutiles avec la colonne **Dernière utilisation** (③).
 
 ![Exemple réel : les variables d'environnement de Render, repères 1 à 4](/img/guides/render-variables-annotee.png)
 
