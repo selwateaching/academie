@@ -6,7 +6,7 @@ sur n8n **et** Make, examens chronométrés, certificats vérifiables, back-offi
 ## Contenu pédagogique
 7 parcours (Fondamentaux, Make, Airtable, n8n, IA et agents, Projets professionnels, Professionnalisation) · 70 leçons · 250 exercices
 (QCM, vrai/faux, ordre, association, trous, expressions n8n/Make/Airtable, « trouver le bug », constructeur de scénario) ·
-21 projets à construire sur Make ET n8n · espace projets avec correction · grille de 16 compétences · portfolio · glossaire · comparatif.
+21 projets à construire sur Make ET n8n · espace projets avec correction · grille de 19 compétences · portfolio · glossaire · comparatif.
 Les solutions restent côté serveur (`content/`, corrigées par `grading.py`).
 Dossier complet (programme, parcours, durées, offres, architecture) : `docs/programme-et-architecture.md`.
 Charte : bleu nuit, turquoise, touche d'orange (thème sombre par défaut, clair au choix).

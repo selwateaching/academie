@@ -12,7 +12,7 @@ Programme, découpage, parcours, durées, offres et architecture technique, **g�
 | Exercices auto-corrigés | — | **250** |
 | Durée | ≈ 70 h | **≈ 12 h de lecture + ≈ 25 h de pratique estimée** (soit ≈ 37 h) |
 
-**Ce que la plateforme fait déjà :** tableau de bord, catalogue, parcours par niveau, leçons avec objectifs et prérequis, quiz et exercices interactifs, simulateur de scénarios (Make et n8n), corrigés détaillés, suivi de progression, espace projets avec correction par un responsable, grille de compétences (16 compétences), portfolio, examens chronométrés, attestations vérifiables, back-office (organisations, responsables d'équipe, export CSV), marque blanche, trois offres.
+**Ce que la plateforme fait déjà :** tableau de bord, catalogue, parcours par niveau, leçons avec objectifs et prérequis, quiz et exercices interactifs, simulateur de scénarios (Make et n8n), corrigés détaillés, suivi de progression, espace projets avec correction par un responsable, grille de compétences (19 compétences), portfolio, examens chronométrés, attestations vérifiables, back-office (organisations, responsables d'équipe, export CSV), marque blanche, trois offres.
 
 **Ce qui reste à produire (non fait, à ne pas promettre tel quel) :**
 
