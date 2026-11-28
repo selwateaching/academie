@@ -138,10 +138,16 @@ messages = Table(
 )
 
 
+def normalize_url(url):
+    """Render fournit postgres:// ou postgresql:// ; on impose le pilote psycopg2 (installé), car SQLAlchemy 2.1 choisirait psycopg 3."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
+    return url
+
+
 def make_engine(url=None):
-    url = url or os.environ.get("DATABASE_URL") or ""
-    if url.startswith("postgres://"):
-        url = "postgresql://" + url[len("postgres://"):]
+    url = normalize_url(url or os.environ.get("DATABASE_URL") or "")
     if not url:
         path = os.environ.get("AUTOMA_DB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "automa.db"))
         url = "sqlite:///" + path

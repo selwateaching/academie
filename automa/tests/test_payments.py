@@ -170,6 +170,7 @@ def test_demo_upgrade_disabled_when_a_provider_is_configured(make_app):
     c, _ = register(app, "b@exemple.fr", "Bia")
     assert post(c, "/api/upgrade", {"plan": "expert"}).status_code == 403
     app2 = make_app(PAID_ACCESS="1", DEMO_PAYMENTS="0")   # même base de test : autres adresses
+    register(app2, "z@exemple.fr", "Zed")                 # le premier inscrit d'une base vide devient administrateur
     c2, _ = register(app2, "d@exemple.fr", "Dina")
     assert post(c2, "/api/upgrade", {"plan": "expert"}).status_code == 403
     assert c2.get("/api/lessons/n2-l1").status_code == 402

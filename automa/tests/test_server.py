@@ -1,3 +1,4 @@
+import os
 import json
 
 import pytest
@@ -15,7 +16,13 @@ def make_app(tmp_path, monkeypatch):
         monkeypatch.delenv("DATABASE_URL", raising=False)
         for k, v in env.items():
             monkeypatch.setenv(k, v)
-        return server.create_app("sqlite:///" + str(tmp_path / "t.db"))
+        url = os.environ.get("TEST_DB_URL")           # facultatif : rejouer toute la suite sur un vrai PostgreSQL
+        if url:
+            import store
+            eng = store.make_engine(url)
+            store.metadata.drop_all(eng)
+            eng.dispose()
+        return server.create_app(url or "sqlite:///" + str(tmp_path / "t.db"))
     return _make
 
 
@@ -424,3 +431,11 @@ def test_manager_sees_only_own_projects(make_app):
     assert [p["user"] for p in m.get("/api/admin/projects").json] == ["Alex"]
     assert post(m, f"/api/admin/projects/{po}/review", {"status": "validated"}).status_code == 404
     assert post(m, f"/api/admin/projects/{pa}/review", {"status": "validated"}).status_code == 200
+
+
+def test_database_url_is_normalised_for_psycopg2():
+    import store
+    assert store.normalize_url("postgres://u:p@h/d") == "postgresql+psycopg2://u:p@h/d"
+    assert store.normalize_url("postgresql://u:p@h/d") == "postgresql+psycopg2://u:p@h/d"
+    assert store.normalize_url("postgresql+psycopg2://u:p@h/d") == "postgresql+psycopg2://u:p@h/d"
+    assert store.normalize_url("sqlite:///x.db") == "sqlite:///x.db"
