@@ -81,3 +81,9 @@ test('diff de workflows', () => {
 test('sécurité n8n : adresses privées refusées', async () => {
   for (const u of ['http://169.254.169.254', 'https://127.0.0.1', 'https://10.0.0.5/x', 'https://192.168.1.2', 'ftp://exemple.fr', 'https://user:pw@exemple.fr']) await assert.rejects(() => n8nClient.assertSafeUrl(u), u);
 });
+
+test('filtre Gmail : les opérateurs inventés par l\'IA sont nettoyés', () => {
+  const s = normalizeSpec(JSON.parse(JSON.stringify(GOOD))); s.steps[0].params.query = 'keyword:urgent label:devis';
+  assert.strictEqual(compileN8n(s).workflow.nodes[0].parameters.filters.q, 'urgent label:devis');
+  assert.strictEqual(compileMake(s).blueprint.flow[0].mapper.q, 'urgent label:devis');
+});

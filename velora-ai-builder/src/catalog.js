@@ -18,6 +18,9 @@ const EMAIL_FIELDS = {
   make: { from: 'from.address', to: 'to[].address', subject: 'subject', text: 'textContent', date: 'date', id: 'id' },
 };
 
+// Les IA inventent parfois des opérateurs Gmail (« keyword: », « contains: »…) : on ne garde que la syntaxe réelle.
+const cleanGmailQuery = (q) => asStr(q).replace(/\b(?:keywords?|contains?|mot|word|text):\s*/gi, '').trim();
+
 const OPS = {
   equals: { n8n: { type: 'string', operation: 'equals' }, make: 'text:equal', neg: 'not_equals' },
   not_equals: { n8n: { type: 'string', operation: 'notEquals' }, make: 'text:notequal', neg: 'equals' },
@@ -64,13 +67,13 @@ const KINDS = {
   },
   trigger_email: {
     label: 'Nouvel e-mail reçu (Gmail)', category: 'trigger', icon: 'mail',
-    doc: 'Démarre à chaque nouvel e-mail Gmail. params: {query (filtre de recherche Gmail, ex: "label:devis")}. Champs: {{id.from}}, {{id.subject}}, {{id.text}}, {{id.date}}.',
+    doc: 'Démarre à chaque nouvel e-mail Gmail. params: {query (recherche Gmail RÉELLE uniquement : mot simple "urgent", "subject:urgent", "from:client@x.fr", "label:devis", "is:unread" ; jamais "keyword:")}. Champs: {{id.from}}, {{id.subject}}, {{id.text}}, {{id.date}}.',
     required: [], credential: 'Gmail (OAuth2)', fields: EMAIL_FIELDS,
     n8n: {
       type: 'n8n-nodes-base.gmailTrigger', typeVersion: 1.2,
-      build: (p) => ({ pollTimes: { item: [{ mode: 'everyMinute' }] }, simple: true, filters: p.query ? { q: asStr(p.query) } : {}, options: {} }),
+      build: (p) => ({ pollTimes: { item: [{ mode: 'everyMinute' }] }, simple: true, filters: p.query ? { q: cleanGmailQuery(p.query) } : {}, options: {} }),
     },
-    make: { module: 'google-email:watchEmails', version: 2, build: (p) => ({ parameters: { account: null, folder: 'INBOX' }, mapper: { filterType: 'gmail', q: asStr(p.query), maxResults: '10', markSeen: false } }) },
+    make: { module: 'google-email:watchEmails', version: 2, build: (p) => ({ parameters: { account: null, folder: 'INBOX' }, mapper: { filterType: 'gmail', q: cleanGmailQuery(p.query), maxResults: '10', markSeen: false } }) },
   },
   trigger_form: {
     label: 'Formulaire en ligne', category: 'trigger', icon: 'file-text',
