@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.656
+Dans cette leçon : Pourquoi Airtable : un tableur qui se comporte comme une base de données.
+
+00:00:07.156 --> 00:00:12.776
+Un tableur mélange tout dans un grand tableau : clients, commandes, factures.
+
+00:00:12.776 --> 00:00:19.637
+Le même nom recopié quarante fois, des fautes de frappe, des chiffres qui ne se recoupent pas.
+
+00:00:19.637 --> 00:00:23.724
+Airtable range chaque type d'objet dans sa propre table.
+
+00:00:24.224 --> 00:00:26.135
+Quelques mots à retenir.
+
+00:00:26.135 --> 00:00:28.604
+Une base est un projet complet.
+
+00:00:28.604 --> 00:00:32.347
+Une table est une liste d'un seul type d'objet.
+
+00:00:32.347 --> 00:00:34.895
+Un enregistrement est une ligne.
+
+00:00:34.895 --> 00:00:37.363
+Un champ est une colonne typée.
+
+00:00:37.363 --> 00:00:41.584
+Une vue est une manière d'afficher les mêmes données.
+
+00:00:42.084 --> 00:00:44.494
+Une table, un type d'objet.
+
+00:00:44.494 --> 00:00:49.940
+Si vous hésitez, demandez-vous : de quoi parle chaque ligne ?

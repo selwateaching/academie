@@ -136,7 +136,7 @@ for _m in MODULES:
         else:
             _l["objectives"] = [o.strip() for o in OBJECTIVES.get(_l["id"], "").split("|") if o.strip()]
         _l["prereq"] = PREREQ[_m["track"]]
-        _l["video"] = video_for(_l["id"])
+        _l["videos"] = video_for(_l["id"], _l["title"])
 MODULE_BY_ID = {m["id"]: m for m in MODULES}
 LESSON_BY_ID = {}
 EXERCISE_BY_ID = {}
@@ -198,7 +198,7 @@ def public_exercise(ex, rng=None):
 
 def public_lesson(m, l, rng=None):
     return {"id": l["id"], "title": l["title"], "minutes": l["minutes"], "body": l["body"],
-            "objectives": l.get("objectives", []), "prereq": l.get("prereq", ""), "video": l.get("video"),
+            "objectives": l.get("objectives", []), "prereq": l.get("prereq", ""), "videos": l.get("videos", []),
             "module": {"id": m["id"], "title": m["title"], "track": m["track"]},
             "exercises": [public_exercise(e, rng) for e in l["exercises"]]}
 

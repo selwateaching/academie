@@ -10,3 +10,6 @@ dist/
 build/
 .DS_Store
 tadriss.db
+
+# cache des voix de synthèse (régénérable)
+automa/tools/.tts-cache/

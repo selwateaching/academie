@@ -196,3 +196,5 @@ pre.code { background: #11142b; color: #e7e9ff; padding: 14px 16px; border-radiu
 @media print { .vid { display: none; } }
 /* le canvas défile dans sa carte au lieu de la faire déborder (scénarios longs) */
 .bld, .bld-grid, .bld-main, .bld-grid > * { min-width: 0; } .bld { overflow: hidden; } .canvas { max-width: 100%; }
+
+.vid + .vid { margin-top: -.4em; }

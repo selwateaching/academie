@@ -1,0 +1,9 @@
+Pourquoi Airtable : un tableur qui se comporte comme une base de données
+
+Dans cette leçon : Pourquoi Airtable : un tableur qui se comporte comme une base de données.
+
+Un tableur mélange tout dans un grand tableau : clients, commandes, factures. Le même nom recopié quarante fois, des fautes de frappe, des chiffres qui ne se recoupent pas. Airtable range chaque type d'objet dans sa propre table.
+
+Quelques mots à retenir. Une base est un projet complet. Une table est une liste d'un seul type d'objet. Un enregistrement est une ligne. Un champ est une colonne typée. Une vue est une manière d'afficher les mêmes données.
+
+Une table, un type d'objet. Si vous hésitez, demandez-vous : de quoi parle chaque ligne ?

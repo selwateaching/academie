@@ -32,7 +32,7 @@ const HTML = `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 body{width:1280px;height:720px;overflow:hidden;background:#0a1730;color:#e8f1fb;font:500 30px/1.4 Inter,system-ui,sans-serif;position:relative}
 .bg{position:absolute;inset:0;background:radial-gradient(900px 500px at 90% 0,rgba(45,212,191,.22),transparent),linear-gradient(135deg,#0f2a5c,#0a1730 60%)}
-.wrap{position:absolute;inset:0;padding:56px 80px 70px;display:flex;flex-direction:column}
+.wrap{position:absolute;inset:0;padding:56px 80px 70px;display:flex;flex-direction:column;justify-content:center}
 .brand{position:absolute;left:80px;bottom:24px;font:700 18px Inter;color:#9db4d3}.brand b{color:#2dd4bf}
 .badge{position:absolute;right:80px;bottom:24px;font:700 16px Inter;color:#06243a;background:#2dd4bf;border-radius:99px;padding:3px 14px}
 h1{font:800 56px/1.15 Inter;max-width:1000px}h2{font:800 46px/1.2 Inter;margin-bottom:34px}

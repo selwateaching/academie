@@ -14,8 +14,13 @@ VIDEOS = {
 }
 
 
-def video_for(lesson_id):
+def video_for(lesson_id, title=""):
+    """Liste des vidéos d'une leçon : explication animée (leçons théoriques) puis démonstration du simulateur."""
+    out = []
+    if not lesson_id.startswith("x-"):
+        out.append({"kind": "explainer", "src": f"/videos/e-{lesson_id}.mp4", "captions": f"/videos/e-{lesson_id}.vtt",
+                    "transcript": f"/videos/e-{lesson_id}.txt", "title": "Explication : " + title})
     v = VIDEOS.get(lesson_id)
-    if not v:
-        return None
-    return {"src": f"/videos/{v[0]}.mp4", "transcript": f"/videos/{v[0]}.txt", "title": v[1]}
+    if v:
+        out.append({"kind": "demo", "src": f"/videos/{v[0]}.mp4", "captions": None, "transcript": f"/videos/{v[0]}.txt", "title": v[1]})
+    return out

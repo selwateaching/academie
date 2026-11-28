@@ -145,14 +145,20 @@ def test_big_missions_are_buildable_on_both_platforms():
 
 def test_lesson_videos_exist_and_have_transcripts():
     import os
-    from content.videos import VIDEOS
-    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "videos")
-    for lid, (vid, title) in VIDEOS.items():
-        assert lid in content.LESSON_BY_ID, lid
-        assert os.path.getsize(os.path.join(root, vid + ".mp4")) > 50_000, vid
-        assert len(open(os.path.join(root, vid + ".txt"), encoding="utf-8").read()) > 80, vid
-        m, l = content.LESSON_BY_ID[lid]
-        assert l["video"]["src"] == f"/videos/{vid}.mp4"
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
+    n_explainers = 0
+    for m in content.MODULES:
+        for l in m["lessons"]:
+            theory = not l["id"].startswith("x-")
+            kinds = [v["kind"] for v in l["videos"]]
+            assert ("explainer" in kinds) == theory, l["id"]
+            n_explainers += theory
+            for v in l["videos"]:
+                assert os.path.getsize(root + v["src"]) > 50_000, v["src"]
+                assert len(open(root + v["transcript"], encoding="utf-8").read()) > 80, v["transcript"]
+                if v["kind"] == "explainer":
+                    assert open(root + v["captions"], encoding="utf-8").read().startswith("WEBVTT"), v["captions"]
+    assert n_explainers == 49
 
 
 def test_palettes_have_no_duplicate_bricks():

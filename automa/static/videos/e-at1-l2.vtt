@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.352
+Dans cette leçon : Choisir le bon type de champ.
+
+00:00:04.852 --> 00:00:13.021
+Le type de champ détermine ce que l'on peut faire : trier par date, additionner des montants, filtrer sur un statut.
+
+00:00:13.021 --> 00:00:16.260
+Un montant saisi en texte ne s'additionne pas.
+
+00:00:16.760 --> 00:00:26.546
+Un statut se saisit en sélection unique, un montant en devise, une date en date, une facture en pièce jointe.
+
+00:00:26.546 --> 00:00:30.856
+Pour relier une autre table, on utilise un lien.
+
+00:00:30.856 --> 00:00:33.280
+Pour calculer, une formule.
+
+00:00:33.780 --> 00:00:40.703
+Pour l'automatisation, la sélection unique évite les variantes de saisie qui cassent les filtres.
+
+00:00:40.703 --> 00:00:45.627
+Une case Traité ou une date de dernière relance empêche les doublons.
+
+00:00:45.627 --> 00:00:49.196
+Une numérotation automatique donne une clé stable.

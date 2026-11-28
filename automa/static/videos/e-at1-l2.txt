@@ -1,0 +1,9 @@
+Choisir le bon type de champ
+
+Dans cette leçon : Choisir le bon type de champ.
+
+Le type de champ détermine ce que l'on peut faire : trier par date, additionner des montants, filtrer sur un statut. Un montant saisi en texte ne s'additionne pas.
+
+Un statut se saisit en sélection unique, un montant en devise, une date en date, une facture en pièce jointe. Pour relier une autre table, on utilise un lien. Pour calculer, une formule.
+
+Pour l'automatisation, la sélection unique évite les variantes de saisie qui cassent les filtres. Une case Traité ou une date de dernière relance empêche les doublons. Une numérotation automatique donne une clé stable.
