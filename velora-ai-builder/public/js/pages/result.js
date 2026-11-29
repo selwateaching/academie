@@ -166,7 +166,7 @@ function testPanel(g, reload) {
 /* — Boîtes de dialogue — */
 function modifyDialog(g, reload) {
   const t = h('textarea', { placeholder: 'Ex. : Ajoute une étape qui prévient mon associé par Slack quand le montant dépasse 1000 €.' });
-  modal({ title: 'Modifier le scénario', intro: `Décrivez le changement souhaité. Coût : 1 crédit IA. Votre version actuelle est conservée si la modification échoue.`, body: h('div', { class: 'field' }, t),
+  modal({ title: g.kind === 'agent' ? 'Modifier l\'agent' : 'Modifier le scénario', intro: `Décrivez le changement souhaité. Coût : 1 crédit IA. Votre version actuelle est conservée si la modification échoue.`, body: h('div', { class: 'field' }, t),
     actions: [{ label: 'Annuler' }, { label: 'Appliquer', class: 'primary', close: false, onclick: async (ev, { close }) => {
       if (t.value.trim().length < 5) { toast('Décrivez la modification.', 'err'); return false; }
       const b = ev.currentTarget; b.disabled = true; b.replaceChildren(h('span', { class: 'spinner' }), ' En cours…');
@@ -222,7 +222,7 @@ function agentView(g) {
   return h('div', { class: 'stack' },
     h('div', { class: 'result-h' }, h('div', { class: 'row sb' }, h('div', null, h('div', { class: 'row', style: 'margin-bottom:6px' }, statusBadge(g.status), h('span', { class: 'badge blue' }, a.typeLabel)), h('h1', null, a.name), h('p', { class: 'muted' }, a.role)),
       h('button', { class: 'btn ghost sm danger', onclick: async () => { if (await confirmBox('Supprimer cet agent ?', 'Cette action est définitive.', 'Supprimer', 'danger')) { await del(`/generations/${g.id}`); navigate('/agents'); } } }, icon('trash-2'), 'Supprimer')),
-      h('div', { class: 'actions' }, dlLink(g.id, 'md', 'Fiche complète (.md)', 'file-down'), dlLink(g.id, 'json', 'Définition (.json)', 'file-json'), dlLink(g.id, 'prompt', 'Instructions (.txt)', 'file-text'), h('button', { class: 'btn', onclick: () => copyText(a.instructions) }, icon('copy'), 'Copier les instructions'), h('a', { class: 'btn primary', href: '#/agents' }, icon('bot'), 'Nouvel agent'))),
+      h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: () => modifyDialog(g, async () => location.reload()) }, icon('pencil'), 'Modifier'), dlLink(g.id, 'md', 'Fiche complète (.md)', 'file-down'), dlLink(g.id, 'json', 'Définition (.json)', 'file-json'), dlLink(g.id, 'prompt', 'Instructions (.txt)', 'file-text'), h('button', { class: 'btn', onclick: () => copyText(a.instructions) }, icon('copy'), 'Copier les instructions'), h('a', { class: 'btn primary', href: '#/agents' }, icon('bot'), 'Nouvel agent'))),
     h('div', { class: 'alert warn' }, icon('triangle-alert'), h('div', null, h('b', null, 'Fiche de conception, pas un agent en service. '), 'Cet agent n\'est connecté à aucun outil : testez-le d\'abord avec les cas de test ci-dessous, avec des données fictives, avant toute mise en service.')),
     section('Mission', h('p', null, a.mission)),
     section('Instructions de l\'agent (prompt système)', h('pre', null, a.instructions)),

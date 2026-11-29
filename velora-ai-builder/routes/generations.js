@@ -104,8 +104,14 @@ r.post('/generations', aiLimit, async (req, res, next) => {
 r.post('/generations/:id/modify', aiLimit, async (req, res, next) => {
   try {
     const g = await ownGen(req);
-    if (!g.spec) throw httpErr(400, 'Cet élément ne peut pas être modifié ainsi.');
     const ins = (req.body || {}).instruction;
+    if (g.kind === 'agent') {
+      const out = await withCredit(req, 'modification d\'agent', () => ai.reviseAgent(g.agent, ins));
+      const upd = await store.update('generations', g.id, { agent: out.agent, title: out.agent.name, history: [...(g.history || []), { at: new Date().toISOString(), instruction: String(ins).slice(0, 300) }], credits: (g.credits || 0) + 1 });
+      await store.log(req.user.id, 'modify-agent', { id: g.id });
+      return res.json(present(upd, req.user));
+    }
+    if (!g.spec) throw httpErr(400, 'Cet élément ne peut pas être modifié ainsi.');
     const out = await withCredit(req, 'modification de scénario', () => ai.reviseScenario(g.spec, ins));
     if (out.validation.errors.length) {
       await A.refundCredit(req.user, 1, 'modification invalide');

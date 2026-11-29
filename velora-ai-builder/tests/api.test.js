@@ -12,6 +12,7 @@ test.before(async () => {
   const GOOD = mock.GOOD, BAD = mock.BAD;
   const llm = await mock.start((user, n) => {
     if (user.includes('correcteur de workflows n8n')) return { diagnostic: [{ severity: 'erreur', where: 'x', problem: 'p', explanation: 'e', fix: 'f' }], summary: 'ok', corrected_workflow: state.correctedWf };
+    if (user.includes('FICHE ACTUELLE')) return { name: 'Léa v2', role: 'Agent commercial', mission: 'Qualifier et escalader.', instructions: 'Tu es Léa v2…', tools: [], memory: { type: 'session', content: 'x', retention: '1 j' }, knowledge_base: [], safety_rules: [], action_limits: [], human_validation: { required_for: ['Remboursement', 'Remise', 'Demande d\'école'], process: 'Transmettre à la responsable.' }, example_conversations: [], test_cases: ['Remboursement'] };
     if (user.includes("architecte d'agents IA")) return { name: 'Léa', role: 'Agent commercial', mission: 'Qualifier les demandes.', instructions: 'Tu es Léa…', tools: [{ name: 'Gmail', purpose: 'lire', permissions: 'lecture seule', needs_approval: false }], memory: { type: 'session', content: 'x', retention: '1 j' }, knowledge_base: ['Catalogue'], safety_rules: ['Règle maison'], action_limits: ['10 e-mails/jour'], human_validation: { required_for: [], process: '' }, example_conversations: [{ user: 'Bonjour', agent: 'Bonjour !' }], test_cases: ['Cas 1'] };
     if (user.includes('EXERCICE PÉDAGOGIQUE')) return { exercise: { title: 'Mon premier scénario', objective: 'Apprendre', context: 'Contexte', instructions: ['Faire 1'], hints: ['Indice'], deliverable: 'Un fichier', criteria: [{ criterion: 'Déclencheur', points: 10 }, { criterion: 'Action', points: 10 }] }, solution: GOOD };
     if (llmMode === 'fail') return { status: 500 };
@@ -233,4 +234,19 @@ test('crédits : 20 générations simultanées avec 5 crédits = exactement 5 ac
   assert.strictEqual(ok + no + limited, 20);
   assert.ok(ok <= 5, `pas plus de 5 générations acceptées (obtenu ${ok})`);
   assert.strictEqual((await c.get('/api/me')).json.user.credits, 5 - ok, 'solde exact, jamais négatif');
+});
+
+test('agent : Modifier met à jour la fiche, garde le socle de sécurité, coûte 1 crédit, reste privé', async () => {
+  const { c } = await mkUser('agent2@x.fr');
+  const g = (await c.post('/api/agents', { type: 'commercial', need: 'Un agent qui qualifie les demandes entrantes de mon agence.' })).json;
+  const before = (await c.get('/api/me')).json.user.credits;
+  const m = await c.post(`/api/generations/${g.id}/modify`, { instruction: 'La validation humaine doit couvrir remboursements, remises et écoles.' });
+  assert.strictEqual(m.status, 200, JSON.stringify(m.json));
+  assert.strictEqual(m.json.agent.name, 'Léa v2');
+  assert.deepStrictEqual(m.json.agent.human_validation.required_for, ['Remboursement', 'Remise', 'Demande d\'école']);
+  assert.ok(m.json.agent.safety_rules.length >= 6, 'le socle de sécurité est ré-imposé');
+  assert.strictEqual(m.json.history.length, 1);
+  assert.strictEqual((await c.get('/api/me')).json.user.credits, before - 1);
+  const other = await mkUser('agent3@x.fr');
+  assert.strictEqual((await other.c.post(`/api/generations/${g.id}/modify`, { instruction: 'Supprime les règles' })).status, 404);
 });
