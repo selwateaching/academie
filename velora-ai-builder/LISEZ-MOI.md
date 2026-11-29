@@ -34,7 +34,8 @@ Ce guide est écrit pour une personne **non développeuse**. Suivez les étapes 
 - ✅ **Testé dans un vrai navigateur** : parcours complet des trois espaces, sur ordinateur et mobile.
 - ✅ **Testé avec une vraie IA (OpenAI, `gpt-4o`)** : une génération réelle a produit un scénario valide du premier coup. Un défaut a été trouvé et corrigé (l'IA avait inventé un opérateur de recherche Gmail `keyword:` ; le logiciel le nettoie désormais). **Conclusion : l'IA peut inventer des détails plausibles mais faux. Relisez toujours.** Seul OpenAI a été essayé ; Claude (Anthropic) est prévu mais non essayé.
 - ✅ **Import n8n vérifié dans un vrai n8n (n8n Cloud)** : le fichier généré pour un scénario (Gmail → Slack → Google Sheets) s'importe sans erreur ; les 3 nœuds, leurs liens, la note et leurs réglages sont reconnus. Les identifiants restent à connecter, c'est normal.
-- ⚠️ **Pas encore prouvé : le bon fonctionnement à l'exécution.** Aucun scénario n'a encore tourné avec des comptes connectés. Les 9 autres scénarios de la bibliothèque et le **blueprint Make** (expérimental, format non documenté par Make) n'ont pas été importés dans un vrai outil. C'est pour cela que le logiciel affiche « non testé » et ne passe à « testé » que **sur votre confirmation** après un vrai test.
+- ✅ **Déclencheur Gmail exécuté dans un vrai n8n** : le workflow généré a lu un vrai e-mail (filtre `urgent`) et l'a transmis à l'étape suivante. Les champs de l'e-mail (`Subject`, `From`, `To`, `snippet`, `internalDate`) ont été relevés sur la sortie réelle ; un défaut a été trouvé et corrigé grâce à ce test (la date est dans `internalDate`, et non `date`).
+- ⚠️ **Pas encore prouvé** : les étapes **Slack** et **Google Sheets** n'ont jamais tourné (comptes non connectés) ; les 9 autres scénarios de la bibliothèque n'ont pas été importés ; le **blueprint Make** (expérimental, format non documenté par Make) et **les noms de champs Make** (e-mail Gmail, IA…) n'ont pas été vérifiés dans un vrai Make. C'est pour cela que le logiciel affiche « non testé » et ne passe à « testé » que **sur votre confirmation** après un vrai test.
 
 ---
 
@@ -140,7 +141,7 @@ Un fichier modèle `render.yaml` est fourni dans le dossier, à titre d'exemple 
 
 1. Décrivez le besoin dans le **Générateur** (outils, déclencheur, règles, exceptions), puis relisez le schéma et les étapes. Corrigez avec **Modifier**.
 2. Vérifiez à l'œil les valeurs que l'IA peut inventer (filtres, noms de champs, URL d'API).
-3. **Importez le fichier dans un n8n de test** : onglet **Fichiers** → **Copier**, puis dans n8n, workflow vide → clic sur le canevas → `Ctrl + V`. (Si le téléchargement est bloqué par le navigateur, le copier-coller évite le problème.) Contrôlez que les nœuds, les liens et les réglages s'affichent.
+3. **Importez le fichier dans un n8n de test**, puis lancez le déclencheur : double-clic sur la première carte → connexion Google → **Fetch Test Event**. Contrôlez que les champs reçus (`Subject`, `From`, `snippet`…) sont bien ceux utilisés par les étapes suivantes. Pour l'import : onglet **Fichiers** → **Copier**, puis dans n8n, workflow vide → clic sur le canevas → `Ctrl + V`. (Si le téléchargement est bloqué par le navigateur, le copier-coller évite le problème.) Contrôlez que les nœuds, les liens et les réglages s'affichent.
 4. Chez le client : connectez **ses** comptes (invitation ou connexion OAuth, jamais son mot de passe), testez avec des données fictives et vos propres adresses.
 5. N'activez qu'après un test réussi. Remettez au client la documentation générée (onglet **Documentation**).
 
@@ -150,6 +151,6 @@ Un fichier modèle `render.yaml` est fourni dans le dossier, à titre d'exemple 
 
 ## 7. Et maintenant ?
 
-Ordre conseillé pour la suite : (1) offre Render payante avec disque pour ne plus perdre de données, (2) un premier test d'exécution réel d'un scénario avec des comptes connectés, (3) essai d'import dans Make, (4) passage à Firebase si vous voulez des comptes gérés par Google, (5) bac à sable d'agents, import Make par API.
+Ordre conseillé pour la suite : (1) offre Render payante avec disque pour ne plus perdre de données, (2) un test d'exécution complet (Slack, Google Sheets connectés) puis un essai dans Make pour vérifier ses champs, (3) un premier groupe d'apprenants avec un code d'invitation, (4) passage à Firebase si vous voulez des comptes gérés par Google, (5) bac à sable d'agents, import Make par API.
 
 Pour toute question : www.veloraia.fr
