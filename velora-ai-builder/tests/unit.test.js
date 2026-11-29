@@ -87,3 +87,11 @@ test('filtre Gmail : les opérateurs inventés par l\'IA sont nettoyés', () => 
   assert.strictEqual(compileN8n(s).workflow.nodes[0].parameters.filters.q, 'urgent label:devis');
   assert.strictEqual(compileMake(s).blueprint.flow[0].mapper.q, 'urgent label:devis');
 });
+
+test('e-mail Gmail (n8n) : champs vérifiés sur un vrai n8n (From, Subject, snippet, internalDate)', () => {
+  const s = normalizeSpec(JSON.parse(JSON.stringify(GOOD)));
+  s.steps[3].params.columns = { De: '{{mail.from}}', Objet: '{{mail.subject}}', Texte: '{{mail.text}}', Date: '{{mail.date}}' };
+  const cols = compileN8n(s).workflow.nodes.find((n) => n.name === 'Journal').parameters.columns.value;
+  assert.match(cols.De, /\.From \}\}$/); assert.match(cols.Objet, /\.Subject \}\}$/);
+  assert.match(cols.Texte, /\.snippet \}\}$/); assert.match(cols.Date, /\.internalDate \}\}$/);
+});

@@ -14,7 +14,7 @@ const kv = (obj) => Object.entries(obj && typeof obj === 'object' ? obj : {}).ma
 
 // Champs standards des déclencheurs e-mail
 const EMAIL_FIELDS = {
-  n8n: { from: 'From', to: 'To', subject: 'Subject', text: 'snippet', date: 'date', id: 'id' },
+  n8n: { from: 'From', to: 'To', subject: 'Subject', text: 'snippet', date: 'internalDate', id: 'id' },
   make: { from: 'from.address', to: 'to[].address', subject: 'subject', text: 'textContent', date: 'date', id: 'id' },
 };
 
