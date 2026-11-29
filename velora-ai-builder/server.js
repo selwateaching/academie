@@ -34,7 +34,7 @@ function createApp() {
   app.use('/api', require('./routes/admin'));
   app.use('/api', (req, res) => res.status(404).json({ error: 'Route inconnue.' }));
 
-  app.use(express.static(path.join(__dirname, 'public'), { maxAge: config.production ? '1h' : 0, setHeaders: (res, p) => { if (p.endsWith('.woff2')) res.set('Cache-Control', 'public, max-age=31536000, immutable'); } }));
+  app.use(express.static(path.join(__dirname, 'public'), { maxAge: config.production ? '1h' : 0, setHeaders: (res, p) => { if (p.endsWith('.woff2')) res.set('Cache-Control', 'public, max-age=31536000, immutable'); else if (/\.(css|js|html|svg)$/.test(p)) res.set('Cache-Control', 'no-cache'); } }));
   app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
   // Gestion centralisée des erreurs : messages clairs pour l'utilisateur, détails dans les journaux serveur
