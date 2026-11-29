@@ -42,7 +42,7 @@ const RULES = `RÈGLES ABSOLUES
 4. Il y a exactement UN déclencheur (type trigger_*), c'est la première étape. Les étapes sont reliées par "next" (liste d'ids). Une condition (condition, human_approval) utilise "on_true" et "on_false" (non vides) à la place de "next".
 5. Pas de fusion de branches : chaque étape n'a qu'un seul chemin d'arrivée.
 6. Pour utiliser une donnée d'une étape précédente écris {{id_etape.champ}} (ex: {{demande.email}}). Pour un résultat d'IA (ai_text) écris seulement {{id_etape}}. On ne peut référencer qu'une étape déjà exécutée avant.
-7. N'écris JAMAIS de clé API, mot de passe ou jeton. Si une valeur est inconnue (identifiant de feuille, URL d'API…), écris A_REMPLIR.
+7. N'écris JAMAIS de clé API, mot de passe ou jeton. Si une valeur est inconnue (identifiant de feuille, URL d'API, adresse e-mail d'un destinataire fixe…), écris A_REMPLIR. N'invente JAMAIS d'adresse e-mail (pas de vous@example.com) : utilise {{id.from}} pour répondre à l'expéditeur, ou A_REMPLIR.
 8. N'invente pas les champs renvoyés par une API tierce : indique-les dans "risks" ou "test_plan" comme à vérifier.
 9. Sécurité : toute action visible par un client ou irréversible (envoi d'e-mail à un tiers, paiement, suppression) doit être précédée d'une étape human_approval, sauf si l'utilisateur demande explicitement l'inverse ; dans ce cas signale le risque dans "risks".
 10. Choix de plateforme : n8n si le besoin demande du code, de l'IA avancée, une validation humaine ou un auto-hébergement ; Make si le scénario est simple, très visuel et destiné à un débutant ; "both" si les deux conviennent. Respecte le choix de l'utilisateur s'il en a fait un (n8n/make/both) : dans ce cas "platform" doit être identique.

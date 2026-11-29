@@ -8,6 +8,7 @@ const { KINDS } = require('./catalog');
 const ID_RE = /^[a-z][a-z0-9_]{0,40}$/;
 const REF_RE = /\{\{\s*([a-z][a-z0-9_]*)(?:\.([^}]+?))?\s*\}\}/g;
 const MAX_STEPS = 25;
+const FAKE_ADDR_RE = /[\w.+-]+@(?:example\.(?:com|org|net|fr)|exemple\.(?:com|fr)|test\.com|domain\.com|votre-?domaine\.\w+)/i;
 
 const str = (v, max = 4000) => (typeof v === 'string' ? v : v == null ? '' : String(v)).trim().slice(0, max);
 const arr = (v) => (Array.isArray(v) ? v : []);
@@ -141,6 +142,8 @@ function validateSpec(spec) {
     if (s.kind === 'code') warnings.push(`« ${s.name} » contient du code JavaScript : relisez-le avant d'activer le scénario.`);
     if (s.kind === 'send_email' && !steps.some((x) => x.kind === 'human_approval')) warnings.push(`« ${s.name} » envoie un e-mail sans validation humaine : testez d'abord avec votre propre adresse.`);
     for (const key of Object.keys(s.params)) if (typeof s.params[key] === 'string' && /A_REMPLIR/.test(s.params[key])) warnings.push(`« ${s.name} » : la valeur « ${key} » est à renseigner (A_REMPLIR).`);
+    // Adresses d'exemple inventées par l'IA (vous@example.com…) : le message partirait vers une adresse qui n'est pas la vôtre
+    for (const str of walkStrings(s.params)) if (FAKE_ADDR_RE.test(str)) { warnings.push(`« ${s.name} » : une adresse d'exemple (${str.match(FAKE_ADDR_RE)[0]}) a été proposée. Remplacez-la par une vraie adresse avant de lancer le scénario.`); break; }
   }
   if (root && steps.length < 2) warnings.push('Le scénario ne contient que le déclencheur.');
   return { errors: [...new Set(errors)], warnings: [...new Set(warnings)] };

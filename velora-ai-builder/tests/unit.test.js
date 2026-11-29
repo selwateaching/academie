@@ -95,3 +95,10 @@ test('e-mail Gmail (n8n) : champs vérifiés sur un vrai n8n (From, Subject, sni
   assert.match(cols.De, /\.From \}\}$/); assert.match(cols.Objet, /\.Subject \}\}$/);
   assert.match(cols.Texte, /\.snippet \}\}$/); assert.match(cols.Date, /\.internalDate \}\}$/);
 });
+
+test('adresse e-mail d\'exemple inventée par l\'IA : avertissement clair', () => {
+  const s = normalizeSpec({ ...GOOD, steps: [GOOD.steps[0], { id: 'rappel', kind: 'send_email', name: 'Rappel', explain: '', params: { to: 'vous@example.com', subject: 'x', body: 'y' }, next: [] }].map((x, i) => (i === 0 ? { ...x, next: ['rappel'] } : x)) });
+  assert.ok(validateSpec(s).warnings.some((w) => /adresse d'exemple.*vous@example\.com/.test(w)));
+  s.steps[1].params.to = '{{mail.from}}';
+  assert.ok(!validateSpec(s).warnings.some((w) => /adresse d'exemple/.test(w)));
+});
