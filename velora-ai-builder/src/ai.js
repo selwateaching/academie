@@ -162,7 +162,7 @@ async function generateAgent({ type, need }) {
   const list = (v, n = 20) => (Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).map((x) => x.trim().slice(0, 500)).filter(Boolean).slice(0, n) : []);
   const agent = {
     type, typeLabel: label,
-    name: s(d.name, 80) || label, role: s(d.role, 300), mission: s(d.mission, 1500), instructions: s(d.instructions, 8000),
+    name: s(d.name, 80) || label, role: s(d.role, 300), mission: s(d.mission, 1500), instructions: s(d.instructions, 8000).replace(/\s+(?=\d{1,2}\.\s)/g, '\n'),
     tools: (Array.isArray(d.tools) ? d.tools : []).slice(0, 12).map((t) => ({ name: s(t && t.name, 80), purpose: s(t && t.purpose, 300), permissions: s(t && t.permissions, 120), needs_approval: !!(t && t.needs_approval) })).filter((t) => t.name),
     memory: { type: s(d.memory && d.memory.type, 60) || 'session', content: s(d.memory && d.memory.content, 500), retention: s(d.memory && d.memory.retention, 120) },
     knowledge_base: list(d.knowledge_base),
