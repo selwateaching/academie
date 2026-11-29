@@ -32,8 +32,9 @@ Ce guide est écrit pour une personne **non développeuse**. Suivez les étapes 
 ### Ce qui a été testé, et ce qui ne l'a pas été
 - ✅ **Testé automatiquement** (19 tests) : génération des fichiers, contrôles de structure, droits et isolation des données, crédits (y compris 20 demandes simultanées), invitations, exercices, corrigés masqués, correcteur, import n8n simulé, protections de sécurité.
 - ✅ **Testé dans un vrai navigateur** : parcours complet des trois espaces, sur ordinateur et mobile.
-- ⚠️ **Non testé avec une vraie IA** : lors du développement, aucune clé d'IA valide n'était disponible. Les tests utilisent une IA *simulée*. **Votre premier essai réel est donc important** : la qualité des scénarios dépendra du modèle choisi et pourra demander des ajustements des consignes (fichier `src/ai.js`).
-- ⚠️ **Fichiers n8n / Make non importés dans de vrais n8n / Make** : leur *structure* est vérifiée, mais personne n'a encore prouvé qu'ils fonctionnent. C'est pour cela que le logiciel affiche « non testé » et ne passe à « testé » que **sur votre confirmation** après un vrai test. Le blueprint Make est **expérimental** (format non documenté par Make).
+- ✅ **Testé avec une vraie IA (OpenAI, `gpt-4o`)** : une génération réelle a produit un scénario valide du premier coup. Un défaut a été trouvé et corrigé (l'IA avait inventé un opérateur de recherche Gmail `keyword:` ; le logiciel le nettoie désormais). **Conclusion : l'IA peut inventer des détails plausibles mais faux. Relisez toujours.** Seul OpenAI a été essayé ; Claude (Anthropic) est prévu mais non essayé.
+- ✅ **Import n8n vérifié dans un vrai n8n (n8n Cloud)** : le fichier généré pour un scénario (Gmail → Slack → Google Sheets) s'importe sans erreur ; les 3 nœuds, leurs liens, la note et leurs réglages sont reconnus. Les identifiants restent à connecter, c'est normal.
+- ⚠️ **Pas encore prouvé : le bon fonctionnement à l'exécution.** Aucun scénario n'a encore tourné avec des comptes connectés. Les 9 autres scénarios de la bibliothèque et le **blueprint Make** (expérimental, format non documenté par Make) n'ont pas été importés dans un vrai outil. C'est pour cela que le logiciel affiche « non testé » et ne passe à « testé » que **sur votre confirmation** après un vrai test.
 
 ---
 
@@ -135,8 +136,20 @@ Un fichier modèle `render.yaml` est fourni dans le dossier, à titre d'exemple 
 
 ---
 
+## 6 bis. Livrer un scénario à un client : méthode recommandée
+
+1. Décrivez le besoin dans le **Générateur** (outils, déclencheur, règles, exceptions), puis relisez le schéma et les étapes. Corrigez avec **Modifier**.
+2. Vérifiez à l'œil les valeurs que l'IA peut inventer (filtres, noms de champs, URL d'API).
+3. **Importez le fichier dans un n8n de test** : onglet **Fichiers** → **Copier**, puis dans n8n, workflow vide → clic sur le canevas → `Ctrl + V`. (Si le téléchargement est bloqué par le navigateur, le copier-coller évite le problème.) Contrôlez que les nœuds, les liens et les réglages s'affichent.
+4. Chez le client : connectez **ses** comptes (invitation ou connexion OAuth, jamais son mot de passe), testez avec des données fictives et vos propres adresses.
+5. N'activez qu'après un test réussi. Remettez au client la documentation générée (onglet **Documentation**).
+
+> Sur Render en offre gratuite, les données (comptes, scénarios) sont effacées à chaque redémarrage : copiez ou téléchargez vos fichiers dès qu'ils sont prêts, ou passez à l'offre payante avec disque.
+
+---
+
 ## 7. Et maintenant ?
 
-Ordre conseillé pour la suite : (1) votre premier essai avec une vraie clé d'IA et 3‑4 demandes réelles, (2) import d'un fichier généré dans votre n8n pour valider la structure en vrai, (3) passage à Firebase si vous voulez des comptes gérés par Google, (4) bac à sable d'agents, import Make par API.
+Ordre conseillé pour la suite : (1) offre Render payante avec disque pour ne plus perdre de données, (2) un premier test d'exécution réel d'un scénario avec des comptes connectés, (3) essai d'import dans Make, (4) passage à Firebase si vous voulez des comptes gérés par Google, (5) bac à sable d'agents, import Make par API.
 
 Pour toute question : www.veloraia.fr
