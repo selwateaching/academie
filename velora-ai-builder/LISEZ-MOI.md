@@ -151,6 +151,6 @@ Un fichier modèle `render.yaml` est fourni dans le dossier, à titre d'exemple 
 
 ## 7. Et maintenant ?
 
-Ordre conseillé pour la suite : (1) offre Render payante avec disque pour ne plus perdre de données, (2) un test d'exécution complet (Slack, Google Sheets connectés) puis un essai dans Make pour vérifier ses champs, (3) un premier groupe d'apprenants avec un code d'invitation, (4) passage à Firebase si vous voulez des comptes gérés par Google, (5) bac à sable d'agents, import Make par API.
+Ordre conseillé pour la suite : (1) ~~offre Render payante avec disque~~ *(fait : données conservées)*, (2) un test d'exécution complet (Slack, Google Sheets connectés) puis un essai dans Make pour vérifier ses champs, (3) un premier groupe d'apprenants avec un code d'invitation, (4) passage à Firebase si vous voulez des comptes gérés par Google, (5) bac à sable d'agents, import Make par API.
 
 Pour toute question : www.veloraia.fr
