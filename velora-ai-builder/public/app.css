@@ -147,7 +147,7 @@ code{background:#EEF2F7;padding:1px 6px;border-radius:5px;font-size:.9em}pre cod
 /* Modale & toasts */
 .overlay{position:fixed;inset:0;background:rgba(16,24,39,.55);display:grid;place-items:center;padding:20px;z-index:50;animation:fade .15s}
 .modal{background:#fff;border-radius:14px;box-shadow:var(--sh-l);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:26px}
-.modal h2{margin-bottom:6px}.modal .row.end{justify-content:flex-end;margin-top:18px}
+.modal h2{margin-bottom:6px}.modal .row.end{justify-content:flex-end;margin-top:18px;position:sticky;bottom:-26px;background:#fff;padding:12px 0 2px;z-index:1}
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:60;max-width:380px}
 .toast{background:var(--night);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--sh-l);font-size:14px;display:flex;gap:10px;animation:fade .2s}
 .toast.err{background:#7F1D1D}.toast.ok{background:#14532D}
