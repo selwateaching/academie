@@ -11,6 +11,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.setdefault("SECRET_KEY", "test-secret")
 os.environ["PAYMENT_MODE"] = "demo"
+os.environ["ALLOW_DEMO_PAYMENTS"] = "1"
 
 import server  # noqa: E402
 import store as db  # noqa: E402
@@ -549,6 +550,12 @@ class VirementModeTests(Base):
         r = self.post("/api/checkout", {"level": "cm1"})
         self.assertEqual(r.status_code, 409)
         self.assertEqual(self.c.get("/api/me").get_json()["payments"], [])
+
+    def test_demo_without_second_lock_stays_closed(self):
+        with mock.patch.dict(os.environ, {"PAYMENT_MODE": "demo", "ALLOW_DEMO_PAYMENTS": ""}):
+            self.assertEqual(self.c.get("/api/me").get_json()["config"]["payment"], "virement")
+        with mock.patch.dict(os.environ, {"PAYMENT_MODE": "demo", "ALLOW_DEMO_PAYMENTS": "1"}):
+            self.assertEqual(self.c.get("/api/me").get_json()["config"]["payment"], "demo")
 
     def test_demo_confirmation_page_is_closed(self):
         self._virement()

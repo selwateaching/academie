@@ -9,6 +9,7 @@ Variables d'environnement :
   BASE_URL              adresse publique du site, ex. https://tadriss-maths.onrender.com
   PAYMENT_MODE          virement (PAR DÉFAUT : le parent écrit sur WhatsApp, l'abonnement est activé à la main dans /#/admin
                         après le virement), chargily (carte CIB/Edahabia) ou demo (paiement SIMULÉ, gratuit : jamais en ligne)
+  ALLOW_DEMO_PAYMENTS   1 pour autoriser le simulateur (PAYMENT_MODE=demo) : développement et tests uniquement
   CONTACT_WHATSAPP      numéro WhatsApp professionnel affiché en mode virement, au format international (ex. 2135XXXXXXXX)
   CHARGILY_SECRET_KEY   clé secrète Chargily (clé de TEST tant que CHARGILY_MODE=test)
   CHARGILY_MODE         test (par défaut) ou live
@@ -116,6 +117,8 @@ def create_app(database_url=None):
         # Par sécurité, tout ce qui n'est pas explicitement "chargily" ou "demo" donne "virement" :
         # le simulateur « demo » active un abonnement SANS paiement, il ne doit jamais être le défaut.
         m = os.environ.get("PAYMENT_MODE", "").strip().lower()
+        if m == "demo" and os.environ.get("ALLOW_DEMO_PAYMENTS") != "1":
+            return "virement"  # même si PAYMENT_MODE=demo traîne dans la configuration, le simulateur reste fermé sans ce second verrou
         return m if m in ("chargily", "demo") else "virement"
 
     def contact_whatsapp():
