@@ -15,13 +15,16 @@ Variables d'environnement :
   CHAT_MODEL            modèle du tuteur (par défaut claude-haiku-5-5, le moins cher)
   CHAT_DAILY_LIMIT      questions par jour et par compte (par défaut 20 ; les administrateurs sont illimités)
   CONTACT_EMAIL         adresse qui reçoit les messages du formulaire de contact (par défaut contact@veloraia.fr)
-  SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD
-                        (facultatif) envoi des messages de contact par e-mail ; sans cela ils sont seulement
-                        enregistrés et visibles dans le tableau de bord administrateur
+  SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM
+                        (facultatif) envoi d'e-mails : lien « mot de passe oublié » aux clients et messages de contact.
+                        Sans cela, les demandes et les messages sont seulement enregistrés et visibles dans le tableau
+                        de bord administrateur (l'administrateur donne alors un mot de passe temporaire).
+                        MAIL_FROM = adresse d'expéditeur (par défaut SMTP_USER) ; port 465 = connexion SSL, sinon STARTTLS
   ABONNEMENTS_ACTIFS    0 pour tout ouvrir à tout le monde ; absent ou autre = seule la démo est gratuite
                         (3 compétences par niveau), le reste demande un abonnement ; les administrateurs ont toujours tout
 """
 import os
+import hashlib
 import re
 import secrets
 import smtplib
@@ -224,20 +227,112 @@ def create_app(database_url=None):
             session["uid"], session["pid"] = uid, pid
             return jsonify(me_payload(conn))
 
+    # ---------- e-mails ----------
+    def mail_configured():
+        return bool(os.environ.get("SMTP_HOST"))
+
+    def send_mail(to, subject, text, reply_to=None):
+        """Envoie un e-mail par SMTP (lève une exception en cas d'échec)."""
+        m = EmailMessage()
+        m["Subject"] = subject
+        m["From"] = os.environ.get("MAIL_FROM") or os.environ.get("SMTP_USER") or contact_address()
+        m["To"] = to
+        if reply_to:
+            m["Reply-To"] = reply_to
+        m.set_content(text)
+        host, port = os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PORT", "587"))
+        if port == 465:
+            s = smtplib.SMTP_SSL(host, port, timeout=20)
+        else:
+            s = smtplib.SMTP(host, port, timeout=20)
+        with s:
+            if port != 465:
+                s.starttls()
+            if os.environ.get("SMTP_USER"):
+                s.login(os.environ["SMTP_USER"], os.environ.get("SMTP_PASSWORD", ""))
+            s.send_message(m)
+
+    RESET_MINUTES = 60
+
+    def reset_mail(link, lang):
+        fr = ("Tadriss Sciences : réinitialiser ton mot de passe",
+              "Bonjour,\n\nTu as demandé à changer ton mot de passe sur Tadriss Sciences.\n"
+              "Clique sur ce lien pour en choisir un nouveau (valable %d minutes, une seule fois) :\n\n%s\n\n"
+              "Si tu n'es pas à l'origine de cette demande, ignore simplement ce message : ton mot de passe ne change pas.\n"
+              % (RESET_MINUTES, link))
+        ar = ("تدريس العلوم : إعادة تعيين كلمة المرور",
+              "مرحبا،\n\nطلبتَ تغيير كلمة المرور في تدريس العلوم.\n"
+              "اضغط على هذا الرابط لاختيار كلمة مرور جديدة (صالح لمدة %d دقيقة ولمرة واحدة) :\n\n%s\n\n"
+              "إذا لم تكن أنت من طلب ذلك، تجاهل هذه الرسالة : كلمة المرور لن تتغير.\n" % (RESET_MINUTES, link))
+        first, second = (ar, fr) if lang == "ar" else (fr, ar)
+        return first[0], first[1] + "\n------------------------------\n\n" + second[1]
+
+    def note_request(email):
+        """Repli : la demande apparaît dans le tableau de bord de l'administrateur (une seule par adresse)."""
+        with engine.begin() as conn:
+            if not conn.execute(select(db.pw_requests.c.id).where(db.pw_requests.c.email == email)).first():
+                conn.execute(db.pw_requests.insert().values(email=email, created_at=db.now()))
+
+    def mail_reset(email, link, lang):
+        try:
+            subject, body = reset_mail(link, lang)
+            send_mail(email, subject, body)
+        except Exception as e:  # e-mail non parti : l'administrateur voit la demande et peut aider
+            app.logger.warning("e-mail de réinitialisation non envoyé : %s", e)
+            note_request(email)
+
     @app.post("/api/forgot")
     def forgot():
-        """Mot de passe oublié : pas d'envoi d'e-mail ; la demande est notée et l'administrateur
-        donne un mot de passe temporaire. La réponse est la même que le compte existe ou non."""
+        """Mot de passe oublié : si l'envoi d'e-mails est configuré, le client reçoit un lien à usage unique ;
+        sinon (ou si l'envoi échoue) la demande est notée et l'administrateur donne un mot de passe temporaire.
+        La réponse est la même que le compte existe ou non."""
         if too_many(f"forgot:{request.remote_addr}", 5, 3600):
             return err("Trop d'essais, réessaie dans quelques minutes.", 429)
-        email = str((request.get_json(silent=True) or {}).get("email", "")).strip().lower()
+        d = request.get_json(silent=True) or {}
+        email = str(d.get("email", "")).strip().lower()
+        lang = "ar" if d.get("lang") == "ar" else "fr"
         if not EMAIL_RE.match(email):
             return err("Adresse e-mail invalide.")
+        if not mail_configured():
+            with engine.begin() as conn:
+                if conn.execute(select(db.users.c.id).where(db.users.c.email == email)).first():
+                    note_request(email)
+            return jsonify(ok=True, mail=False)
+        if too_many(f"forgotmail:{email}", 3, 3600):  # évite d'inonder une boîte mail
+            return jsonify(ok=True, mail=True)
         with engine.begin() as conn:
-            if conn.execute(select(db.users.c.id).where(db.users.c.email == email)).first() and not conn.execute(
-                    select(db.pw_requests.c.id).where(db.pw_requests.c.email == email)).first():
-                conn.execute(db.pw_requests.insert().values(email=email, created_at=db.now()))
-        return jsonify(ok=True)
+            u = conn.execute(select(db.users.c.id).where(db.users.c.email == email)).first()
+            if not u:
+                return jsonify(ok=True, mail=True)
+            token = secrets.token_urlsafe(32)
+            conn.execute(db.pw_tokens.delete().where(db.pw_tokens.c.user_id == u[0]))
+            conn.execute(db.pw_tokens.insert().values(
+                user_id=u[0], token_hash=hashlib.sha256(token.encode()).hexdigest(),
+                expires_at=db.now() + timedelta(minutes=RESET_MINUTES), created_at=db.now()))
+        link = "%s/#/nouveau-mot-de-passe/%s" % (base_url(), token)
+        threading.Thread(target=mail_reset, args=(email, link, lang), daemon=True).start()
+        return jsonify(ok=True, mail=True)
+
+    @app.post("/api/reset-password")
+    def reset_password():
+        """Choisit un nouveau mot de passe grâce au lien reçu par e-mail (valable une fois, expire)."""
+        if too_many("resetpw:" + (request.remote_addr or ""), 10, 3600):
+            return err("Trop d'essais, réessaie dans quelques minutes.", 429)
+        d = request.get_json(silent=True) or {}
+        token, password = str(d.get("token", "")), str(d.get("password", ""))
+        if len(password) < 8:
+            return err("Le mot de passe doit avoir au moins 8 caractères.")
+        with engine.begin() as conn:
+            row = conn.execute(select(db.pw_tokens).where(
+                db.pw_tokens.c.token_hash == hashlib.sha256(token.encode()).hexdigest())).mappings().first()
+            if not row or row["expires_at"] < db.now():
+                return err("Ce lien n'est plus valable. Demande-en un nouveau.", 410)
+            conn.execute(db.users.update().where(db.users.c.id == row["user_id"])
+                         .values(pw_hash=generate_password_hash(password)))
+            conn.execute(db.pw_tokens.delete().where(db.pw_tokens.c.user_id == row["user_id"]))
+            conn.execute(db.pw_requests.delete().where(db.pw_requests.c.email == select(db.users.c.email).where(
+                db.users.c.id == row["user_id"]).scalar_subquery()))
+            return jsonify(ok=True)
 
     @app.post("/api/login")
     def login():
@@ -662,22 +757,12 @@ def create_app(database_url=None):
         return os.environ.get("CONTACT_EMAIL", "contact@veloraia.fr")
 
     def mail_contact(name, email, text):
-        """Envoie le message par SMTP si le serveur est configuré ; sinon il reste dans la base (tableau de bord)."""
-        host = os.environ.get("SMTP_HOST")
-        if not host:
+        """Envoie le message par e-mail si le serveur est configuré ; sinon il reste dans la base (tableau de bord)."""
+        if not mail_configured():
             return
         try:
-            m = EmailMessage()
-            m["Subject"] = "Tadriss Sciences : message de %s" % name
-            m["From"] = os.environ.get("SMTP_USER") or contact_address()
-            m["To"] = contact_address()
-            m["Reply-To"] = email
-            m.set_content("De : %s <%s>\n\n%s" % (name, email, text))
-            with smtplib.SMTP(host, int(os.environ.get("SMTP_PORT", "587")), timeout=20) as s:
-                s.starttls()
-                if os.environ.get("SMTP_USER"):
-                    s.login(os.environ["SMTP_USER"], os.environ.get("SMTP_PASSWORD", ""))
-                s.send_message(m)
+            send_mail(contact_address(), "Tadriss Sciences : message de %s" % name,
+                      "De : %s <%s>\n\n%s" % (name, email, text), reply_to=email)
         except Exception as e:  # le message est déjà enregistré
             app.logger.warning("e-mail de contact non envoyé : %s", e)
 
