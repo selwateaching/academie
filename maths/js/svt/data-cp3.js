@@ -1,0 +1,58 @@
+/* SVT, CP : programme complet (alimentation, hygiène, saisons, croissance). */
+(function () { const d = window.SVT_DATA.cp;
+d.courses.push(
+  { id: 'cp-svt-aliments', icon: '🍎', t: ['Bien manger', 'الأكل الجيّد'],
+    i: ['Pour grandir et avoir de l’énergie, je mange des aliments variés. Découvrons-les.', 'لكي أنمو وأملك الطاقة آكل أغذية متنوّعة. هيا نكتشفها.'],
+    steps: [
+      [['Les fruits et les légumes', 'الفواكه والخضر'], ['Les <b>fruits</b> et les <b>légumes</b> me donnent des vitamines. J’en mange tous les jours.', 'تعطيني <b>الفواكه</b> و<b>الخضر</b> الفيتامينات. آكل منها كل يوم.'],
+        ['row', [['🍎', 'pomme', 'تفّاحة'], ['🥕', 'carotte', 'جزرة'], ['🍊', 'orange', 'برتقالة'], ['🥬', 'salade', 'خسّ']]]],
+      [['Le pain, le lait et la viande', 'الخبز والحليب واللحم'], ['Le pain me donne de la force. Le lait rend mes os solides. La viande, le poisson et les œufs m’aident à grandir.', 'يعطيني الخبز القوّة. ويجعل الحليب عظامي صلبة. ويساعدني اللحم والسمك والبيض على النموّ.'],
+        ['row', [['🍞', 'pain', 'خبز'], ['🥛', 'lait', 'حليب'], ['🥚', 'œuf', 'بيضة'], ['🐟', 'poisson', 'سمك']]]],
+      [['Boire de l’eau', 'شرب الماء'], ['Je bois de l’eau tout au long de la journée. Les boissons très sucrées sont mauvaises pour mes dents.', 'أشرب الماء طوال اليوم. والمشروبات المحلّاة كثيرًا مضرّة بأسناني.'],
+        ['cols', ['Bon pour moi', 'مفيد لي', [['l’eau', 'الماء'], ['un fruit', 'فاكهة']]], ['À limiter', 'أقلّل منه', [['les bonbons', 'الحلوى'], ['les sodas', 'المشروبات الغازية']]]]],
+      [['Les trois repas', 'الوجبات الثلاث'], ['Je mange le matin, à midi et le soir. Le petit déjeuner est important pour bien travailler à l’école.', 'آكل صباحًا وظهرًا ومساءً. ووجبة الفطور مهمّة لأعمل جيّدًا في المدرسة.']],
+    ],
+    recap: [['Je mange des fruits et des légumes chaque jour.', 'آكل الفواكه والخضر كل يوم.'], ['Le lait rend les os solides.', 'الحليب يجعل العظام صلبة.'], ['Je bois surtout de l’eau.', 'أشرب الماء خاصّة.']],
+    quiz: [[['Quel aliment rend les os solides ?', 'أيّ غذاء يجعل العظام صلبة ؟'], [['le lait', 'الحليب'], ['les bonbons', 'الحلوى']], 0], [['Quelle boisson est la meilleure ?', 'أيّ مشروب هو الأفضل ؟'], [['l’eau', 'الماء'], ['le soda', 'المشروب الغازي']], 0]] },
+  { id: 'cp-svt-hygiene', icon: '🧼', t: ['Je suis propre', 'أنا نظيف'],
+    i: ['Être propre me protège des maladies. Quels gestes dois-je faire chaque jour ?', 'النظافة تحميني من الأمراض. ما الحركات التي عليّ فعلها كل يوم ؟'],
+    steps: [
+      [['Me laver les mains', 'غسل اليدين'], ['Je me lave les mains avec du savon avant de manger, après les toilettes et après avoir joué dehors.', 'أغسل يديّ بالصابون قبل الأكل وبعد قضاء الحاجة وبعد اللعب في الخارج.'],
+        ['row', [['🧼', 'savon', 'صابون'], ['🚰', 'eau', 'ماء'], ['🧻', 'serviette', 'منشفة']]]],
+      [['Me brosser les dents', 'تنظيف الأسنان'], ['Je me brosse les dents le matin et le soir avec une brosse à dents et du dentifrice.', 'أنظّف أسناني صباحًا ومساءً بفرشاة الأسنان ومعجونها.'],
+        ['row', [['🪥', 'brosse à dents', 'فرشاة أسنان'], ['😁', 'dents propres', 'أسنان نظيفة']]]],
+      [['Me laver et m’habiller propre', 'الاستحمام واللباس النظيف'], ['Je prends une douche souvent et je change de vêtements propres. Je coupe mes ongles.', 'أستحمّ كثيرًا وأغيّر ملابسي بأخرى نظيفة. وأقصّ أظافري.'],
+        ['row', [['🚿', 'douche', 'دوش'], ['👕', 'vêtements propres', 'ملابس نظيفة'], ['✂️', 'ongles courts', 'أظافر قصيرة']]]],
+      [['Une classe propre', 'قسم نظيف'], ['Je jette les papiers à la poubelle. Ma classe et ma cour restent propres.', 'أرمي الأوراق في سلّة المهملات. فيبقى قسمي وساحتي نظيفين.']],
+    ],
+    recap: [['Je me lave les mains avant de manger.', 'أغسل يديّ قبل الأكل.'], ['Je me brosse les dents deux fois par jour.', 'أنظّف أسناني مرّتين في اليوم.'], ['Je jette les papiers à la poubelle.', 'أرمي الأوراق في سلّة المهملات.']],
+    quiz: [[['Quand me lave-je les mains ?', 'متى أغسل يديّ ؟'], [['avant de manger', 'قبل الأكل'], ['jamais', 'أبدًا']], 0], [['Combien de fois me brosse-je les dents ?', 'كم مرّة أنظّف أسناني ؟'], [['deux fois par jour', 'مرّتين في اليوم'], ['une fois par mois', 'مرّة في الشهر']], 0]] },
+  { id: 'cp-svt-saisons', icon: '🍂', t: ['Les quatre saisons', 'الفصول الأربعة'],
+    i: ['Au cours d’une année, le temps change. Il y a quatre saisons. Lesquelles ?', 'خلال السنة يتغيّر الطقس. هناك أربعة فصول. ما هي ؟'],
+    steps: [
+      [['Les quatre saisons', 'الفصول الأربعة'], ['Il y a le <b>printemps</b>, l’<b>été</b>, l’<b>automne</b> et l’<b>hiver</b>. Elles reviennent chaque année dans le même ordre.', 'هناك <b>الربيع</b> و<b>الصيف</b> و<b>الخريف</b> و<b>الشتاء</b>. وتعود كل سنة بالترتيب نفسه.'],
+        ['cycle', [['🌸', 'printemps', 'ربيع'], ['☀️', 'été', 'صيف'], ['🍂', 'automne', 'خريف'], ['❄️', 'hiver', 'شتاء']]]],
+      [['Que voit-on au printemps et en été ?', 'ماذا نرى في الربيع والصيف ؟'], ['Au printemps, les fleurs s’ouvrent. En été, il fait très chaud et les jours sont longs : on va à la plage.', 'في الربيع تتفتّح الأزهار. وفي الصيف يشتدّ الحرّ وتطول الأيّام : نذهب إلى الشاطئ.'],
+        ['row', [['🌷', 'fleurs', 'أزهار'], ['🏖️', 'plage', 'شاطئ']]]],
+      [['Que voit-on en automne et en hiver ?', 'ماذا نرى في الخريف والشتاء ؟'], ['En automne, les feuilles tombent des arbres. En hiver, il fait froid et il pleut souvent.', 'في الخريف تسقط الأوراق من الأشجار. وفي الشتاء يكون الجوّ باردًا ويكثر المطر.'],
+        ['row', [['🍁', 'feuilles mortes', 'أوراق ساقطة'], ['🌧️', 'pluie', 'مطر']]]],
+      [['Les vêtements des saisons', 'ملابس الفصول'], ['En hiver, je porte un manteau et une écharpe. En été, je mets un short et un chapeau.', 'في الشتاء ألبس معطفًا ووشاحًا. وفي الصيف ألبس سروالًا قصيرًا وقبّعة.']],
+    ],
+    recap: [['Il y a quatre saisons.', 'هناك أربعة فصول.'], ['En automne, les feuilles tombent.', 'في الخريف تسقط الأوراق.'], ['En été, il fait très chaud.', 'في الصيف يشتدّ الحرّ.']],
+    quiz: [[['Combien y a-t-il de saisons ?', 'كم عدد الفصول ؟'], [['quatre', 'أربعة'], ['deux', 'اثنان']], 0], [['Quand les feuilles tombent-elles ?', 'متى تسقط الأوراق ؟'], [['en automne', 'في الخريف'], ['au printemps', 'في الربيع']], 0]] },
+  { id: 'cp-svt-grandir', icon: '👶', t: ['Je grandis', 'أنا أكبر'],
+    i: ['Tout le monde change en grandissant. Comment grandit-on ? De quoi ai-je besoin ?', 'يتغيّر الجميع وهم يكبرون. كيف نكبر ؟ وماذا أحتاج ؟'],
+    steps: [
+      [['Les âges de la vie', 'مراحل الحياة'], ['On naît bébé, puis on devient enfant, adolescent, adulte, puis personne âgée. On grandit toute sa vie.', 'نولد رضيعًا ثم نصبح طفلًا ثم مراهقًا ثم راشدًا ثم مسنًّا. ونتغيّر طوال الحياة.'],
+        ['cycle', [['👶', 'bébé', 'رضيع'], ['🧒', 'enfant', 'طفل'], ['🧑', 'adulte', 'راشد'], ['👴', 'personne âgée', 'مسنّ']]]],
+      [['Je grandis comment ?', 'كيف أكبر ؟'], ['Ma taille et mon poids augmentent. Mes dents de lait tombent et de nouvelles dents poussent.', 'يزداد طولي ووزني. وتسقط أسناني اللبنية وتنبت أسنان جديدة.'],
+        ['row', [['📏', 'taille', 'طول'], ['⚖️', 'poids', 'وزن'], ['🦷', 'dents', 'أسنان']]]],
+      [['Ce dont j’ai besoin', 'ما أحتاج إليه'], ['Pour bien grandir, je mange varié, je dors assez, je joue et je fais du sport.', 'لكي أنمو جيّدًا آكل متنوّعًا وأنام كفاية وألعب وأمارس الرياضة.'],
+        ['row', [['🍽️', 'manger', 'الأكل'], ['😴', 'dormir', 'النوم'], ['⚽', 'jouer', 'اللعب']]]],
+      [['Les animaux et les plantes grandissent aussi', 'الحيوانات والنباتات تكبر أيضًا'], ['Un chiot devient un chien. Une graine devient une plante. Tous les êtres vivants grandissent.', 'الجرو يصبح كلبًا. والبذرة تصبح نباتًا. وكل الكائنات الحيّة تنمو.'],
+        ['row', [['🐶', 'chiot', 'جرو'], ['🐕', 'chien', 'كلب'], ['🌱', 'pousse', 'نبتة']]]],
+    ],
+    recap: [['On grandit toute sa vie.', 'نتغيّر طوال حياتنا.'], ['Pour grandir, je mange bien et je dors assez.', 'لكي أنمو آكل جيّدًا وأنام كفاية.'], ['Tous les êtres vivants grandissent.', 'كل الكائنات الحيّة تنمو.']],
+    quiz: [[['Un bébé devient…', 'الرضيع يصبح…'], [['un enfant', 'طفلًا'], ['une graine', 'بذرة']], 0], [['Pour bien grandir, je…', 'لكي أنمو جيّدًا…'], [['dors assez', 'أنام كفاية'], ['ne mange pas', 'لا آكل']], 0]] }
+);
+})();

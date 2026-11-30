@@ -8,7 +8,7 @@ J('courses.js');
 const f = `courses-${lv}.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', f))) J(f);
 const arf = `lang/ar-courses-${lv}.js`; J('lang/ar-figs.js'); window.AR_COURSES = {};
 if (fs.existsSync(path.resolve(__dirname, '..', 'js', arf))) J(arf);
-const svtData = `svt/data-${lv}.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svtData))) { J(svtData); const svt2 = `svt/data-${lv}2.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svt2))) J(svt2); J('svt/courses.js'); }
+const svtData = `svt/data-${lv}.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svtData))) { J(svtData); const svt2 = `svt/data-${lv}2.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svt2))) J(svt2); const svt3 = `svt/data-${lv}3.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svt3))) J(svt3); J('svt/courses.js'); }
 const ar = window.AR_COURSES, figs = window.AR_FIGS, K = window.CourseKit;
 const mine = window.COURSES.filter((c) => c.level === lv);
 let bad = 0; const err = (m) => { bad++; console.log('ERREUR', m); };

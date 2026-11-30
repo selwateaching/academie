@@ -1,0 +1,57 @@
+/* SVT, CM1 : programme complet (respiration, fleur et pollinisation, vertébrés, eau potable). */
+(function () { const d = window.SVT_DATA.cm1;
+d.courses.push(
+  { id: 'cm1-svt-respiration', icon: '🫁', t: ['La respiration chez l’être humain', 'التنفّس عند الإنسان'],
+    i: ['Nous respirons sans cesse, même en dormant. Par où passe l’air et que devient-il ?', 'نتنفّس باستمرار حتى ونحن نيام. من أين يمرّ الهواء وماذا يحدث له ؟'],
+    steps: [
+      [['Le trajet de l’air', 'مسار الهواء'], ['L’air entre par le nez, passe par la trachée, puis les bronches, et arrive dans les <b>poumons</b>.', 'يدخل الهواء من الأنف ويمرّ بالقصبة الهوائية ثمّ بالشعب الهوائية ويصل إلى <b>الرئتين</b>.'],
+        ['row', [['👃', 'nez', 'الأنف'], ['🌬️', 'trachée', 'القصبة الهوائية'], ['🫁', 'poumons', 'الرئتان']]]],
+      [['Inspiration et expiration', 'الشهيق والزفير'], ['À l’<b>inspiration</b>, la cage thoracique se soulève et les poumons se remplissent d’air. À l’<b>expiration</b>, ils se vident.', 'عند <b>الشهيق</b> يرتفع القفص الصدري وتمتلئ الرئتان بالهواء. وعند <b>الزفير</b> تفرغان.'],
+        ['cols', ['Inspiration', 'الشهيق', [['air entre', 'يدخل الهواء'], ['poumons gonflés', 'الرئتان منتفختان']]], ['Expiration', 'الزفير', [['air sort', 'يخرج الهواء'], ['poumons dégonflés', 'الرئتان منكمشتان']]]]],
+      [['Ce qui change dans l’air', 'ما الذي يتغيّر في الهواء'], ['L’air inspiré contient environ 21 % de dioxygène. L’air expiré en contient moins et plus de dioxyde de carbone. Le sang prend le dioxygène et rejette le dioxyde de carbone.', 'يحتوي الهواء المستنشق على نحو 21 % من ثنائي الأكسجين. والهواء المزفور يحتوي على أقلّ منه وعلى مزيد من ثنائي أكسيد الكربون. ويأخذ الدم ثنائي الأكسجين ويطرح ثنائي أكسيد الكربون.'],
+        ['bars', [['air inspiré (O₂)', 'هواء مستنشق (O₂)', 21, '#0ea5e9'], ['air expiré (O₂)', 'هواء مزفور (O₂)', 16, '#16a34a']]]],
+      [['Protéger ses poumons', 'حماية الرئتين'], ['La fumée de cigarette et la pollution abîment les poumons. Faire du sport et respirer l’air pur les renforce.', 'دخان السجائر والتلوّث يتلفان الرئتين. وتقوّيهما الرياضة والهواء النقي.']],
+    ],
+    recap: [['L’air passe par le nez, la trachée, les bronches et les poumons.', 'يمرّ الهواء بالأنف فالقصبة فالشعب فالرئتين.'], ['L’air expiré contient plus de dioxyde de carbone.', 'الهواء المزفور فيه ثنائي أكسيد الكربون أكثر.'], ['Le tabac abîme les poumons.', 'التبغ يتلف الرئتين.']],
+    quiz: [[['Quel gaz le sang prend-il dans les poumons ?', 'أيّ غاز يأخذه الدم في الرئتين ؟'], [['le dioxygène', 'ثنائي الأكسجين'], ['le dioxyde de carbone', 'ثنائي أكسيد الكربون']], 0], [['À l’inspiration, les poumons…', 'عند الشهيق تكون الرئتان…'], [['se remplissent d’air', 'تمتلئان بالهواء'], ['se vident', 'تفرغان']], 0]] },
+  { id: 'cm1-svt-fleur-pollinisation', icon: '🌼', t: ['La fleur et la pollinisation', 'الزهرة والتلقيح'],
+    i: ['Comment une fleur donne-t-elle un fruit ? Les insectes jouent un grand rôle.', 'كيف تعطي الزهرة ثمرة ؟ للحشرات دور كبير.'],
+    steps: [
+      [['Les parties d’une fleur', 'أجزاء الزهرة'], ['Une fleur a des <b>pétales</b> colorés, des <b>étamines</b> qui fabriquent le pollen et un <b>pistil</b> qui contient les ovules.', 'للزهرة <b>بتلات</b> ملوّنة و<b>أسدية</b> تصنع حبوب اللقاح و<b>مدقّة</b> تحتوي على البويضات.'],
+        ['parts', '🌼', [['', 'pétale', 'بتلة'], ['', 'étamine', 'سداة'], ['', 'pistil', 'مدقّة']]]],
+      [['La pollinisation', 'التلقيح'], ['Le <b>pollen</b> des étamines doit arriver sur le pistil : c’est la <b>pollinisation</b>. Les insectes, le vent ou l’eau le transportent.', 'يجب أن تصل حبوب <b>اللقاح</b> من الأسدية إلى المدقّة : وهذا هو <b>التلقيح</b>. وتنقلها الحشرات أو الريح أو الماء.'],
+        ['row', [['🐝', 'abeille', 'نحلة'], ['🌼', 'fleur', 'زهرة'], ['💨', 'vent', 'ريح']]]],
+      [['De la fleur au fruit', 'من الزهرة إلى الثمرة'], ['Après la fécondation, l’ovule devient une graine et l’ovaire devient le fruit. Les pétales se fanent.', 'بعد الإخصاب تصبح البويضة بذرة ويصبح المبيض ثمرة. وتذبل البتلات.'],
+        ['cycle', [['🌸', 'fleur', 'زهرة'], ['🌼', 'pollinisation', 'تلقيح'], ['🍑', 'fruit', 'ثمرة'], ['🌰', 'graine', 'بذرة']]]],
+      [['La dispersion des graines', 'انتشار البذور'], ['Les graines voyagent : le vent (pissenlit), les animaux (graines accrochées au pelage) ou l’eau les emportent. Elles germent ailleurs.', 'تنتقل البذور : تحملها الريح (الهندباء البرّية) أو الحيوانات (بذور تعلق بالفرو) أو الماء. فتنبت في مكان آخر.']],
+    ],
+    recap: [['Le pollen est fabriqué par les étamines.', 'تصنع الأسدية حبوب اللقاح.'], ['La pollinisation amène le pollen sur le pistil.', 'التلقيح ينقل حبوب اللقاح إلى المدقّة.'], ['L’ovule devient une graine, l’ovaire un fruit.', 'تصبح البويضة بذرة والمبيض ثمرة.']],
+    quiz: [[['Qui fabrique le pollen ?', 'من يصنع حبوب اللقاح ؟'], [['les étamines', 'الأسدية'], ['les pétales', 'البتلات']], 0], [['Qui transporte le pollen ?', 'من ينقل حبوب اللقاح ؟'], [['les insectes et le vent', 'الحشرات والريح'], ['les racines', 'الجذور']], 0]] },
+  { id: 'cm1-svt-vertebres', icon: '🦴', t: ['Les vertébrés et les invertébrés', 'الفقاريات واللافقاريات'],
+    i: ['Certains animaux ont un squelette interne avec une colonne vertébrale, d’autres non. Classons-les.', 'بعض الحيوانات لها هيكل داخلي وعمود فقري وبعضها لا. هيا نصنّفها.'],
+    steps: [
+      [['Vertébrés et invertébrés', 'الفقاريات واللافقاريات'], ['Un <b>vertébré</b> a une colonne vertébrale. Un <b>invertébré</b> n’en a pas : insectes, araignées, escargots, vers.', 'للـ<b>فقاري</b> عمود فقري. أمّا <b>اللافقاري</b> فليس له عمود فقري : الحشرات والعناكب والحلزون والديدان.'],
+        ['cols', ['Vertébrés', 'فقاريات', [['chat', 'قطّ'], ['poisson', 'سمك']]], ['Invertébrés', 'لافقاريات', [['escargot', 'حلزون'], ['fourmi', 'نملة']]]]],
+      [['Les cinq groupes de vertébrés', 'مجموعات الفقاريات الخمس'], ['Mammifères (poils, lait), oiseaux (plumes, ailes), reptiles (écailles sèches), amphibiens (peau nue et humide), poissons (écailles, branchies).', 'الثدييات (شعر وحليب) والطيور (ريش وأجنحة) والزواحف (حراشف جافّة) والبرمائيات (جلد عارٍ رطب) والأسماك (حراشف وخياشيم).'],
+        ['row', [['🐈', 'mammifère', 'ثدييّ'], ['🐓', 'oiseau', 'طائر'], ['🐍', 'reptile', 'زاحف'], ['🐸', 'amphibien', 'برمائي'], ['🐟', 'poisson', 'سمكة']]]],
+      [['Les invertébrés', 'اللافقاريات'], ['Insectes (6 pattes), araignées (8 pattes), mollusques (corps mou, souvent une coquille) et vers (corps allongé).', 'الحشرات (6 أرجل) والعناكب (8 أرجل) والرخويات (جسم رخو وغالبًا صدفة) والديدان (جسم مستطيل).'],
+        ['row', [['🐜', 'insecte', 'حشرة'], ['🕷️', 'araignée', 'عنكبوت'], ['🐌', 'mollusque', 'رخوي'], ['🪱', 'ver', 'دودة']]]],
+      [['Pourquoi classer ?', 'لماذا نصنّف ؟'], ['Classer aide à comprendre les ressemblances entre les animaux et à les reconnaître plus facilement.', 'يساعدنا التصنيف على فهم أوجه الشبه بين الحيوانات وتمييزها بسهولة.']],
+    ],
+    recap: [['Les vertébrés ont une colonne vertébrale.', 'للفقاريات عمود فقري.'], ['Il y a 5 groupes de vertébrés.', 'هناك 5 مجموعات من الفقاريات.'], ['Les insectes et les escargots sont des invertébrés.', 'الحشرات والحلزون لافقاريات.']],
+    quiz: [[['Le poisson est…', 'السمكة…'], [['un vertébré', 'فقاري'], ['un invertébré', 'لافقاري']], 0], [['Combien de pattes a un insecte ?', 'كم رجلًا للحشرة ؟'], [['six', 'ست'], ['huit', 'ثماني']], 0]] },
+  { id: 'cm1-svt-eau-potable', icon: '🚰', t: ['L’eau potable', 'الماء الصالح للشرب'],
+    i: ['D’où vient l’eau du robinet ? Comment devient-elle potable ?', 'من أين يأتي ماء الحنفية ؟ وكيف يصبح صالحًا للشرب ؟'],
+    steps: [
+      [['D’où vient l’eau ?', 'من أين يأتي الماء ؟'], ['On pompe l’eau dans les barrages, les rivières et les nappes souterraines. On dessale aussi l’eau de mer dans certaines villes algériennes.', 'نضخّ الماء من السدود والأودية والمياه الجوفية. ونحلّي ماء البحر أيضًا في بعض المدن الجزائرية.'],
+        ['row', [['🏞️', 'barrage', 'سدّ'], ['🕳️', 'forage', 'بئر ارتوازية'], ['🌊', 'mer', 'بحر']]]],
+      [['Rendre l’eau potable', 'جعل الماء صالحًا للشرب'], ['À la station, on filtre l’eau pour enlever la terre, puis on la désinfecte avec du chlore pour tuer les microbes.', 'في المحطّة نصفّي الماء لإزالة التراب ثمّ نعقّمه بالكلور لقتل الجراثيم.'],
+        ['cycle', [['🏞️', 'eau brute', 'ماء خام'], ['🏖️', 'filtration', 'ترشيح'], ['🧴', 'chlore', 'كلور'], ['🚰', 'eau potable', 'ماء صالح للشرب']]]],
+      [['Pourquoi est-ce important ?', 'لماذا هذا مهمّ ؟'], ['L’eau sale transporte des microbes qui donnent le choléra ou la typhoïde. Il ne faut pas boire l’eau d’un puits non contrôlé.', 'الماء الملوّث ينقل جراثيم تسبّب الكوليرا والتيفوئيد. ويجب ألّا نشرب من بئر غير مراقبة.'],
+        ['row', [['🦠', 'microbes', 'جراثيم'], ['🚫', 'eau non contrôlée', 'ماء غير مراقب']]]],
+      [['Économiser l’eau', 'الاقتصاد في الماء'], ['L’eau douce est rare, surtout en Algérie. Réparer les fuites et fermer le robinet permet d’économiser des litres.', 'الماء العذب نادر خاصة في الجزائر. وإصلاح التسرّبات وإغلاق الحنفية يوفّر لترات كثيرة.']],
+    ],
+    recap: [['L’eau est filtrée puis désinfectée.', 'يُصفّى الماء ثمّ يُعقّم.'], ['L’eau sale transporte des microbes.', 'الماء الملوّث ينقل الجراثيم.'], ['Il faut économiser l’eau.', 'يجب الاقتصاد في الماء.']],
+    quiz: [[['Que fait-on pour tuer les microbes de l’eau ?', 'ماذا نفعل لقتل جراثيم الماء ؟'], [['on la désinfecte', 'نعقّمه'], ['on la colore', 'نلوّنه']], 0], [['L’eau douce est…', 'الماء العذب…'], [['rare', 'نادر'], ['infinie', 'لا ينفد']], 0]] }
+);
+})();

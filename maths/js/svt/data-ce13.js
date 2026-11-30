@@ -1,0 +1,58 @@
+/* SVT, CE1 : programme complet (plantes, naissance, habitats, sécurité). */
+(function () { const d = window.SVT_DATA.ce1;
+d.courses.push(
+  { id: 'ce1-svt-plantes-parties', icon: '🌻', t: ['Les parties d’une plante', 'أجزاء النبات'],
+    i: ['Une plante a des parties différentes. Chacune a un rôle. Apprenons à les nommer.', 'للنبات أجزاء مختلفة. ولكل جزء دور. هيا نتعلّم تسميتها.'],
+    steps: [
+      [['Racine, tige, feuille, fleur', 'جذر وساق وورقة وزهرة'], ['Une plante a une <b>racine</b>, une <b>tige</b>, des <b>feuilles</b> et souvent des <b>fleurs</b>.', 'للنبات <b>جذر</b> و<b>ساق</b> و<b>أوراق</b> وغالبًا <b>أزهار</b>.'],
+        ['parts', '🌻', [['', 'fleur', 'زهرة'], ['', 'feuille', 'ورقة'], ['', 'tige', 'ساق'], ['', 'racine', 'جذر']]]],
+      [['À quoi servent-elles ?', 'ما فائدة كل جزء ؟'], ['La racine tient la plante dans le sol et boit l’eau. La tige porte les feuilles et les fleurs. Les feuilles respirent et fabriquent la nourriture de la plante.', 'يثبّت الجذر النبات في التربة ويمتصّ الماء. وتحمل الساق الأوراق والأزهار. وتتنفّس الأوراق وتصنع غذاء النبات.'],
+        ['cols', ['Sous la terre', 'تحت التربة', [['la racine', 'الجذر']]], ['Dans l’air', 'في الهواء', [['la tige', 'الساق'], ['les feuilles', 'الأوراق']]]]],
+      [['Fleur et fruit', 'الزهرة والثمرة'], ['La fleur devient un fruit. Dans le fruit, il y a des graines. Une graine peut donner une nouvelle plante.', 'تتحوّل الزهرة إلى ثمرة. وفي الثمرة بذور. ويمكن لبذرة أن تعطي نباتًا جديدًا.'],
+        ['cycle', [['🌸', 'fleur', 'زهرة'], ['🍎', 'fruit', 'ثمرة'], ['🌰', 'graine', 'بذرة'], ['🌱', 'jeune plante', 'نبتة صغيرة']]]],
+      [['Ce que nous mangeons', 'ما نأكله من النبات'], ['On mange des racines (carotte), des tiges (céleri), des feuilles (salade), des fleurs (chou-fleur) et des fruits.', 'نأكل جذورًا (الجزر) وسيقانًا (الكرفس) وأوراقًا (الخسّ) وأزهارًا (القرنبيط) وثمارًا.'],
+        ['row', [['🥕', 'racine', 'جذر'], ['🥬', 'feuille', 'ورقة'], ['🥦', 'fleur', 'زهرة']]]],
+    ],
+    recap: [['Une plante a racine, tige, feuilles et fleurs.', 'للنبات جذر وساق وأوراق وأزهار.'], ['La racine boit l’eau du sol.', 'الجذر يمتصّ ماء التربة.'], ['La fleur devient un fruit qui contient des graines.', 'تتحوّل الزهرة إلى ثمرة فيها بذور.']],
+    quiz: [[['Quelle partie boit l’eau du sol ?', 'أيّ جزء يمتصّ ماء التربة ؟'], [['la racine', 'الجذر'], ['la fleur', 'الزهرة']], 0], [['La fleur devient…', 'تتحوّل الزهرة إلى…'], [['un fruit', 'ثمرة'], ['une racine', 'جذر']], 0]] },
+  { id: 'ce1-svt-naissance', icon: '🥚', t: ['Comment naissent les animaux ?', 'كيف تولد الحيوانات ؟'],
+    i: ['Certains animaux sortent d’un œuf, d’autres naissent dans le ventre de leur mère. Découvrons-les.', 'بعض الحيوانات تخرج من بيضة وبعضها يولد من بطن أمّه. هيا نكتشفها.'],
+    steps: [
+      [['Les animaux qui pondent des œufs', 'حيوانات تبيض'], ['La poule, le canard, le serpent et le poisson pondent des œufs. Ces animaux sont <b>ovipares</b>.', 'الدجاجة والبطّة والثعبان والسمكة تبيض. وهذه الحيوانات <b>بيوضة</b>.'],
+        ['row', [['🐔', 'poule', 'دجاجة'], ['🐍', 'serpent', 'ثعبان'], ['🐟', 'poisson', 'سمكة']]]],
+      [['Les animaux qui naissent vivants', 'حيوانات تلد'], ['La vache, la chèvre, le chat et la femme donnent naissance à des petits vivants. Ils boivent le lait de leur mère. Ces animaux sont <b>vivipares</b>.', 'البقرة والماعز والقطّة والمرأة تلد صغارًا أحياء. ويرضعون حليب أمّهم. وهذه الحيوانات <b>ولودة</b>.'],
+        ['row', [['🐄', 'vache', 'بقرة'], ['🐈', 'chat', 'قطّة'], ['🐐', 'chèvre', 'ماعز']]]],
+      [['Du poussin à la poule', 'من الصوص إلى الدجاجة'], ['La poule couve ses œufs. Après 21 jours, le poussin sort de l’œuf. Il grandit et devient une poule.', 'تحضن الدجاجة بيضها. وبعد 21 يومًا يخرج الصوص من البيضة. ثم يكبر ويصبح دجاجة.'],
+        ['cycle', [['🥚', 'œuf', 'بيضة'], ['🐣', 'poussin', 'صوص'], ['🐔', 'poule', 'دجاجة']]]],
+      [['Les petits ont besoin de leurs parents', 'الصغار يحتاجون إلى آبائهم'], ['Les parents nourrissent, protègent et réchauffent leurs petits.', 'يطعم الآباء صغارهم ويحمونهم ويدفئونهم.']],
+    ],
+    recap: [['Les ovipares pondent des œufs.', 'الحيوانات البيوضة تبيض.'], ['Les vivipares donnent naissance à des petits vivants.', 'الحيوانات الولودة تلد صغارًا أحياء.'], ['Le poussin sort de l’œuf après 21 jours.', 'يخرج الصوص من البيضة بعد 21 يومًا.']],
+    quiz: [[['La poule est…', 'الدجاجة…'], [['ovipare', 'بيوضة'], ['vivipare', 'ولودة']], 0], [['Qui boit le lait de sa mère ?', 'من يرضع حليب أمّه ؟'], [['le chaton', 'القطّ الصغير'], ['le poussin', 'الصوص']], 0]] },
+  { id: 'ce1-svt-habitats', icon: '🏞️', t: ['Où vivent les animaux ?', 'أين تعيش الحيوانات ؟'],
+    i: ['Chaque animal vit dans un endroit qui lui convient : son milieu de vie.', 'يعيش كل حيوان في مكان يناسبه : وهو وسطه الحيوي.'],
+    steps: [
+      [['Dans l’eau', 'في الماء'], ['Les poissons, les dauphins et les tortues de mer vivent dans l’eau. Ils nagent grâce à leurs nageoires ou leurs pattes palmées.', 'تعيش الأسماك والدلافين وسلاحف البحر في الماء. وتسبح بزعانفها أو بأرجلها المكسوّة بغشاء.'],
+        ['row', [['🐠', 'poisson', 'سمكة'], ['🐬', 'dauphin', 'دلفين'], ['🐢', 'tortue', 'سلحفاة']]]],
+      [['Sur la terre', 'على الأرض'], ['Le lapin, le chameau et le lion vivent sur la terre. Le chameau vit dans le désert : il supporte la chaleur et la soif.', 'يعيش الأرنب والجمل والأسد على الأرض. ويعيش الجمل في الصحراء : يتحمّل الحرّ والعطش.'],
+        ['row', [['🐪', 'chameau', 'جمل'], ['🦁', 'lion', 'أسد'], ['🐇', 'lapin', 'أرنب']]]],
+      [['Dans l’air', 'في الهواء'], ['Les oiseaux volent grâce à leurs ailes. Ils font leur nid dans les arbres ou sur les falaises.', 'تطير الطيور بأجنحتها. وتبني أعشاشها في الأشجار أو على الجروف.'],
+        ['row', [['🦅', 'aigle', 'نسر'], ['🕊️', 'colombe', 'حمامة'], ['🪺', 'nid', 'عشّ']]]],
+      [['Des maisons d’animaux', 'مساكن الحيوانات'], ['Le renard vit dans un terrier, l’abeille dans une ruche, l’oiseau dans un nid.', 'يسكن الثعلب جحرًا والنحلة خلية والطائر عشًّا.']],
+    ],
+    recap: [['Chaque animal vit dans un milieu qui lui convient.', 'يعيش كل حيوان في وسط يناسبه.'], ['Les poissons vivent dans l’eau.', 'تعيش الأسماك في الماء.'], ['Les oiseaux volent grâce à leurs ailes.', 'تطير الطيور بأجنحتها.']],
+    quiz: [[['Où vit le poisson ?', 'أين تعيش السمكة ؟'], [['dans l’eau', 'في الماء'], ['dans le désert', 'في الصحراء']], 0], [['Où vit l’abeille ?', 'أين تعيش النحلة ؟'], [['dans une ruche', 'في خلية'], ['dans un nid', 'في عشّ']], 0]] },
+  { id: 'ce1-svt-securite', icon: '🩹', t: ['Je me protège des accidents', 'أحمي نفسي من الحوادث'],
+    i: ['À la maison, à l’école et dans la rue, il faut faire attention pour ne pas se faire mal.', 'في البيت والمدرسة والشارع يجب أن ننتبه حتى لا نتأذّى.'],
+    steps: [
+      [['Les dangers à la maison', 'أخطار البيت'], ['Le four, le feu, les produits ménagers, les médicaments et les prises électriques sont dangereux. Je ne les touche pas.', 'الفرن والنار ومواد التنظيف والأدوية ومقابس الكهرباء خطيرة. لا ألمسها.'],
+        ['row', [['🔥', 'feu', 'نار'], ['🔌', 'prise', 'مقبس'], ['💊', 'médicaments', 'أدوية']]]],
+      [['Dans la rue', 'في الشارع'], ['Je traverse sur le passage piéton, quand le feu est vert pour les piétons, en donnant la main à un adulte.', 'أعبر من ممرّ المشاة حين يكون الضوء أخضر للمشاة وأمسك يد شخص راشد.'],
+        ['row', [['🚦', 'feu', 'إشارة'], ['🚸', 'passage piéton', 'ممرّ المشاة'], ['🚗', 'voiture', 'سيّارة']]]],
+      [['Si je me blesse', 'إذا جُرحت'], ['Je préviens un adulte. On lave la petite plaie avec de l’eau et du savon, puis on la protège avec un pansement.', 'أخبر شخصًا راشدًا. تُغسل الجروح الصغيرة بالماء والصابون ثمّ تُغطّى بضمادة.'],
+        ['row', [['🩹', 'pansement', 'ضمادة'], ['🚰', 'eau', 'ماء'], ['🧼', 'savon', 'صابون']]]],
+      [['Numéros utiles', 'أرقام مفيدة'], ['En cas de danger, un adulte appelle les secours : 14 pour la Protection civile en Algérie.', 'في حالة الخطر يتّصل راشد بالإسعاف : الرقم 14 للحماية المدنية في الجزائر.']],
+    ],
+    recap: [['Je ne touche pas au feu ni aux prises.', 'لا ألمس النار ولا المقابس.'], ['Je traverse sur le passage piéton.', 'أعبر من ممرّ المشاة.'], ['Si je me blesse, je préviens un adulte.', 'إذا جُرحت أخبر شخصًا راشدًا.']],
+    quiz: [[['Où traverse-t-on la rue ?', 'أين نعبر الشارع ؟'], [['sur le passage piéton', 'من ممرّ المشاة'], ['entre deux voitures', 'بين سيّارتين']], 0], [['Si je me blesse, je…', 'إذا جُرحت…'], [['préviens un adulte', 'أخبر راشدًا'], ['me cache', 'أختبئ']], 0]] }
+);
+})();
