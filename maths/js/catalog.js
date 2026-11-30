@@ -221,6 +221,7 @@
   ];
 
   (root.CATALOG_EXTRA || []).forEach((l) => LEVELS.push(l));
+  LEVELS.forEach((l) => { if (root.SVT_DOMAINS && root.SVT_DOMAINS[l.id]) l.domains.push(root.SVT_DOMAINS[l.id]); }); // matière SVT (js/svt)
 
   /* Codes A.1, B.2… : lettre = catégorie (dans tout le niveau), numéro = compétence. */
   const letter = (i) => { let s = ''; i += 1; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };

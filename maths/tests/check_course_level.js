@@ -8,6 +8,7 @@ J('courses.js');
 const f = `courses-${lv}.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', f))) J(f);
 const arf = `lang/ar-courses-${lv}.js`; J('lang/ar-figs.js'); window.AR_COURSES = {};
 if (fs.existsSync(path.resolve(__dirname, '..', 'js', arf))) J(arf);
+const svtData = `svt/data-${lv}.js`; if (fs.existsSync(path.resolve(__dirname, '..', 'js', svtData))) { J(svtData); J('svt/courses.js'); }
 const ar = window.AR_COURSES, figs = window.AR_FIGS, K = window.CourseKit;
 const mine = window.COURSES.filter((c) => c.level === lv);
 let bad = 0; const err = (m) => { bad++; console.log('ERREUR', m); };
@@ -22,7 +23,7 @@ const same = (id, a, b, what) => {
 const seen = new Set();
 for (const c of mine) {
   if (seen.has(c.id)) err(c.id + ' en double'); seen.add(c.id);
-  if (!['maths', 'physique', 'chimie'].includes(c.subj)) err(c.id + ' matière');
+  if (!['maths', 'physique', 'chimie', 'svt'].includes(c.subj)) err(c.id + ' matière');
   if (!c.title || !c.intro || !c.icon) err(c.id + ' titre/intro/icône');
   if (!c.steps || c.steps.length < 4 || c.steps.length > 7) err(c.id + ' nombre d’étapes (4 à 7) : ' + (c.steps || []).length);
   if (!c.recap || c.recap.length < 3) err(c.id + ' récap (≥3)');
