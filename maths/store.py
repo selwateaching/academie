@@ -74,6 +74,14 @@ pw_requests = Table(  # demandes « mot de passe oublié » : l'administrateur d
     Column("email", String(254), nullable=False),
     Column("created_at", DateTime, nullable=False),
 )
+pw_tokens = Table(  # liens « mot de passe oublié » envoyés par e-mail (on ne garde que l'empreinte du jeton)
+    "pw_tokens", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+    Column("token_hash", String(64), nullable=False, unique=True),
+    Column("expires_at", DateTime, nullable=False),
+    Column("created_at", DateTime, nullable=False),
+)
 chat_usage = Table(  # nombre de questions posées au tuteur IA, par compte et par jour (limite quotidienne = coût maîtrisé)
     "chat_usage", metadata,
     Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),

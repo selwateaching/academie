@@ -398,16 +398,29 @@
       <p class="errtxt" id="err" role="alert"></p><button class="btn big" type="submit">${T('Me connecter')}</button>
       <p class="hint">${T('Pas encore de compte ? <a href="#/inscription">Créer un compte</a>')}</p>
       <p class="hint"><a href="#" id="forgot">${T('Mot de passe oublié ?')}</a></p>
-      <div id="forgotbox" hidden><p class="hint">${T('Indique l’adresse e-mail de ton compte : nous notons ta demande et nous te donnerons un mot de passe temporaire à changer ensuite.')}</p>
-        <div class="inl"><input id="femail" type="email" dir="ltr" autocomplete="email" aria-label="${T('Adresse e-mail')}"><button class="btn" type="button" id="fsend">${T('Envoyer la demande')}</button></div><p class="hint" id="forgotmsg" hidden></p></div></form></div>`, 'compte');
+      <div id="forgotbox" hidden><p class="hint">${T('Indique l’adresse e-mail de ton compte : nous t’enverrons un lien pour choisir un nouveau mot de passe.')}</p>
+        <div class="inl"><input id="femail" type="email" dir="ltr" autocomplete="email" aria-label="${T('Adresse e-mail')}"><button class="btn" type="button" id="fsend">${T('Envoyer le lien')}</button></div><p class="hint" id="forgotmsg" hidden></p></div></form></div>`, 'compte');
     $('#forgot').addEventListener('click', (e) => { e.preventDefault(); $('#forgotbox').hidden = false; const f = $('#femail'); f.value = $('#email').value; f.focus(); });
     $('#fsend').addEventListener('click', async () => {
       const o = $('#forgotmsg'); o.hidden = false;
-      try { await api('/api/forgot', 'POST', { email: $('#femail').value }); o.textContent = T('Demande enregistrée. Tu recevras un mot de passe temporaire de notre part.'); } catch (e) { o.textContent = e.message; }
+      try { const r = await api('/api/forgot', 'POST', { email: $('#femail').value, lang }); o.textContent = r.mail ? T('Si un compte existe avec cette adresse, un e-mail vient d’être envoyé avec un lien pour choisir un nouveau mot de passe (pense à regarder les courriers indésirables).') : T('Demande enregistrée. Tu recevras un mot de passe temporaire de notre part.'); } catch (e) { o.textContent = e.message; }
     });
     $('#fLogin').addEventListener('submit', async (e) => {
       e.preventDefault();
       try { await afterAuth(await api('/api/login', 'POST', { email: $('#email').value, password: $('#password').value })); }
+      catch (er) { $('#err').textContent = er.message; }
+    });
+  }
+
+  function pageResetPassword(token) {
+    document.title = T('Nouveau mot de passe — Tadriss Sciences');
+    show(`<div class="wrap narrow"><div class="lvhead"><h1>${T('Nouveau mot de passe')}</h1></div><form class="form panel" id="fReset">
+      ${field('npw', T('Nouveau mot de passe (8 caractères minimum)'), 'password', 'autocomplete="new-password" minlength="8"')}
+      <p class="errtxt" id="err" role="alert"></p><button class="btn big" type="submit">${T('Changer le mot de passe')}</button>
+      <p class="hint" id="rdone" hidden>${T('Mot de passe changé. <a href="#/connexion">Se connecter</a>')}</p></form></div>`, 'compte');
+    $('#fReset').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await api('/api/reset-password', 'POST', { token, password: $('#npw').value }); $('#fReset .btn').hidden = true; $('#err').textContent = ''; $('#rdone').hidden = false; }
       catch (er) { $('#err').textContent = er.message; }
     });
   }
@@ -793,7 +806,7 @@
     if (page === 'cours') { if (arg && arg.startsWith('niv-')) { courseLevel = arg.slice(4); courseCycle = cycleOf(courseLevel); courseSubj = 'all'; pageCourses(); } else if (arg) pageCourse(arg); else pageCourses(); return; }
     if (page === 'niveau') pageLevel(arg); else if (page === 'exercice') pagePractice(arg);
     else if (page === 'recompenses') pageRewards(arg); else if (page === 'suivi') pageProgress();
-    else if (page === 'avantages') pageAbout(); else if (page === 'tarifs') pagePricing(); else if (page === 'connexion') pageLogin(); else if (page === 'inscription') pageRegister(); else if (page === 'compte') pageAccount(); else if (page === 'paiement') pagePaid(arg === 'succes'); else if (page === 'admin') pageAdmin(); else if (page === 'legal') pageLegal(); else if (page === 'contact') pageContact(); else if (page === 'recherche') pageSearch(arg); else pageHome();
+    else if (page === 'avantages') pageAbout(); else if (page === 'tarifs') pagePricing(); else if (page === 'connexion') pageLogin(); else if (page === 'inscription') pageRegister(); else if (page === 'nouveau-mot-de-passe') pageResetPassword(arg); else if (page === 'compte') pageAccount(); else if (page === 'paiement') pagePaid(arg === 'succes'); else if (page === 'admin') pageAdmin(); else if (page === 'legal') pageLegal(); else if (page === 'contact') pageContact(); else if (page === 'recherche') pageSearch(arg); else pageHome();
   }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && P && $('#go') && $('#modal').hidden && !(e.target.tagName === 'BUTTON')) { e.preventDefault(); submit(); }

@@ -34,6 +34,17 @@ services:
           property: connectionString
       - key: BASE_URL
         sync: false
+      # E-mails (mot de passe oublié, messages de contact) : compte d'envoi SMTP, par exemple Brevo (gratuit). Voir maths/README.md
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
       # Tuteur IA (bouton « Je n'ai pas compris » sur chaque cours) : clé API Anthropic, à coller dans Render
       - key: ANTHROPIC_API_KEY
         sync: false

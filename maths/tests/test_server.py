@@ -485,6 +485,59 @@ class ForgotTests(Base):
             self.assertEqual(self.c.get("/api/admin/requests").get_json()["requests"], [])
 
 
+class ForgotMailTests(Base):
+    ENV = {"SMTP_HOST": "smtp.test", "SMTP_USER": "u", "SMTP_PASSWORD": "p", "MAIL_FROM": "no-reply@tadriss.dz",
+           "BASE_URL": "https://site.test"}
+
+    def sent_mails(self, fn):
+        sent = []
+        with mock.patch.dict(os.environ, self.ENV), \
+                mock.patch.object(server.threading, "Thread", lambda target, args, daemon: mock.Mock(start=lambda: target(*args))), \
+                mock.patch.object(server.smtplib, "SMTP") as smtp:
+            smtp.return_value.send_message.side_effect = sent.append
+            fn()
+        return sent
+
+    def token_of(self, mail):
+        body = mail.get_content()
+        return body.split("/#/nouveau-mot-de-passe/")[1].split()[0]
+
+    def test_reset_link_flow(self):
+        self.register("kid@b.dz")
+        anon = self.app.test_client()
+        sent = self.sent_mails(lambda: self.post("/api/forgot", {"email": "kid@b.dz", "lang": "ar"}, anon))
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["To"], "kid@b.dz")
+        self.assertIn("كلمة المرور", sent[0]["Subject"])
+        self.assertIn("Tu as demandé", sent[0].get_content())
+        tok = self.token_of(sent[0])
+        self.assertEqual(self.post("/api/reset-password", {"token": tok, "password": "court"}, anon).status_code, 400)
+        self.assertEqual(self.post("/api/reset-password", {"token": "faux", "password": "nouveau-mdp-1"}, anon).status_code, 410)
+        self.assertEqual(self.post("/api/reset-password", {"token": tok, "password": "nouveau-mdp-1"}, anon).status_code, 200)
+        self.assertEqual(self.post("/api/login", {"email": "kid@b.dz", "password": "nouveau-mdp-1"}, anon).status_code, 200)
+        self.assertEqual(self.post("/api/reset-password", {"token": tok, "password": "autre-mdp-12"}, anon).status_code, 410)
+
+    def test_expired_token_and_unknown_account(self):
+        self.register("kid@b.dz")
+        anon = self.app.test_client()
+        sent = self.sent_mails(lambda: (self.post("/api/forgot", {"email": "kid@b.dz"}, anon),
+                                        self.post("/api/forgot", {"email": "inconnu@b.dz"}, anon)))
+        self.assertEqual(len(sent), 1)
+        with self.app.engine.begin() as conn:
+            conn.execute(db.pw_tokens.update().values(expires_at=db.now() - timedelta(minutes=1)))
+        r = self.post("/api/reset-password", {"token": self.token_of(sent[0]), "password": "nouveau-mdp-1"}, anon)
+        self.assertEqual(r.status_code, 410)
+
+    def test_failed_send_falls_back_to_admin(self):
+        self.register("kid@b.dz")
+        with mock.patch.dict(os.environ, {**self.ENV, "ADMIN_EMAILS": "boss@b.dz"}), \
+                mock.patch.object(server.threading, "Thread", lambda target, args, daemon: mock.Mock(start=lambda: target(*args))), \
+                mock.patch.object(server.smtplib, "SMTP", side_effect=OSError("down")):
+            self.post("/api/forgot", {"email": "kid@b.dz"}, self.app.test_client())
+        with self.app.engine.begin() as conn:
+            self.assertEqual([r.email for r in conn.execute(select(db.pw_requests))], ["kid@b.dz"])
+
+
 class AdminCreateTests(Base):
     def test_reset_creates_missing_admin_account(self):
         with mock.patch.dict(os.environ, {"ADMIN_EMAILS": "Boss@B.dz", "ADMIN_RESET_PASSWORD": "nouveau-mdp-1"}):

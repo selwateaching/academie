@@ -45,7 +45,7 @@ python manage.py list
 
 - Les exercices sont générés dans le navigateur : le blocage des niveaux payants empêche l'enregistrement de la progression et masque l'accès, mais ne protège pas le code JavaScript lui-même.
 - Le client Chargily a été écrit sans accès à leur documentation en ligne : à tester avec une clé de test avant tout lancement. Le serveur revérifie chaque paiement auprès de Chargily avant d'activer l'abonnement.
-- Pas de confirmation d'e-mail ni de mot de passe oublié, pas d'écran d'administration.
+- Mot de passe oublié : le client reçoit un e-mail avec un lien à usage unique (valable 60 minutes, en français et en arabe) dès que SMTP_HOST, SMTP_USER, SMTP_PASSWORD et MAIL_FROM sont renseignés dans Render ; sinon la demande apparaît dans le tableau de bord administrateur.
 - Les conditions d'utilisation sont un brouillon à faire relire.
 - La limitation du nombre d'essais de connexion est en mémoire (un seul worker).
 - Interface en français ; l'arabe (RTL) viendra après validation du français.
