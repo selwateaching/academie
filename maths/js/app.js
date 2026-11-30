@@ -362,23 +362,33 @@
   function pagePricing() {
     document.title = T('Tarifs — Tadriss Sciences');
     const demo = auth.config.payment === 'demo';
-    show(`<div class="wrap"><div class="lvhead"><h1>${T('Tarifs')}</h1><p>${T('Un abonnement par niveau, valable {days} jours, sans reconduction automatique : tu paies quand tu veux continuer. Paiement en dinars par carte CIB ou Edahabia.', { days: auth.config.days })}</p></div>
+    const virement = auth.config.payment === 'virement';
+    // Mode virement : pas de paiement en ligne, le bouton ouvre WhatsApp (ou le formulaire de contact si aucun numéro n'est configuré).
+    const wa = ((auth.config.contact || {}).whatsapp || '');
+    const plain = (x) => String(x).replace(/<[^>]*>/g, '').trim();
+    const buyBtn = (id, label, extra, plan) => {
+      if (!virement) return `<button class="btn" ${extra || ''} data-buy="${id}">${valid(id) ? T('Prolonger d’un mois') : label}</button>`;
+      const txt = encodeURIComponent(T('Bonjour, je souhaite m’abonner à Tadriss Sciences : {n} ({p} DA par mois).', { n: plain(plan), p: price(id) }));
+      return wa ? `<a class="btn" ${extra || ''} href="https://wa.me/${wa}?text=${txt}" target="_blank" rel="noopener">${valid(id) ? T('Prolonger par virement') : T('Je m’abonne par virement')}</a>`
+        : `<a class="btn" ${extra || ''} href="#/contact">${valid(id) ? T('Prolonger par virement') : T('Je m’abonne par virement')}</a>`;
+    };
+    show(`<div class="wrap"><div class="lvhead"><h1>${T('Tarifs')}</h1><p>${virement ? T('Un abonnement par niveau, valable {days} jours, sans reconduction automatique. Paiement par virement : écris-nous, nous t’envoyons les coordonnées et nous activons ton abonnement dès réception.', { days: auth.config.days }) : T('Un abonnement par niveau, valable {days} jours, sans reconduction automatique : tu paies quand tu veux continuer. Paiement en dinars par carte CIB ou Edahabia.', { days: auth.config.days })}</p></div>
       ${demo ? `<div class="note">${T('Mode test : aucun vrai paiement n’est effectué, le paiement est simulé.')}</div>` : ''}
       ${auth.config.prices.fam ? `<div class="pcard fam"><div><h2>${T('Forfait Famille')}</h2><div class="pamount"><b>${price('fam')}</b> ${T('DA')} <span>${T('/ mois')}</span></div></div>
         <p>${T('Tous les niveaux, de la grande section à la Terminale, pour tous les élèves du compte (jusqu’à 5 profils), avec un seul paiement.')}</p>
         ${valid('fam') ? `<p class="hint">${T('Actif jusqu’au {date}', { date: dateFr(auth.subscriptions.fam) })}</p>` : ''}
-        <button class="btn" data-buy="fam">${valid('fam') ? T('Prolonger d’un mois') : T('Choisir le forfait Famille')}</button></div>` : ''}
+        ${buyBtn('fam', T('Choisir le forfait Famille'), '', T('Forfait Famille'))}</div>` : ''}
       <div class="prices">${LEVELS.map((lv) => `<div class="pcard" style="--c:${lv.color}"><div class="pbadge" style="background:${lv.color}">${sh(lv)}</div><div class="pamount"><b>${price(lv.id)}</b> ${T('DA')} <span>${T('/ mois')}</span></div>
         <p>${T('{n} compétences avec exercices, correction immédiate, suivi et récompenses.', { n: implemented(lv).length })}${COURSES.some((c) => c.level === lv.id) ? ' ' + T('Les {c} cours illustrés du niveau sont inclus.', { c: COURSES.filter((c) => c.level === lv.id).length }) : ''}</p>
         ${valid(lv.id) ? `<p class="hint">${T('Actif jusqu’au {date}', { date: dateFr(auth.subscriptions[lv.id]) })}</p>` : ''}
-        <button class="btn" style="background:${lv.color}" data-buy="${lv.id}">${valid(lv.id) ? T('Prolonger d’un mois') : T('S’abonner')}</button></div>`).join('')}</div>
+        ${buyBtn(lv.id, T('S’abonner'), 'style="background:' + lv.color + '"', sh(lv))}</div>`).join('')}</div>
       ${COURSE_LEVELS.some((l) => l.cycle === 'secondaire' && l.ready && !lvOf(l.id)) ? `<h2 style="margin:22px 0 8px">${T('Lycée : 2nde, 1re, Terminale')}</h2>` : ''}
       <div class="prices">${COURSE_LEVELS.filter((l) => l.cycle === 'secondaire' && l.ready && !lvOf(l.id)).map((l) => `<div class="pcard" style="--c:${l.color}"><div class="pbadge" style="background:${l.color}"><bdi>${l.label}</bdi></div><div class="pamount"><b>${price(l.id)}</b> ${T('DA')} <span>${T('/ mois')}</span></div>
         <p>${T('{n} cours illustrés en maths, physique et chimie, avec schémas animés, voix et quiz.', { n: COURSES.filter((c) => c.level === l.id).length })}</p>
         ${valid(l.id) ? `<p class="hint">${T('Actif jusqu’au {date}', { date: dateFr(auth.subscriptions[l.id]) })}</p>` : ''}
-        <button class="btn" style="background:${l.color}" data-buy="${l.id}">${valid(l.id) ? T('Prolonger d’un mois') : T('S’abonner')}</button></div>`).join('')}</div>
+        ${buyBtn(l.id, T('S’abonner'), 'style="background:' + l.color + '"', l.label)}</div>`).join('')}</div>
       <div class="panel"><h2>${T('Ce qui est inclus')}</h2><p>${T('Tous les exercices du niveau choisi, sans limite de questions, avec explications après chaque erreur, score, récompenses et suivi des progrès sauvegardés sur ton compte. Trois compétences par niveau restent gratuites.')}</p>
-      <p class="hint" style="margin-top:10px"><label>${T('Moyen de paiement')} <select id="method"><option value="">${T('Je choisis sur la page de paiement')}</option><option value="cib">${T('Carte CIB')}</option><option value="edahabia">${T('Carte Edahabia')}</option></select></label></p><p id="buyErr" class="errtxt"></p></div></div>`, 'tarifs');
+      ${virement ? '' : `<p class="hint" style="margin-top:10px"><label>${T('Moyen de paiement')} <select id="method"><option value="">${T('Je choisis sur la page de paiement')}</option><option value="cib">${T('Carte CIB')}</option><option value="edahabia">${T('Carte Edahabia')}</option></select></label></p>`}<p id="buyErr" class="errtxt"></p></div></div>`, 'tarifs');
     document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', async () => {
       if (auth.offline) { $('#buyErr').textContent = T('Les abonnements ne sont pas disponibles dans cet aperçu.'); return; }
       if (!auth.user) { returnTo = '#/tarifs'; location.hash = '#/inscription'; return; }
@@ -471,7 +481,7 @@
     document.title = T('Conditions et confidentialité — Tadriss Sciences');
     show(`<div class="wrap narrow"><div class="lvhead"><h1>${T('Conditions et confidentialité')}</h1></div><div class="note">${T('Texte provisoire à faire relire et compléter (nom de l’éditeur, adresse, contact) avant l’ouverture au public.')}</div>
       <div class="panel legal"><h2>${T('Le service')}</h2><p>${T('Tadriss Sciences propose des exercices de mathématiques, de physique et de chimie et des cours illustrés en ligne, de la grande section à la Terminale. Trois compétences par niveau sont gratuites ; le reste du niveau est accessible avec un abonnement.')}</p>
-      <h2>${T('Abonnements et paiement')}</h2><p>${T('Un abonnement concerne un niveau et dure {days} jours à partir du paiement. Il n’est pas reconduit automatiquement. Le paiement se fait en dinars algériens par carte CIB ou Edahabia, via le prestataire Chargily Pay. Tadriss Sciences ne reçoit ni ne conserve les numéros de carte.', { days: auth.config.days })}</p>
+      <h2>${T('Abonnements et paiement')}</h2><p>${auth.config.payment === 'virement' ? T('Un abonnement concerne un niveau et dure {days} jours à partir de la réception du paiement. Il n’est pas reconduit automatiquement. Le paiement se fait en dinars algériens, par virement : après ta demande, nous t’envoyons les coordonnées de paiement, puis nous activons ton abonnement dès réception. Les abonnements ne sont pas remboursables ; en cas de double paiement ou de problème de paiement, contacte-nous avec ta preuve de paiement.', { days: auth.config.days }) : T('Un abonnement concerne un niveau et dure {days} jours à partir du paiement. Il n’est pas reconduit automatiquement. Le paiement se fait en dinars algériens par carte CIB ou Edahabia, via le prestataire Chargily Pay. Tadriss Sciences ne reçoit ni ne conserve les numéros de carte.', { days: auth.config.days })}</p>
       <h2>${T('Données personnelles')}</h2><p>${T('Nous conservons l’adresse e-mail du parent, les prénoms des profils d’élèves, leur progression dans les exercices et l’historique des paiements. Ces données servent uniquement à faire fonctionner le service. Aucune publicité, aucune revente de données.')}</p>
       <h2>${T('Supprimer son compte')}</h2><p>${T('Un profil peut être supprimé depuis « Mon compte ». Pour supprimer tout le compte, écrire à l’adresse de contact (à compléter).')}</p></div></div>`, 'compte');
   }

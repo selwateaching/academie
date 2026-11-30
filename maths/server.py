@@ -7,7 +7,9 @@ Variables d'environnement :
   SECRET_KEY            clé secrète des sessions (obligatoire en production)
   DATABASE_URL          base PostgreSQL (fournie par Render)
   BASE_URL              adresse publique du site, ex. https://tadriss-maths.onrender.com
-  PAYMENT_MODE          demo (paiement simulé) ou chargily
+  PAYMENT_MODE          virement (PAR DÉFAUT : le parent écrit sur WhatsApp, l'abonnement est activé à la main dans /#/admin
+                        après le virement), chargily (carte CIB/Edahabia) ou demo (paiement SIMULÉ, gratuit : jamais en ligne)
+  CONTACT_WHATSAPP      numéro WhatsApp professionnel affiché en mode virement, au format international (ex. 2135XXXXXXXX)
   CHARGILY_SECRET_KEY   clé secrète Chargily (clé de TEST tant que CHARGILY_MODE=test)
   CHARGILY_MODE         test (par défaut) ou live
   ADMIN_EMAILS          e-mails des administrateurs (séparés par des virgules) : accès à /#/admin
@@ -111,7 +113,13 @@ def create_app(database_url=None):
         return (os.environ.get("BASE_URL") or request.host_url).rstrip("/")
 
     def payment_mode():
-        return "chargily" if os.environ.get("PAYMENT_MODE", "demo") == "chargily" else "demo"
+        # Par sécurité, tout ce qui n'est pas explicitement "chargily" ou "demo" donne "virement" :
+        # le simulateur « demo » active un abonnement SANS paiement, il ne doit jamais être le défaut.
+        m = os.environ.get("PAYMENT_MODE", "").strip().lower()
+        return m if m in ("chargily", "demo") else "virement"
+
+    def contact_whatsapp():
+        return re.sub(r"\D", "", os.environ.get("CONTACT_WHATSAPP", ""))[:15]
 
     def err(msg, code=400):
         return jsonify(error=msg), code
@@ -182,7 +190,8 @@ def create_app(database_url=None):
         u = current_user(conn)
         cfg = {"prices": db.PRICES, "free": list(db.FREE_CODES), "demoMax": db.DEMO_MAX, "courseMax": db.COURSE_MAX, "days": db.PLAN_DAYS,
                "currency": "DA", "payment": payment_mode(), "levels": db.LEVELS,
-               "open": open_for(u), "chat": bool(os.environ.get("ANTHROPIC_API_KEY"))}
+               "open": open_for(u), "chat": bool(os.environ.get("ANTHROPIC_API_KEY")),
+               "contact": {"whatsapp": contact_whatsapp()}}
         if not u:
             return {"user": None, "config": cfg}
         subs = {lv: exp.isoformat() + "Z" for lv, exp in db.active_subscriptions(conn, u["id"]).items()}
@@ -433,6 +442,8 @@ def create_app(database_url=None):
             if not u:
                 return err("Connexion nécessaire.", 401)
             mode = payment_mode()
+            if mode == "virement":
+                return err("Les abonnements se font par virement : contacte-nous, nous activons ton abonnement dès réception.", 409)
             pay_id = conn.execute(db.payments.insert().values(
                 user_id=u["id"], level=level, amount=amount, currency="dzd", provider=mode,
                 status="pending", created_at=db.now())).inserted_primary_key[0]

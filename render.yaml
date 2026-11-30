@@ -46,9 +46,13 @@ services:
       # Mot de passe oublié : y mettre un nouveau mot de passe (8+ caractères), redéployer, se connecter, puis SUPPRIMER la variable
       - key: ADMIN_RESET_PASSWORD
         sync: false
-      # "demo" = paiement simulé. Passer à "chargily" seulement quand les clés sont prêtes.
+      # "virement" = le parent écrit sur WhatsApp, l'abonnement est activé à la main dans /#/admin (mode de vente actuel).
+      # "chargily" = paiement par carte (clés requises). "demo" = paiement SIMULÉ, gratuit : jamais sur un site public.
       - key: PAYMENT_MODE
-        value: demo
+        value: virement
+      # Numéro WhatsApp professionnel affiché sur la page des tarifs, format international (ex. 2135XXXXXXXX)
+      - key: CONTACT_WHATSAPP
+        sync: false
       - key: CHARGILY_SECRET_KEY
         sync: false
       # "test" = faux paiements. Passer à "live" uniquement pour de vrais paiements.

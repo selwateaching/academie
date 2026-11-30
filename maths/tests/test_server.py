@@ -526,3 +526,50 @@ class LoginLimitTests(Base):
         self.assertEqual(codes[8], 429)
         # un autre visiteur (autre adresse derrière le proxy) n'est pas touché
         self.assertEqual(self.login("a@b.dz", "motdepasse1", "5.6.7.8").status_code, 200)
+
+class VirementModeTests(Base):
+    """Mode virement : pas de paiement en ligne, l'abonnement est activé à la main par l'administrateur."""
+
+    def _virement(self, **extra):
+        env = {"PAYMENT_MODE": "virement", **extra}
+        p = mock.patch.dict(os.environ, env)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_default_is_virement_never_the_free_simulator(self):
+        env = {k: v for k, v in os.environ.items() if k != "PAYMENT_MODE"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertEqual(self.c.get("/api/me").get_json()["config"]["payment"], "virement")
+        with mock.patch.dict(os.environ, {"PAYMENT_MODE": "n'importe quoi"}):
+            self.assertEqual(self.c.get("/api/me").get_json()["config"]["payment"], "virement")
+
+    def test_checkout_refused_and_no_payment_created(self):
+        self._virement()
+        self.register()
+        r = self.post("/api/checkout", {"level": "cm1"})
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(self.c.get("/api/me").get_json()["payments"], [])
+
+    def test_demo_confirmation_page_is_closed(self):
+        self._virement()
+        self.register()
+        self.assertEqual(self.c.post("/pay/demo/demo_x/confirm").status_code, 404)
+        self.assertEqual(self.c.get("/pay/demo/demo_x").status_code, 404)
+
+    def test_whatsapp_number_is_exposed_digits_only(self):
+        self._virement(CONTACT_WHATSAPP="+213 5 55 12 34 56")
+        self.assertEqual(self.c.get("/api/me").get_json()["config"]["contact"]["whatsapp"], "213555123456")
+        with mock.patch.dict(os.environ, {"CONTACT_WHATSAPP": "<script>alert(1)</script>"}):
+            self.assertEqual(self.c.get("/api/me").get_json()["config"]["contact"]["whatsapp"], "1")
+
+    def test_admin_can_grant_after_transfer(self):
+        self._virement(ADMIN_EMAILS="chef@b.dz")
+        admin = self.app.test_client()
+        self.register("chef@b.dz", admin)
+        parent = self.app.test_client()
+        self.register("parent@b.dz", parent)
+        uid = next(u["id"] for u in admin.get("/api/admin/users").get_json()["users"] if u["email"] == "parent@b.dz")
+        r = self.post("/api/admin/users/%d/subscription" % uid, {"plan": "cm1", "days": 30, "amount": 200}, admin)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("cm1", parent.get("/api/me").get_json()["subscriptions"])
+

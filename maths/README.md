@@ -5,7 +5,7 @@ Site d'exercices de maths interactifs (GS → 6e), avec comptes, abonnements men
 - Tarifs : **200 DA / mois par niveau, de la GS à la Terminale** (un compte), **600 DA / mois pour le forfait Famille** (tous les niveaux, jusqu’à 5 profils). Abonnement de 30 jours par niveau, sans reconduction automatique.
 - 3 compétences gratuites par niveau (codes A.1, B.1, C.1).
 - Compte parent, jusqu'à 5 profils d'élèves, progression enregistrée côté serveur.
-- Paiement CIB / Edahabia via Chargily Pay (mode test par défaut).
+- Vente par **virement** (mode par défaut) : la page des tarifs renvoie vers WhatsApp (`CONTACT_WHATSAPP`) ; après réception du virement, l'administrateur active l'abonnement dans `/#/admin` (niveau, jours, montant payé). Paiement par carte CIB / Edahabia via Chargily Pay en option (`PAYMENT_MODE=chargily`).
 
 ## Lancer en local
 
@@ -45,7 +45,8 @@ python manage.py list
 
 - Les exercices sont générés dans le navigateur : le blocage des niveaux payants empêche l'enregistrement de la progression et masque l'accès, mais ne protège pas le code JavaScript lui-même.
 - Le client Chargily a été écrit sans accès à leur documentation en ligne : à tester avec une clé de test avant tout lancement. Le serveur revérifie chaque paiement auprès de Chargily avant d'activer l'abonnement.
-- Pas de confirmation d'e-mail ni de mot de passe oublié, pas d'écran d'administration.
+- Pas de confirmation d'e-mail ni de mot de passe oublié. L'écran d'administration (`/#/admin`) existe : il faut renseigner `ADMIN_EMAILS`.
+- `PAYMENT_MODE=demo` active un abonnement SANS paiement : à réserver au développement.
 - Les conditions d'utilisation sont un brouillon à faire relire.
 - La limitation du nombre d'essais de connexion est en mémoire (un seul worker).
 - Interface en français ; l'arabe (RTL) viendra après validation du français.
