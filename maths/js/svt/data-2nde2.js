@@ -1,0 +1,60 @@
+/* SVT, 2nde : cours et exercices supplémentaires (tectonique, cycle du carbone, antibiotiques). */
+(function () { const d = window.SVT_DATA['2nde'];
+d.courses.push(
+  { id: '2nde-svt-tectonique', icon: '🌍', t: ['La tectonique des plaques', 'تكتونية الصفائح'],
+    i: ['Les continents dérivent de quelques centimètres par an. La théorie de la tectonique des plaques explique séismes, volcans et montagnes.', 'تنجرف القارّات بضعة سنتيمترات في السنة. وتفسّر نظرية تكتونية الصفائح الزلازل والبراكين والجبال.'],
+    steps: [
+      [['La dérive des continents', 'انجراف القارّات'], ['En 1912, Wegener remarque que les côtes de l’Afrique et de l’Amérique du Sud s’emboîtent et qu’on trouve les mêmes fossiles des deux côtés de l’Atlantique : les continents ont dérivé.', 'في 1912 لاحظ فيغنر أنّ سواحل إفريقيا وأمريكا الجنوبية تتطابق وأنّ الأحافير نفسها توجد على ضفّتي الأطلسي : فقد انجرفت القارّات.'],
+        ['row', [['🌍', 'continents unis', 'قارّات متّحدة'], ['➡️', 'dérive', 'انجراف'], ['🗺️', 'continents actuels', 'القارّات الحالية']]]],
+      [['Lithosphère et asthénosphère', 'الغلاف الصخري والغلاف الموهن'], ['La <b>lithosphère</b> (croûte + haut du manteau, rigide) est découpée en plaques qui glissent sur l’<b>asthénosphère</b>, plus chaude et plastique. La chaleur interne de la Terre entraîne le mouvement.', 'ينقسم <b>الغلاف الصخري</b> (القشرة وأعلى الستار الصلب) إلى صفائح تنزلق فوق <b>الغلاف الموهن</b> الأسخن واللدن. وتحرّك الحرارة الداخلية للأرض هذه الحركة.'],
+        ['layers', [['Lithosphère rigide', 'غلاف صخري صلب', '#92400e'], ['Asthénosphère plastique', 'غلاف موهن لدن', '#f59e0b'], ['Manteau profond', 'ستار عميق', '#ef4444']]]],
+      [['Les limites de plaques', 'حدود الصفائح'], ['Aux <b>dorsales</b>, les plaques s’écartent et du basalte neuf se forme. Aux zones de <b>subduction</b>, une plaque plonge sous l’autre : séismes, volcans, fosses. Aux <b>collisions</b>, des montagnes se forment (Alpes, Himalaya). Les failles <b>transformantes</b> coulissent.', 'عند <b>الأخاديد المحيطية</b> تبتعد الصفائح ويتكوّن بازلت جديد. وعند مناطق <b>الاندساس</b> تغوص صفيحة تحت أخرى : زلازل وبراكين وخنادق. وعند <b>التصادم</b> تتكوّن الجبال (الألب والهيمالايا). وتنزلق الصدوع <b>التحويلية</b>.'],
+        ['row', [['↔️', 'dorsale', 'أخدود محيطي'], ['⤵️', 'subduction', 'اندساس'], ['⛰️', 'collision', 'تصادم']]]],
+      [['Et l’Algérie ?', 'وماذا عن الجزائر ؟'], ['Le nord de l’Algérie est sur la limite de convergence entre les plaques africaine et eurasienne : l’Atlas s’est formé par cette convergence et les séismes (Chlef, Boumerdès) en sont la conséquence.', 'يقع شمال الجزائر على حدّ التقارب بين الصفيحتين الإفريقية والأوراسية : وقد تكوّن الأطلس بهذا التقارب والزلازل (الشلف وبومرداس) من نتائجه.']],
+    ],
+    recap: [['La lithosphère est découpée en plaques mobiles.', 'الغلاف الصخري مقسّم إلى صفائح متحرّكة.'], ['Dorsale : écartement. Subduction : plongée. Collision : montagnes.', 'أخدود : ابتعاد. اندساس : غوص. تصادم : جبال.'], ['Le nord de l’Algérie est dans une zone de convergence.', 'شمال الجزائر في منطقة تقارب.']],
+    quiz: [[['À une dorsale, les plaques…', 'عند الأخدود المحيطي، الصفائح…'], [['s’écartent', 'تبتعد'], ['se percutent', 'تتصادم']], 0], [['L’Himalaya vient d’une…', 'نشأ الهيمالايا من…'], [['collision', 'تصادم'], ['dorsale', 'أخدود']], 0]] },
+  { id: '2nde-svt-carbone', icon: '🔄', t: ['Le cycle du carbone', 'دورة الكربون'],
+    i: ['Le carbone est présent dans tous les êtres vivants, dans l’air et dans les roches. Il circule sans cesse entre eux.', 'الكربون موجود في كل الكائنات الحيّة وفي الهواء وفي الصخور. وهو يتنقّل باستمرار بينها.'],
+    steps: [
+      [['Les réservoirs de carbone', 'مخازن الكربون'], ['Le carbone est stocké dans l’atmosphère (CO₂), la biosphère (êtres vivants), l’océan, les roches sédimentaires (calcaire) et les combustibles fossiles. Ces réservoirs échangent du carbone.', 'يُخزَّن الكربون في الغلاف الجوّي (CO₂) والمحيط الحيوي (الكائنات الحيّة) والمحيط والصخور الرسوبية (الكلس) والوقود الأحفوري. وتتبادل هذه المخازن الكربون.'],
+        ['row', [['🌫️', 'atmosphère', 'الغلاف الجوّي'], ['🌳', 'biosphère', 'المحيط الحيوي'], ['🪨', 'roches', 'الصخور']]]],
+      [['Les échanges rapides', 'التبادلات السريعة'], ['La <b>photosynthèse</b> retire du CO₂ de l’air ; la <b>respiration</b>, la décomposition et la combustion en rejettent. À l’échelle de quelques années, ces échanges s’équilibrent à peu près.', '<b>التركيب الضوئي</b> يسحب CO₂ من الهواء ؛ و<b>التنفّس</b> والتفكّك والاحتراق تطرحه. وعلى مدى بضع سنوات تتوازن هذه التبادلات تقريبًا.'],
+        ['cycle', [['🌫️', 'CO₂ de l’air', 'CO₂ الهواء'], ['🌿', 'photosynthèse', 'التركيب الضوئي'], ['🐄', 'respiration', 'التنفّس'], ['🔥', 'combustion', 'الاحتراق']]]],
+      [['Les échanges lents', 'التبادلات البطيئة'], ['Pendant des millions d’années, des organismes morts enfouis forment pétrole, gaz et charbon ; des coquilles forment le calcaire. Les volcans rendent du CO₂ à l’atmosphère.', 'على مدى ملايين السنين تكوّن الكائنات الميتة المدفونة البترول والغاز والفحم ؛ وتكوّن الأصداف الكلس. وتعيد البراكين CO₂ إلى الغلاف الجوّي.']],
+      [['Le déséquilibre actuel', 'الاختلال الحالي'], ['En brûlant en quelques décennies des combustibles formés en millions d’années, l’homme libère beaucoup de carbone. Une partie est absorbée par les forêts et l’océan (acidification), le reste reste dans l’air.', 'بحرق وقود تكوّن في ملايين السنين خلال عقود قليلة يطلق الإنسان كربونًا كثيرًا. ويمتصّ جزء منه الغابات والمحيط (مع التحمّض) ويبقى الباقي في الهواء.'],
+        ['bars', [['atmosphère', 'الجوّ', 800, '#ef4444'], ['biosphère', 'المحيط الحيوي', 2000, '#16a34a'], ['océan', 'المحيط', 38000, '#0ea5e9']]]],
+    ],
+    recap: [['Le carbone circule entre atmosphère, êtres vivants, océan et roches.', 'يتنقّل الكربون بين الجوّ والكائنات الحيّة والمحيط والصخور.'], ['Photosynthèse : prélève du CO₂ ; respiration et combustion en rejettent.', 'التركيب الضوئي يسحب CO₂ ؛ التنفّس والاحتراق يطرحانه.'], ['Brûler les combustibles fossiles déséquilibre le cycle.', 'حرق الوقود الأحفوري يخلّ بالدورة.']],
+    quiz: [[['Quel processus retire du CO₂ de l’air ?', 'أيّ عملية تسحب CO₂ من الهواء ؟'], [['la photosynthèse', 'التركيب الضوئي'], ['la combustion', 'الاحتراق']], 0], [['Le calcaire est un réservoir de…', 'الكلس مخزن لـ…'], [['carbone', 'الكربون'], ['hélium', 'الهيليوم']], 0]] },
+  { id: '2nde-svt-antibiotiques', icon: '💊', t: ['Antibiotiques et résistance', 'المضادّات الحيوية والمقاومة'],
+    i: ['Les antibiotiques ont sauvé des millions de vies. Mais les bactéries deviennent résistantes. Pourquoi ?', 'أنقذت المضادّات الحيوية ملايين الأرواح. لكنّ البكتيريا تصبح مقاومة. لماذا ؟'],
+    steps: [
+      [['Les bactéries et les antibiotiques', 'البكتيريا والمضادّات الحيوية'], ['Un <b>antibiotique</b> tue des bactéries ou bloque leur multiplication. Il est inefficace contre les virus. Fleming a découvert la pénicilline en 1928.', '<b>المضادّ الحيوي</b> يقتل البكتيريا أو يوقف تكاثرها. وهو غير فعّال ضدّ الفيروسات. واكتشف فلمنغ البنسلين في 1928.'],
+        ['row', [['🦠', 'bactérie', 'بكتيريا'], ['💊', 'antibiotique', 'مضادّ حيوي'], ['☠️', 'bactérie tuée', 'بكتيريا ميتة']]]],
+      [['L’antibiogramme', 'مخطّط المضادّات الحيوية'], ['On étale des bactéries sur une boîte et on pose des disques d’antibiotiques. Un halo clair autour d’un disque montre que l’antibiotique est efficace ; plus il est grand, plus il est efficace.', 'ننشر بكتيريا على علبة ونضع أقراصًا من المضادّات الحيوية. والهالة الصافية حول قرص تدلّ على أنّ المضادّ فعّال ؛ وكلّما كبرت ازدادت فعاليته.'],
+        ['bars', [['antibiotique A', 'المضادّ A', 25, '#16a34a'], ['antibiotique B', 'المضادّ B', 12, '#f59e0b'], ['antibiotique C', 'المضادّ C', 0, '#ef4444']]]],
+      [['L’apparition de la résistance', 'ظهور المقاومة'], ['Dans une population de bactéries, quelques-unes portent par mutation un gène de <b>résistance</b>. L’antibiotique tue les sensibles ; les résistantes survivent, se multiplient et deviennent majoritaires : c’est la sélection naturelle.', 'في مجموعة من البكتيريا تحمل بعضها بالطفرة مورّثة <b>مقاومة</b>. فيقتل المضادّ الحسّاسة وتبقى المقاوِمة وتتكاثر وتصير الأغلبية : وهذا هو الانتقاء الطبيعي.'],
+        ['cycle', [['🦠', 'mutation rare', 'طفرة نادرة'], ['💊', 'antibiotique', 'مضادّ حيوي'], ['🛡️', 'survivantes', 'الناجية'], ['🦠🦠', 'population résistante', 'مجموعة مقاوِمة']]]],
+      [['Bon usage', 'الاستعمال الصحيح'], ['Pour limiter la résistance : n’utiliser les antibiotiques que sur ordonnance, respecter la durée du traitement, ne pas les prendre pour un rhume (virus) et ne pas les partager.', 'للحدّ من المقاومة : لا نستعمل المضادّات الحيوية إلا بوصفة ونحترم مدّة العلاج ولا نتناولها للزكام (فيروس) ولا نتبادلها.']],
+    ],
+    recap: [['Un antibiotique agit sur les bactéries, pas sur les virus.', 'المضادّ الحيوي يؤثّر في البكتيريا لا في الفيروسات.'], ['L’antibiogramme mesure l’efficacité.', 'مخطّط المضادّات يقيس الفعالية.'], ['La résistance résulte d’une mutation et d’une sélection.', 'المقاومة نتيجة طفرة وانتقاء.']],
+    quiz: [[['Un antibiotique est inutile contre…', 'المضادّ الحيوي عديم الفائدة ضدّ…'], [['les virus', 'الفيروسات'], ['les bactéries', 'البكتيريا']], 0], [['La résistance apparaît par…', 'تظهر المقاومة بـ…'], [['mutation et sélection', 'الطفرة والانتقاء'], ['hasard sans cause', 'صدفة بلا سبب']], 0]] }
+);
+d.ex.push(['Tectonique, carbone et antibiotiques', 'التكتونية والكربون والمضادّات الحيوية', [
+  ['Tectonique et carbone', 'التكتونية والكربون', [
+    [['À une dorsale océanique, les plaques…', 'عند الأخدود المحيطي، الصفائح…'], ['s’écartent', 'تبتعد'], [['se percutent', 'تتصادم'], ['plongent', 'تغوص']], ['Du basalte neuf se forme.', 'يتكوّن بازلت جديد.']],
+    [['La subduction est…', 'الاندساس هو…'], ['la plongée d’une plaque sous une autre', 'غوص صفيحة تحت أخرى'], [['l’écartement de deux plaques', 'ابتعاد صفيحتين'], ['la formation d’un lac', 'تكوّن بحيرة']], ['Séismes et volcans en résultent.', 'ينتج عنها زلازل وبراكين.']],
+    [['Quelle preuve a donné Wegener ?', 'ما الدليل الذي قدّمه فيغنر ؟'], ['les mêmes fossiles de part et d’autre de l’Atlantique', 'الأحافير نفسها على ضفّتي الأطلسي'], [['des photos satellites', 'صور الأقمار الاصطناعية'], ['des relevés GPS', 'قياسات GPS']], ['Et l’emboîtement des côtes.', 'وتطابق السواحل.']],
+    [['Quel processus retire du CO₂ de l’atmosphère ?', 'أيّ عملية تسحب CO₂ من الغلاف الجوّي ؟'], ['la photosynthèse', 'التركيب الضوئي'], [['la respiration', 'التنفّس'], ['la combustion', 'الاحتراق']], ['Les plantes le fixent.', 'تثبّته النباتات.']],
+    [['Le pétrole est un réservoir de…', 'البترول مخزن لـ…'], ['carbone', 'الكربون'], [['oxygène pur', 'أكسجين صرف'], ['hélium', 'هيليوم']], ['Formé en millions d’années.', 'تكوّن في ملايين السنين.']],
+  ]],
+  ['Antibiotiques', 'المضادّات الحيوية', [
+    [['Les antibiotiques agissent contre…', 'تؤثّر المضادّات الحيوية في…'], ['les bactéries', 'البكتيريا'], [['les virus', 'الفيروسات'], ['les cellules musculaires', 'الخلايا العضلية']], ['Pas contre la grippe.', 'ليس ضدّ الإنفلونزا.']],
+    [['Un grand halo clair sur un antibiogramme signifie…', 'الهالة الصافية الكبيرة في مخطّط المضادّات تعني…'], ['un antibiotique efficace', 'مضادّ حيوي فعّال'], [['un antibiotique inutile', 'مضادّ حيوي عديم الفائدة'], ['des bactéries mortes de vieillesse', 'بكتيريا ماتت هرمًا']], ['Les bactéries n’ont pas poussé près du disque.', 'لم تنمُ البكتيريا قرب القرص.']],
+    [['La résistance naît d’une…', 'تنشأ المقاومة من…'], ['mutation puis sélection', 'طفرة ثمّ انتقاء'], [['volonté des bactéries', 'إرادة البكتيريا'], ['fatigue du malade', 'تعب المريض']], ['Les survivantes se multiplient.', 'الناجية تتكاثر.']],
+    [['Pour éviter la résistance, il faut…', 'لتجنّب المقاومة يجب…'], ['finir le traitement prescrit', 'إتمام العلاج الموصوف'], [['arrêter dès que ça va mieux', 'التوقّف بمجرّد التحسّن'], ['en prendre pour un rhume', 'تناولها للزكام']], ['Selon la durée donnée par le médecin.', 'حسب المدّة التي حدّدها الطبيب.']],
+    [['Qui a découvert la pénicilline ?', 'من اكتشف البنسلين ؟'], ['Fleming', 'فلمنغ'], [['Darwin', 'داروين'], ['Mendel', 'مندل']], ['En 1928.', 'في 1928.']],
+  ]],
+]]);
+})();
