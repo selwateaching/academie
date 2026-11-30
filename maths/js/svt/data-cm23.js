@@ -1,0 +1,58 @@
+/* SVT, CM2 : programme complet (alimentation équilibrée, système solaire, énergies, oasis). */
+(function () { const d = window.SVT_DATA.cm2;
+d.courses.push(
+  { id: 'cm2-svt-equilibre-alimentaire', icon: '🥗', t: ['Une alimentation équilibrée', 'تغذية متوازنة'],
+    i: ['Pour rester en bonne santé, il faut manger de tout, dans les bonnes quantités.', 'لكي نبقى بصحّة جيّدة يجب أن نأكل من كل شيء بالكميات المناسبة.'],
+    steps: [
+      [['Les groupes d’aliments', 'مجموعات الأغذية'], ['On distingue : les aliments qui construisent (viande, poisson, œufs, lait), ceux qui donnent de l’énergie (pain, pâtes, riz, huile) et ceux qui protègent (fruits et légumes).', 'نميّز : أغذية البناء (اللحم والسمك والبيض والحليب) وأغذية الطاقة (الخبز والعجائن والأرز والزيت) وأغذية الوقاية (الفواكه والخضر).'],
+        ['cols', ['Construire et énergie', 'البناء والطاقة', [['viande, lait', 'لحم وحليب'], ['pain, riz', 'خبز وأرز']]], ['Protéger', 'الوقاية', [['fruits', 'فواكه'], ['légumes', 'خضر']]]]],
+      [['Les repas d’une journée', 'وجبات اليوم'], ['Un bon petit déjeuner, un déjeuner complet, un goûter léger et un dîner modéré. On évite de grignoter entre les repas.', 'فطور جيّد وغداء كامل ووجبة خفيفة بعد الظهر وعشاء معتدل. ونتجنّب الأكل بين الوجبات.'],
+        ['row', [['🥖', 'petit déjeuner', 'الفطور'], ['🍲', 'déjeuner', 'الغداء'], ['🍽️', 'dîner', 'العشاء']]]],
+      [['Trop, trop peu, déséquilibré', 'إفراط ونقص وعدم توازن'], ['Trop de sucre et de gras provoque obésité et diabète. Trop peu d’aliments entraîne la maigreur et la fatigue. Manquer de fruits et légumes fait manquer de vitamines.', 'الإفراط في السكّر والدهون يسبّب السمنة والسكّري. ونقص الغذاء يسبّب النحافة والتعب. ونقص الفواكه والخضر يسبّب نقص الفيتامينات.'],
+        ['bars', [['bonne ration', 'حصّة مناسبة', 2000, '#16a34a'], ['trop sucré et gras', 'غنيّ بالسكّر والدهون', 3000, '#ef4444']]]],
+      [['Lire une étiquette', 'قراءة الملصق'], ['L’étiquette indique les ingrédients, le sucre et le sel. Moins un produit est transformé, mieux c’est.', 'يبيّن الملصق المكوّنات والسكّر والملح. وكلّما قلّت معالجة المنتج كان أفضل.']],
+    ],
+    recap: [['Il faut manger de tout : construire, énergie, protéger.', 'يجب أن نأكل من كل شيء : بناء وطاقة ووقاية.'], ['Trop de sucre et de gras est mauvais pour la santé.', 'الإفراط في السكّر والدهون مضرّ بالصحّة.'], ['On lit les étiquettes.', 'نقرأ الملصقات.']],
+    quiz: [[['Quels aliments protègent l’organisme ?', 'أيّ الأغذية تحمي الجسم ؟'], [['les fruits et légumes', 'الفواكه والخضر'], ['les bonbons', 'الحلوى']], 0], [['Trop de sucre peut causer…', 'الإفراط في السكّر قد يسبّب…'], [['le diabète', 'السكّري'], ['la croissance', 'النموّ']], 0]] },
+  { id: 'cm2-svt-systeme-solaire', icon: '🪐', t: ['Le système solaire', 'المجموعة الشمسية'],
+    i: ['La Terre n’est pas seule : elle tourne autour du Soleil avec sept autres planètes.', 'الأرض ليست وحدها : فهي تدور حول الشمس مع سبعة كواكب أخرى.'],
+    steps: [
+      [['Le Soleil, notre étoile', 'الشمس نجمنا'], ['Le <b>Soleil</b> est une étoile immense et très chaude. Il éclaire et chauffe toutes les planètes qui tournent autour de lui.', '<b>الشمس</b> نجم هائل وشديد الحرارة. تضيء وتدفّئ كل الكواكب التي تدور حولها.'],
+        ['row', [['☀️', 'Soleil', 'الشمس'], ['🌍', 'Terre', 'الأرض']]]],
+      [['Les huit planètes', 'الكواكب الثمانية'], ['De la plus proche à la plus lointaine : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune.', 'من الأقرب إلى الأبعد : عطارد والزهرة والأرض والمرّيخ والمشتري وزحل وأورانوس ونبتون.'],
+        ['cycle', [['⚪', 'Mercure', 'عطارد'], ['🟡', 'Vénus', 'الزهرة'], ['🌍', 'Terre', 'الأرض'], ['🔴', 'Mars', 'المرّيخ']]]],
+      [['Planètes rocheuses et géantes', 'كواكب صخرية وعملاقة'], ['Mercure, Vénus, la Terre et Mars sont rocheuses. Jupiter et Saturne sont des géantes gazeuses. Uranus et Neptune sont des géantes de glaces.', 'عطارد والزهرة والأرض والمرّيخ كواكب صخرية. والمشتري وزحل عملاقان غازيان. وأورانوس ونبتون عملاقان جليديان.'],
+        ['cols', ['Rocheuses', 'صخرية', [['Mercure', 'عطارد'], ['Terre', 'الأرض']]], ['Géantes', 'عملاقة', [['Jupiter', 'المشتري'], ['Saturne', 'زحل']]]]],
+      [['Pourquoi la vie sur Terre ?', 'لماذا الحياة على الأرض ؟'], ['La Terre est à la bonne distance du Soleil, elle a de l’eau liquide, de l’air et une température modérée.', 'الأرض على المسافة المناسبة من الشمس ولديها ماء سائل وهواء ودرجة حرارة معتدلة.'],
+        ['row', [['💧', 'eau liquide', 'ماء سائل'], ['🌬️', 'air', 'هواء'], ['🌡️', 'température modérée', 'حرارة معتدلة']]]],
+    ],
+    recap: [['Huit planètes tournent autour du Soleil.', 'ثمانية كواكب تدور حول الشمس.'], ['La Terre est la troisième planète.', 'الأرض هي الكوكب الثالث.'], ['La vie existe sur Terre grâce à l’eau liquide et à l’air.', 'توجد الحياة على الأرض بفضل الماء السائل والهواء.']],
+    quiz: [[['Combien y a-t-il de planètes ?', 'كم عدد الكواكب ؟'], [['huit', 'ثمانية'], ['neuf', 'تسعة']], 0], [['Quelle est la planète où nous vivons ?', 'ما الكوكب الذي نعيش عليه ؟'], [['la Terre', 'الأرض'], ['Mars', 'المرّيخ']], 0]] },
+  { id: 'cm2-svt-energies', icon: '🔆', t: ['Les sources d’énergie', 'مصادر الطاقة'],
+    i: ['Pour s’éclairer, se chauffer ou rouler, il faut de l’énergie. D’où vient-elle ?', 'للإضاءة والتدفئة والتنقّل نحتاج إلى طاقة. من أين تأتي ؟'],
+    steps: [
+      [['Les énergies fossiles', 'الطاقات الأحفورية'], ['Le pétrole, le gaz et le charbon se sont formés pendant des millions d’années. L’Algérie en produit beaucoup. Ils ne sont pas renouvelables.', 'تكوّن النفط والغاز والفحم خلال ملايين السنين. وتنتج الجزائر منها الكثير. وهي غير متجدّدة.'],
+        ['row', [['🛢️', 'pétrole', 'نفط'], ['🔥', 'gaz', 'غاز'], ['⚫', 'charbon', 'فحم']]]],
+      [['Les énergies renouvelables', 'الطاقات المتجدّدة'], ['Le Soleil, le vent et l’eau ne s’épuisent pas. On les utilise avec des panneaux solaires, des éoliennes et des barrages.', 'لا تنفد الشمس والريح والماء. ونستعملها بالألواح الشمسية والتوربينات الريحية والسدود.'],
+        ['row', [['🔆', 'solaire', 'شمسية'], ['🌬️', 'éolien', 'ريحية'], ['💧', 'hydraulique', 'مائية']]]],
+      [['Avantages et limites', 'المزايا والحدود'], ['Les énergies fossiles polluent l’air et augmentent l’effet de serre. Les énergies renouvelables polluent peu mais dépendent du soleil ou du vent. Le Sahara algérien est très ensoleillé.', 'الطاقات الأحفورية تلوّث الهواء وتزيد من الاحتباس الحراري. أمّا المتجدّدة فتلوّث قليلًا لكنّها تعتمد على الشمس أو الريح. والصحراء الجزائرية مشمسة جدًّا.'],
+        ['cols', ['Fossiles', 'أحفورية', [['polluent', 'تلوّث'], ['s’épuisent', 'تنفد']]], ['Renouvelables', 'متجدّدة', [['propres', 'نظيفة'], ['inépuisables', 'لا تنفد']]]]],
+      [['Économiser l’énergie', 'الاقتصاد في الطاقة'], ['J’éteins la lumière en sortant, je ferme les fenêtres quand le chauffage fonctionne et je marche ou prends le bus.', 'أطفئ الضوء عند الخروج وأغلق النوافذ حين تعمل التدفئة وأمشي أو أركب الحافلة.']],
+    ],
+    recap: [['Pétrole, gaz et charbon sont des énergies fossiles.', 'النفط والغاز والفحم طاقات أحفورية.'], ['Soleil, vent et eau sont renouvelables.', 'الشمس والريح والماء طاقات متجدّدة.'], ['J’économise l’énergie.', 'أقتصد في الطاقة.']],
+    quiz: [[['Quelle énergie est renouvelable ?', 'أيّ طاقة متجدّدة ؟'], [['le solaire', 'الشمسية'], ['le pétrole', 'النفط']], 0], [['Les énergies fossiles…', 'الطاقات الأحفورية…'], [['s’épuisent', 'تنفد'], ['sont inépuisables', 'لا تنفد']], 0]] },
+  { id: 'cm2-svt-oasis', icon: '🌴', t: ['L’oasis, un milieu de vie du Sahara', 'الواحة وسط حيّ في الصحراء'],
+    i: ['Dans le désert, certains endroits sont pleins de vie : les oasis. Comment est-ce possible ?', 'في الصحراء توجد أماكن مليئة بالحياة هي الواحات. كيف ذلك ؟'],
+    steps: [
+      [['Qu’est-ce qu’une oasis ?', 'ما هي الواحة ؟'], ['Une <b>oasis</b> est une zone verte au milieu du désert, là où l’eau est présente grâce à une source ou une nappe souterraine.', '<b>الواحة</b> منطقة خضراء وسط الصحراء يتوفّر فيها الماء بفضل عين أو مياه جوفية.'],
+        ['row', [['🏜️', 'désert', 'صحراء'], ['💧', 'eau', 'ماء'], ['🌴', 'palmeraie', 'نخيل']]]],
+      [['Trois étages de cultures', 'ثلاث طبقات من الزراعة'], ['Les palmiers-dattiers donnent de l’ombre. Dessous poussent les arbres fruitiers (figuiers, grenadiers), puis les légumes et céréales près du sol.', 'يعطي نخيل التمر الظلّ. وتحته تنمو الأشجار المثمرة (التين والرمّان) ثمّ الخضر والحبوب قرب الأرض.'],
+        ['layers', [['Palmiers-dattiers', 'نخيل التمر', '#15803d'], ['Arbres fruitiers', 'أشجار مثمرة', '#65a30d'], ['Légumes et céréales', 'خضر وحبوب', '#ca8a04']]]],
+      [['Les animaux de l’oasis', 'حيوانات الواحة'], ['Les oiseaux, les lézards, les gerboises et le fennec y trouvent abri et nourriture. Le dromadaire transporte les gens et les marchandises.', 'تجد فيها الطيور والسحالي والجرابيع وثعلب الفنك المأوى والغذاء. ويحمل الجمل الناس والبضائع.'],
+        ['row', [['🦎', 'lézard', 'سحلية'], ['🦊', 'fennec', 'فنك'], ['🐪', 'dromadaire', 'جمل']]]],
+      [['Protéger l’oasis', 'حماية الواحة'], ['L’eau est rare : il faut l’économiser et lutter contre l’ensablement et la pollution.', 'الماء نادر : يجب الاقتصاد فيه ومكافحة زحف الرمال والتلوّث.']],
+    ],
+    recap: [['L’oasis existe grâce à l’eau.', 'توجد الواحة بفضل الماء.'], ['Les cultures sont étagées sous les palmiers.', 'تتدرّج الزراعات تحت النخيل.'], ['Il faut protéger l’eau et l’oasis.', 'يجب حماية الماء والواحة.']],
+    quiz: [[['Pourquoi y a-t-il de la vie dans une oasis ?', 'لماذا توجد الحياة في الواحة ؟'], [['parce qu’il y a de l’eau', 'لأنّ فيها ماء'], ['parce qu’il pleut tout le temps', 'لأنّها تمطر دائمًا']], 0], [['Qui donne de l’ombre aux cultures ?', 'من يعطي الظلّ للمزروعات ؟'], [['les palmiers-dattiers', 'نخيل التمر'], ['les légumes', 'الخضر']], 0]] }
+);
+})();
