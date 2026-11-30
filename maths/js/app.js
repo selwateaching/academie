@@ -131,7 +131,7 @@
   const exCycle = (lv) => (lv.id === '6e' ? 'moyen' : 'primaire');
   function pageHome() {
     document.title = T('Tadriss Sciences — exercices et cours de maths, physique et chimie de la GS à la Terminale');
-    show(`<div class="wrap"><section class="hero"><h1>${T('Exercices et cours pour réussir de la GS à la Terminale')}</h1><p>${T('Choisis ton cycle puis ton niveau : des exercices de maths avec correction immédiate, et des cours illustrés en maths, physique et chimie.')}</p></section>
+    show(`<div class="wrap"><section class="hero"><h1>${T('Exercices et cours pour réussir de la GS à la Terminale')}</h1><p>${T('Choisis ton cycle puis ton niveau : des exercices de maths avec correction immédiate, et des cours illustrés en maths, physique-chimie et SVT.')}</p></section>
     <div class="pills" style="margin:14px 0">${COURSE_CYCLES.map((cy) => `<button class="pill ${cy.id === homeCycle ? 'on' : ''}" style="background:#0d9488;font-family:inherit;cursor:pointer;font-size:1.05em" data-hcy="${cy.id}" aria-pressed="${cy.id === homeCycle}">${cy.icon} ${T(cy.label)}</button>`).join('')}</div>
     <section class="levels">${COURSE_LEVELS.filter((l) => l.cycle === homeCycle).map((l) => {
       const lv = LEVELS.find((x) => x.id === l.id.toLowerCase()), nc = COURSES.filter((c) => c.level === l.id).length;
@@ -384,7 +384,7 @@
         ${buyBtn(lv.id, T('S’abonner'), 'style="background:' + lv.color + '"', sh(lv))}</div>`).join('')}</div>
       ${COURSE_LEVELS.some((l) => l.cycle === 'secondaire' && l.ready && !lvOf(l.id)) ? `<h2 style="margin:22px 0 8px">${T('Lycée : 2nde, 1re, Terminale')}</h2>` : ''}
       <div class="prices">${COURSE_LEVELS.filter((l) => l.cycle === 'secondaire' && l.ready && !lvOf(l.id)).map((l) => `<div class="pcard" style="--c:${l.color}"><div class="pbadge" style="background:${l.color}"><bdi>${l.label}</bdi></div><div class="pamount"><b>${price(l.id)}</b> ${T('DA')} <span>${T('/ mois')}</span></div>
-        <p>${T('{n} cours illustrés en maths, physique et chimie, avec schémas animés, voix et quiz.', { n: COURSES.filter((c) => c.level === l.id).length })}</p>
+        <p>${T('{n} cours illustrés en maths, physique-chimie et SVT, avec schémas animés, voix et quiz.', { n: COURSES.filter((c) => c.level === l.id).length })}</p>
         ${valid(l.id) ? `<p class="hint">${T('Actif jusqu’au {date}', { date: dateFr(auth.subscriptions[l.id]) })}</p>` : ''}
         ${buyBtn(l.id, T('S’abonner'), 'style="background:' + l.color + '"', l.label)}</div>`).join('')}</div>
       <div class="panel"><h2>${T('Ce qui est inclus')}</h2><p>${T('Tous les exercices du niveau choisi, sans limite de questions, avec explications après chaque erreur, score, récompenses et suivi des progrès sauvegardés sur ton compte. Trois compétences par niveau restent gratuites.')}</p>
@@ -480,7 +480,7 @@
   function pageLegal() {
     document.title = T('Conditions et confidentialité — Tadriss Sciences');
     show(`<div class="wrap narrow"><div class="lvhead"><h1>${T('Conditions et confidentialité')}</h1></div><div class="note">${T('Texte provisoire à faire relire et compléter (nom de l’éditeur, adresse, contact) avant l’ouverture au public.')}</div>
-      <div class="panel legal"><h2>${T('Le service')}</h2><p>${T('Tadriss Sciences propose des exercices de mathématiques, de physique et de chimie et des cours illustrés en ligne, de la grande section à la Terminale. Trois compétences par niveau sont gratuites ; le reste du niveau est accessible avec un abonnement.')}</p>
+      <div class="panel legal"><h2>${T('Le service')}</h2><p>${T('Tadriss Sciences propose des exercices et des cours illustrés en ligne en mathématiques, en SVT et, à partir de la 5e, en physique et chimie, de la grande section à la Terminale selon les matières. Trois compétences par niveau sont gratuites ; le reste du niveau est accessible avec un abonnement.')}</p>
       <h2>${T('Abonnements et paiement')}</h2><p>${auth.config.payment === 'virement' ? T('Un abonnement concerne un niveau et dure {days} jours à partir de la réception du paiement. Il n’est pas reconduit automatiquement. Le paiement se fait en dinars algériens, par virement : après ta demande, nous t’envoyons les coordonnées de paiement, puis nous activons ton abonnement dès réception. Les abonnements ne sont pas remboursables ; en cas de double paiement ou de problème de paiement, contacte-nous avec ta preuve de paiement.', { days: auth.config.days }) : T('Un abonnement concerne un niveau et dure {days} jours à partir du paiement. Il n’est pas reconduit automatiquement. Le paiement se fait en dinars algériens par carte CIB ou Edahabia, via le prestataire Chargily Pay. Tadriss Sciences ne reçoit ni ne conserve les numéros de carte.', { days: auth.config.days })}</p>
       <h2>${T('Données personnelles')}</h2><p>${T('Nous conservons l’adresse e-mail du parent, les prénoms des profils d’élèves, leur progression dans les exercices et l’historique des paiements. Ces données servent uniquement à faire fonctionner le service. Aucune publicité, aucune revente de données.')}</p>
       <h2>${T('Supprimer son compte')}</h2><p>${T('Un profil peut être supprimé depuis « Mon compte ». Pour supprimer tout le compte, écrire à l’adresse de contact (à compléter).')}</p></div></div>`, 'compte');
