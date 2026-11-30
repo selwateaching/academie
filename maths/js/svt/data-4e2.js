@@ -18,7 +18,7 @@ d.courses.push(
     i: ['Après un repas sucré, ton taux de sucre dans le sang monte puis redescend. Quelle hormone le régule ?', 'بعد وجبة محلّاة يرتفع سكّر دمك ثم ينزل. أيّ هرمون ينظّمه ؟'],
     steps: [
       [['Les hormones', 'الهرمونات'], ['Une <b>hormone</b> est une substance fabriquée par une glande et transportée par le sang. Elle agit sur des organes précis. Le système hormonal agit plus lentement que le système nerveux mais plus longtemps.', '<b>الهرمون</b> مادّة تصنعها غدّة ويحملها الدم. وهي تؤثّر في أعضاء محدّدة. والجهاز الهرموني أبطأ من الجهاز العصبي لكن تأثيره أطول.'],
-        ['row', [['🧪', 'glande', 'غدّة'], ['🩸', 'sang', 'الدم'], ['🎯', 'organe cible', 'العضو الهدف']]]],
+        ['row', [['🟡', 'glande', 'غدّة'], ['🩸', 'sang', 'الدم'], ['🎯', 'organe cible', 'العضو الهدف']]]],
       [['La glycémie', 'نسبة السكّر في الدم'], ['La <b>glycémie</b> est le taux de glucose dans le sang. Elle reste proche de 1 g par litre. Elle monte après un repas et baisse à l’effort ou à jeun.', '<b>نسبة السكّر في الدم</b> هي تركيز الغلوكوز في الدم. وتبقى قريبة من 1 غ في اللتر. وترتفع بعد الوجبة وتنخفض عند الجهد أو الصيام.'],
         ['bars', [['à jeun', 'صائم', 1, '#0ea5e9'], ['après repas sucré', 'بعد وجبة محلّاة', 1.6, '#ef4444'], ['après effort', 'بعد جهد', 0.8, '#16a34a']]]],
       [['L’insuline et le glucagon', 'الأنسولين والغلوكاغون'], ['Le pancréas fabrique deux hormones : l’<b>insuline</b> fait baisser la glycémie (le glucose entre dans les cellules et le foie le stocke), le <b>glucagon</b> la fait monter (le foie libère du glucose).', 'ينتج البنكرياس هرمونين : <b>الأنسولين</b> يخفض نسبة السكّر (يدخل الغلوكوز الخلايا ويخزّنه الكبد) و<b>الغلوكاغون</b> يرفعها (يطلق الكبد الغلوكوز).'],

@@ -18,7 +18,7 @@ d.courses.push(
     i: ['On ne les voit pas, mais ils sont partout. Certains nous rendent malades, d’autres nous aident.', 'لا نراها لكنّها في كل مكان. بعضها يمرضنا وبعضها يساعدنا.'],
     steps: [
       [['Des êtres vivants minuscules', 'كائنات حيّة صغيرة جدًّا'], ['Les <b>microbes</b> sont si petits qu’on les voit seulement au microscope. Il y a des bactéries, des virus et des champignons microscopiques.', '<b>الجراثيم</b> صغيرة جدًّا لا نراها إلا بالمجهر. منها البكتيريا والفيروسات والفطريات المجهرية.'],
-        ['row', [['🦠', 'bactérie', 'بكتيريا'], ['🧫', 'virus', 'فيروس'], ['🍄', 'champignon', 'فطر']]]],
+        ['row', [['🦠', 'bactérie', 'بكتيريا'], ['🔴', 'virus', 'فيروس'], ['🍄', 'champignon', 'فطر']]]],
       [['Microbes utiles et dangereux', 'جراثيم نافعة وخطرة'], ['Des microbes font le yaourt, le pain et le fromage. D’autres provoquent la grippe, la diarrhée ou la carie. Les aliments pourrissent à cause de microbes.', 'بعض الجراثيم تصنع اللبن والخبز والجبن. وبعضها يسبّب الإنفلونزا والإسهال والتسوّس. وتفسد الأطعمة بسبب الجراثيم.'],
         ['cols', ['Utiles', 'نافعة', [['yaourt', 'اللبن'], ['pain', 'الخبز']]], ['Dangereux', 'خطرة', [['grippe', 'الإنفلونزا'], ['carie', 'التسوّس']]]]],
       [['Comment se transmettent-ils ?', 'كيف تنتقل ؟'], ['Par les mains sales, la toux, les aliments mal conservés et l’eau sale. Se laver les mains avec du savon pendant 20 secondes élimine beaucoup de microbes.', 'عبر الأيدي الوسخة والسعال والأطعمة السيّئة الحفظ والماء الوسخ. وغسل اليدين بالصابون مدّة 20 ثانية يزيل جراثيم كثيرة.'],
